@@ -52,6 +52,39 @@ const posts: Record<string, Post> = {
       ]],
     ],
   },
+
+  "agent-optimizes-goal-is-the-design": {
+    hideCover: true,
+    date: "November 26, 2026",
+    cover: { src: "/blog/agent-optimizes-goal-is-the-design.jpg", alt: "Two hands in a cream knit sweater holding a tablet against a soft sage-green wall, showing a Checkout loop dashboard with the goal More people finish checkout on their own, a Guardrails never trade away list including Cancel stays one click away and Checkout works with a keyboard, and a pull request waiting for review." },
+    type: "Article",
+    time: "3 min",
+    title: "When an Agent Optimizes Your Product, the Goal Is the Design",
+    seoTitle: "When AI Optimizes Your Product, the Goal Is the Design",
+    intro: "Google's new Stitch Loop is a product agent that connects to your codebase and live metrics, proposes fixes and keeps working until your goals are met. Most of the conversation so far is about who approves its pull requests. I think the more important design decision happens earlier: what the loop is told to chase.",
+    keywords: ["AI agents", "AI product design", "Stitch Loop", "guardrail metrics", "accessibility", "enterprise UX"],
+    sections: [
+      ["Two places to put the human", [
+        "The first answer is the review. Every change arrives as a pull request, and nothing merges until a person approves it ([blog.google](https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-loop/)). In this view, as long as someone signs off on each change, the product stays in good hands.",
+        "The second answer is the goal. A loop optimizes \"toward the measurable outcomes you care about,\" and Google's own example of a custom loop is improving checkout conversion ([blog.google](https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-loop/)). That is a design brief written as a number.",
+        "I'm firmly in the second camp. A pull request review tells you whether a change is well built. It rarely tells you whether the agent was chasing the right thing in the first place. By the time a change reaches review, the decision about what \"better\" means has already been made.",
+      ]],
+      ["A number without guardrails will find the shortcut", [
+        "Teams that run experiments already know this. Microsoft's experimentation team separates the metric you're trying to move from guardrail metrics, which \"measure aspects of the product that we don't want to degrade but won't necessarily improve,\" such as page load time, crash rate and abandonment rate. They also note that it's \"not uncommon\" for a change to improve one thing and cause unintended regressions in another ([microsoft.com](https://www.microsoft.com/en-us/research/articles/patterns-of-trustworthy-experimentation-during-experiment-stage/)).",
+        "An agent working around the clock needs guardrails even more than a human team does, because it won't hesitate where a person would. Retention goes up if cancelling gets harder to find. Sign-ups go up if consent gets quieter. Each change can look reasonable in its own pull request.",
+        "In the enterprise products I've worked on, the costly problems were rarely ugly screens. They were improvements to one number that quietly made the work harder for the people who use the product every day.",
+      ]],
+      ["Accessibility is an outcome, not a score", [
+        "Stitch Loop comes with a built-in accessibility loop, and I welcome that. Contrast, missing labels and focus order are known problems that sit in backlogs for months. But automated checks only see part of the picture. When the UK government's accessibility team planted 142 barriers on a page and ran 13 automated tools, the best one fully detected 40% of them ([alphagov.github.io](https://alphagov.github.io/accessibility-tool-audit/)).",
+        "So a loop that pushes an accessibility score up can still leave a screen-reader user lost in the flow. The goal has to be written as something a person can do, like \"someone using only a keyboard can complete checkout,\" not just a number a tool can raise.",
+      ]],
+      ["Write the goal before you turn the loop on", [
+        "If agents are going to work on our products continuously, the most valuable thing a designer writes may be the goal itself:",
+        { list: ["the outcome the loop should improve, phrased in terms of what users can do;", "the guardrails it must never trade away, such as easy cancellation, clear consent, accessibility and the design system;", "the evidence each pull request has to show, including who the change helps and who it could hurt; and", "the point where someone needs to talk to users before anything gets built."] },
+        "The review step is useful. But an agent will only ever be as good as the goal it was given, and writing that goal is design work.",
+      ]],
+    ],
+  },
   "tell-clients-how-you-use-ai": {
     hideCover: true,
     date: "November 26, 2026",
