@@ -56,7 +56,7 @@ const posts: Record<string, Post> = {
   "agent-optimizes-goal-is-the-design": {
     hideCover: true,
     date: "November 26, 2026",
-    cover: { src: "/blog/agent-optimizes-goal-is-the-design.jpg", alt: "Two hands in a cream knit sweater holding a tablet against a soft sage-green wall, showing a Checkout loop dashboard with the goal More people finish checkout on their own, a Guardrails never trade away list including Cancel stays one click away and Checkout works with a keyboard, and a pull request waiting for review." },
+    cover: { src: "/blog/agent-optimizes-goal-is-the-design.gif", alt: "An animated iPhone on a soft light-grey background showing an agent optimization app: a sage-green Goal: Reduce churn card with retention ticking up, guardrail chips Easy cancel, Clear consent and Accessible, a proposed change to hide the Cancel button that gets a red Blocked by guardrail badge, and a pull request marked Ready for review." },
     type: "Article",
     time: "3 min",
     title: "When an Agent Optimizes Your Product, the Goal Is the Design",
