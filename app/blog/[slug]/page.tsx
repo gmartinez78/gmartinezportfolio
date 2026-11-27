@@ -130,6 +130,40 @@ const posts: Record<string, Post> = {
       ]],
     ],
   },
+  "sale-didnt-end-when-the-timer-did": {
+    hideCover: true,
+    date: "December 7, 2026",
+    cover: { src: "/blog/sale-didnt-end-when-the-timer-did.gif", alt: "A pair of hands holding a phone against a dusty-rose background, beside a cream cup and a linen napkin, showing an Alder checkout for a clay wool throw. A dark banner reads Sale ends in 00:12, with a $89 price and an Only 2 left label. In the animation the timer counts down to 00:00 and then resets to 10:00, while the price does not change." },
+    type: "Article",
+    time: "3 min",
+    title: "The Sale Didn't End When the Timer Did. That Was the Design.",
+    seoTitle: "The Sale Didn't End When the Timer Did. That Was the Design",
+    intro: "Black Friday and Cyber Monday just ended, and a lot of those countdown timers are still sitting on checkout pages. Some of them were never counting down to anything real.",
+    keywords: ["dark patterns", "countdown timers", "fake urgency", "ecommerce UX", "checkout design", "UX design"],
+    sections: [
+      ["A timer that resets is not merchandising", [
+        "A genuine deadline can be useful. If a price really changes at midnight, saying so helps people plan. The problem is the timer that is designed to feel like a deadline and then quietly continues.",
+        "One warning sign is a countdown that hits zero and starts again. Another is a discount that is still there after the advertised end. You only find out by waiting, or by coming back later ([theconversation.com](https://theconversation.com/that-black-friday-countdown-says-the-sale-ends-in-ten-minutes-but-is-it-real-296501)).",
+        "That is not a clever way to \"create urgency.\" It is a design choice to take away the time people need to think: to compare a price, to ask whether they need the thing at all, to decide without being rushed.",
+      ]],
+      ["Two ways to defend it", [
+        "The merchandising argument says this is just how retail works. Sales have always had an end date. A ticking clock is a clearer version of a poster in a shop window. If people buy, the design did its job. Genuine limited offers, in this view, would be weaker without the pressure.",
+        "The fairness argument says a real deadline can stay, and a timer that lies should not. Urgency is only honest when the offer actually ends.",
+        "I'm with the second. I have no problem with a sale that has a real end. I have a problem with an interface that performs one.",
+      ]],
+      ["This is already a known design pattern, not a holiday quirk", [
+        "Australia's competition regulator spent this sales period looking at countdown timers whose offers continue past the stated end date, along with other pressure tactics such as false low-stock claims ([accc.gov.au](https://www.accc.gov.au/media-release/accc-warns-against-misleading-%E2%80%98storewide%E2%80%99-or-%E2%80%98limited-time%E2%80%99-black-friday-sales-claims)). That action is Australian, not European or American. It still names the same pattern many checkout pages use everywhere.",
+        "In the EU, the Digital Services Act already prohibits dark patterns on online platforms: deceptive design that impairs a person's ability to make a free and informed decision ([digital-strategy.ec.europa.eu](https://digital-strategy.ec.europa.eu/en/policies/digital-services-act)). Consumer authorities have also treated fake countdown timers as a specific problem: a timer that resets with the same offer still valid, or that expires while the offer remains ([commission.europa.eu](https://commission.europa.eu/topics/consumers/consumer-rights-and-complaints/enforcement-consumer-protection/sweeps_en)).",
+        "So this is not a new trick that slipped through. It is a design pattern regulators can already describe in one sentence.",
+      ]],
+      ["If the deadline isn't real, don't put a clock on it", [
+        "If I were reviewing a checkout this week, I would ask one question: what happens when the timer hits zero?",
+        "If the price changes, the clock can stay. If the price does not change, the clock should not have been there.",
+        { list: ["a real deadline can be written in plain language, and it should still be true tomorrow;", "a stock count can stay if it is actually the stock;", "a timer that resets, or a sale that continues after \"the end,\" is not merchandising. It is a misleading interface."] },
+        "People don't need less time to decide. They need an honest one.",
+      ]],
+    ],
+  },
   "more-valued-than-our-jobs": {
     hideCover: true,
     date: "November 27, 2026",
