@@ -55,7 +55,7 @@ const posts: Record<string, Post> = {
 
   "agent-optimizes-goal-is-the-design": {
     hideCover: true,
-    date: "November 26, 2026",
+    date: "November 30, 2026",
     cover: { src: "/blog/agent-optimizes-goal-is-the-design.gif", alt: "An animated iPhone on a soft light-grey background showing an agent optimization app: a sage-green Goal: Reduce churn card with retention ticking up, guardrail chips Easy cancel, Clear consent and Accessible, a proposed change to hide the Cancel button that gets a red Blocked by guardrail badge, and a pull request marked Ready for review." },
     type: "Article",
     time: "3 min",
