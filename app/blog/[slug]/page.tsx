@@ -56,7 +56,7 @@ const posts: Record<string, Post> = {
 
   "taste-won-the-vote": {
     hideCover: true,
-    date: "November 27, 2026",
+    date: "December 1, 2026",
     cover: { src: "/blog/taste-won-the-vote.jpg", alt: "A silver laptop on a soft blush-pink surface beside a sage vase and a cream notebook, showing a blind design review titled Which is Better? with two versions of the same profile card: card A, by a designer, is a tasteful photo card whose Get In Touch button fails at 1.9:1 contrast, and card B, by an AI model, is plainer but passes at 16.8:1." },
     type: "Article",
     time: "3 min",
