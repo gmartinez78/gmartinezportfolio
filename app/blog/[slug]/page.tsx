@@ -57,7 +57,7 @@ const posts: Record<string, Post> = {
   "taste-won-the-vote": {
     hideCover: true,
     date: "November 27, 2026",
-    cover: { src: "/blog/taste-won-the-vote.jpg", alt: "Hands typing on a silver laptop on a light oak table against a soft blush-pink wall beside a cup of coffee, showing a blind design review that asks Which design would you ship?, with the chosen festival design flagged for a Get tickets button at 1.3:1 contrast that fails WCAG AA." },
+    cover: { src: "/blog/taste-won-the-vote.jpg", alt: "A silver laptop on a soft blush-pink surface beside a sage vase and a cream notebook, showing a blind design review titled Which is Better? with two versions of the same profile card: card A, by a designer, is a tasteful photo card whose Get In Touch button fails at 1.9:1 contrast, and card B, by an AI model, is plainer but passes at 16.8:1." },
     type: "Article",
     time: "3 min",
     title: "Taste Won the Vote. The Button Still Has to Be Readable.",
