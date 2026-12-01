@@ -53,6 +53,39 @@ const posts: Record<string, Post> = {
     ],
   },
 
+
+  "taste-won-the-vote": {
+    hideCover: true,
+    date: "November 27, 2026",
+    cover: { src: "/blog/taste-won-the-vote.jpg", alt: "Hands typing on a silver laptop on a light oak table against a soft blush-pink wall beside a cup of coffee, showing a blind design review that asks Which design would you ship?, with the chosen festival design flagged for a Get tickets button at 1.3:1 contrast that fails WCAG AA." },
+    type: "Article",
+    time: "3 min",
+    title: "Taste Won the Vote. The Button Still Has to Be Readable.",
+    seoTitle: "Taste Won the Vote. The Button Still Has to Be Readable",
+    intro: "One line from Briana (Mazzio) May's HUMAN.md manifesto stayed with me this week: \"'Correct' is the lowest bar in the building. Step over it and keep walking.\" I agree with most of that manifesto. This is the line I'd push back on, and a new design benchmark shows why.",
+    keywords: ["design taste", "accessibility", "AI design benchmark", "color contrast", "design careers", "AI product designer"],
+    sections: [
+      ["What the designers chose", [
+        "Contra Labs built a design benchmark mostly from real client briefs and asked 35 professional designers to vote blindly between designs ([contralabs.com](https://contralabs.com/research/frontier-design-benchmark)). Every design was also graded on a rubric of 34 dimensions, such as type hierarchy, spacing and contrast.",
+        "The designs made by human designers came sixth of 16 on that rubric, behind several AI models. They lost points for execution mistakes such as \"a button label too dark to read against its background.\" Designers still chose them in 74% of votes ([contralabs.com](https://contralabs.com/research/frontier-design-benchmark)).",
+      ]],
+      ["Two ways to read it", [
+        "The taste reading says this proves the manifesto right ([human-md.ai](https://www.human-md.ai/)). People respond to tension, surprise and a point of view, and no rubric captures that. Correct is the floor; feeling is the job.",
+        "The correctness reading says the button label was too dark to read. For someone with low vision, that design isn't less tasteful. It's unusable, and they never got a vote.",
+        "I'm with the second reading, without giving up on the first. Taste is why people choose a product. Correct is what lets everyone use it. \"Correct\" isn't the lowest bar to step over; it's the floor everyone else is standing on.",
+      ]],
+      ["Why this matters more now", [
+        "What stood out to me in those results is who did better on the checkable part. The best models scored higher than the human designs on the rubric, the part that looks at contrast, spacing and whether everything renders whole. And models are catching up on taste too: designers picked one model that is still in stealth over the human designs 20 times out of 28 ([contralabs.com](https://contralabs.com/research/frontier-design-benchmark)).",
+        "That changes the excuse. For years, missing contrast or a cut-off label could pass as a deadline problem. If an AI can spot an unreadable button in seconds, shipping one is a choice. The designers who stand out won't be the ones who trade correctness for taste. They'll be the ones who bring the taste and refuse to let it cost anyone access.",
+        "Working on accessibility in enterprise products taught me that the \"boring\" correct details are often the whole experience for someone. A person who can't read the button never sees the delight around it.",
+      ]],
+      ["A Friday note to self", [
+        "In the spirit of HUMAN.md, here is the version I'd pin above my own desk:",
+        { list: ["break rules on purpose, but never the ones that decide who can use the product;", "let AI check what can be checked, and spend my own time on what can't; and", "judge the work by the person who would struggle most with it."] },
+        "Delight still matters. I want it in everything I design. I just want it standing on something solid.",
+      ]],
+    ],
+  },
   "agent-optimizes-goal-is-the-design": {
     hideCover: true,
     date: "November 30, 2026",
