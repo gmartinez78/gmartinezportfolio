@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { X } from "lucide-react";
 import { BookACallLink } from "../../components/book-a-call-link";
@@ -28,6 +28,15 @@ export default function ContactPage() {
   const socialLinks = siteContent.contact.details.filter((detail) => (
     detail.href && !detail.href.startsWith("mailto:")
   ));
+
+  // Prefill from blog links: /contact/?interest=support&about=<article title>
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const interest = params.get("interest");
+    const about = params.get("about")?.slice(0, 160);
+    if (interest && CONTACT_INTERESTS.includes(interest)) setSelectedInterests([interest]);
+    if (about) setMessage((current) => current || `About your article "${about}":\n\n`);
+  }, []);
 
   function toggleInterest(interest: string) {
     setSelectedInterests((selected) => (
