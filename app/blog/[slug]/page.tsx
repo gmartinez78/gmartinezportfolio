@@ -12,7 +12,10 @@ type Post = { type: string; time: string; title: string; intro: string; sections
 function renderInline(text: string) {
   return text.split(/(\[[^\]]+\]\([^)\s]+\)|\*\*[^*]+\*\*|\*[^*]+\*)/g).filter(Boolean).map((part, i) => {
     const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
-    if (link) return <a key={i} href={link[2]} className="underline decoration-[#1183D0]/40 underline-offset-4 transition-colors hover:text-[#0E6FB4]">{link[1]}</a>;
+    if (link) {
+      const external = /^https?:\/\//.test(link[2]);
+      return <a key={i} href={link[2]} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="underline decoration-[#1183D0]/40 underline-offset-4 transition-colors hover:text-[#0E6FB4]">{link[1]}</a>;
+    }
     if (part.startsWith("**") && part.endsWith("**")) return <strong key={i} className="font-semibold text-[#141114]">{part.slice(2, -2)}</strong>;
     if (part.startsWith("*") && part.endsWith("*") && part.length > 2) return <em key={i}>{part.slice(1, -1)}</em>;
     return part;
@@ -27,6 +30,32 @@ function renderBody(body: string | Block[]) {
 }
 
 const posts: Record<string, Post> = {
+  "for-anyone-who-lives-away": {
+    hideCover: true,
+    date: "December 3, 2026",
+    cover: { src: "/blog/for-anyone-who-lives-away.gif", alt: "A flat lay on a light wood table: the closed Viaja a Caracas coloring book tilted behind an open book showing a black-line teleférico illustration, with colored pencils, a watercolor palette and small gold stars around it. In the animation the pages turn through more Caracas illustrations: a plaza, a church, a cathedral and a street." },
+    type: "Article",
+    time: "2 min",
+    title: "For Anyone Who Lives Away: I Colored Memories Instead of Bunnies",
+    seoTitle: "For Anyone Who Lives Away: I Colored Memories Instead of Bunnies",
+    intro: "This is for anyone who lives away from Venezuela and wants to connect with their roots, or simply wants something relaxing. And if you love to color, it is for you too.",
+    keywords: ["Venezuela", "Caracas", "coloring book", "Viaja a Caracas", "living abroad", "AI and creativity"],
+    sections: [
+      ["", [
+        "Sometimes I need to make things that are just for me, and to remember where I come from. I started with ideas on paper. Then I used AI to speed everything up, and I managed to put together a complete book.",
+        "What matters to me is not the speed. It is that AI lets me create things that also remind me I need breaks. Instead of coloring bunnies, I wanted to color memories of my favorite cities in Venezuela.",
+      ]],
+      ["Caracas first", [
+        "The first one is Caracas. For me, Caracas means a process of growth. I always went to Caracas for weddings, paperwork, or changes, and it still marked me.",
+        "That is the city in *Viaja a Caracas: Colorea sus lugares más icónicos*, a Spanish-language coloring book with 20 illustrations: the teleférico, the plazas, the churches, the monuments, the streets. It is the first book in the series *Viaja a Venezuela para colorear*. More will be added, one by one. *Viaja a Barquisimeto* is already out too, the second book in the series.",
+        "If you're curious:",
+        { list: ["*Viaja a Caracas*: [Amazon España/Europa](https://amzn.eu/d/09Q8odEq) · [Amazon US](https://a.co/d/0dcuOOBa)", "*Viaja a Barquisimeto*: [Amazon US](https://a.co/d/02O1WDfs)"] },
+      ]],
+      ["One last thing", [
+        "Right now, AI is feeding a lot of anxiety about work. I understand it. But it also has very positive things for creativity. For me, it helped me make something I needed, and it reminded me to take a break.",
+      ]],
+    ],
+  },
   "a-site-cant-be-only-a-little-accessible": {
     hideCover: true,
     date: "December 3, 2026",
