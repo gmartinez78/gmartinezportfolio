@@ -61,6 +61,7 @@ export function ProjectTeaserCard({
   return (
     <Link
       id={id}
+      data-ga-location="project_card"
       data-home-card-id={dataCardId}
       href={href}
       onMouseEnter={(event) => {

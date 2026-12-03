@@ -3,6 +3,9 @@ import { inter, playfairDisplay } from "../lib/fonts";
 import { LanguageProvider } from "../lib/i18n/language-context";
 import { defaultDescription, defaultTitle, getPersonSchema, getWebsiteSchema, siteUrl } from "../lib/seo";
 import { SiteRail } from "../components/site-rail";
+import { AnalyticsTracker } from "../components/analytics-tracker";
+import { ConsentBanner } from "../components/consent-banner";
+import { ANALYTICS_HEAD_SCRIPT, GA_MEASUREMENT_ID } from "../lib/analytics";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -58,6 +61,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning className={`${inter.variable} ${playfairDisplay.variable} font-sans`}>
+      <head>
+        {/* Consent Mode v2 defaults (all denied) must run before gtag.js loads. */}
+        <script dangerouslySetInnerHTML={{ __html: ANALYTICS_HEAD_SCRIPT }} />
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} />
+      </head>
       <body className={`${inter.variable} font-inter`} suppressHydrationWarning>
         <script
           type="application/ld+json"
@@ -68,6 +76,8 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(getPersonSchema()) }}
         />
         <LanguageProvider>
+          <ConsentBanner />
+          <AnalyticsTracker />
           <SiteRail />
           <div className="min-h-dvh lg:pl-20">{children}</div>
         </LanguageProvider>

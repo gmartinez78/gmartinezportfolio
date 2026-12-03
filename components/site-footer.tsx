@@ -6,10 +6,13 @@ import { usePublicSiteContent } from "../lib/cms/public";
 import { useTranslate } from "../lib/i18n/use-translate";
 import { BookACallLink } from "./book-a-call-link";
 import { LogoMark } from "./site-header";
+import { CookieSettingsButton, consentCopy } from "./consent-banner";
+import { useLanguage } from "../lib/i18n/language-context";
 
 export function SiteFooter() {
   const { siteContent } = usePublicSiteContent();
   const translate = useTranslate();
+  const { language } = useLanguage();
   const footerLinks = [{ label: translate("footer.home"), href: "/" }, ...siteContent.nav.links];
   const footerSocial = siteContent.footer.social_links;
 
@@ -83,9 +86,13 @@ export function SiteFooter() {
       <div className="border-t border-[#141114]/10" />
 
       <div className="max-w-[1200px] mx-auto px-6 py-5 md:px-10 lg:px-20 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <span className="text-[13px] text-[#74666c]">
-          {siteContent.footer.copyright}
-        </span>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-[#74666c]">
+          <span>{siteContent.footer.copyright}</span>
+          <Link href={withBasePath("/privacy/")} className="underline-offset-4 transition-colors hover:text-[#e9608a] hover:underline">
+            {consentCopy[language]?.privacy ?? consentCopy.en.privacy}
+          </Link>
+          <CookieSettingsButton className="underline-offset-4 transition-colors hover:text-[#e9608a] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e9608a] focus-visible:ring-offset-2" />
+        </div>
         <div className="flex items-center gap-4 text-[#141114]">
           <a
             href={normalizeNavigableHref(footerSocial[0]?.href ?? "#")}

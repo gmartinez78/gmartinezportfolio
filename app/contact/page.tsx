@@ -1,5 +1,6 @@
 "use client";
 
+import { describeVisitSource, trackEvent } from "@/lib/analytics";
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { X } from "lucide-react";
@@ -54,13 +55,17 @@ export default function ContactPage() {
     const subject = interestLabels.length > 0
       ? `Portfolio inquiry: ${interestLabels.join(", ")}`
       : "Portfolio inquiry";
+    const visitSource = describeVisitSource();
     const body = [
       `Name: ${name}`,
       `Email: ${email}`,
       ...(interestLabels.length > 0 ? [`Interested in: ${interestLabels.join(", ")}`] : []),
+      ...(visitSource ? [`Source: ${visitSource}`] : []),
       "",
       message,
     ].join("\n");
+
+    trackEvent("contact_submit", { method: "mailto", interests: selectedInterests.join(",") || "none" });
 
     window.location.href = `${emailHref}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }

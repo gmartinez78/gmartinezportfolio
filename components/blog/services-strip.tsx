@@ -5,7 +5,7 @@ import { withBasePath } from "@/lib/site";
 /** Slim "work with me" strip for the blog index. Services match the contact form interests. */
 export function ServicesStrip() {
   return (
-    <aside aria-labelledby="services-strip-heading" className="mt-8 flex flex-col gap-5 rounded-[18px] border border-[#d7e8f7] bg-white px-6 py-5 md:flex-row md:items-center md:justify-between md:px-8">
+    <aside data-ga-location="work_with_me_strip" aria-labelledby="services-strip-heading" className="mt-8 flex flex-col gap-5 rounded-[18px] border border-[#d7e8f7] bg-white px-6 py-5 md:flex-row md:items-center md:justify-between md:px-8">
       <div className="max-w-[760px]">
         <h2 id="services-strip-heading" className="text-base font-semibold text-[#0e2951]">Work with me</h2>
         <p className="mt-1 text-sm leading-6 text-[#4a6178]">

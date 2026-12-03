@@ -35,7 +35,7 @@ export function BookPromoCards({ books }: { books: Book[] }) {
         ];
         if (esFirst) stores.reverse();
         return (
-          <li key={book.title} className="flex flex-col overflow-hidden rounded-[18px] border border-[#d7e8f7] bg-white shadow-[0_10px_34px_rgba(14,41,81,0.06)]">
+          <li key={book.title} data-ga-book={book.title} className="flex flex-col overflow-hidden rounded-[18px] border border-[#d7e8f7] bg-white shadow-[0_10px_34px_rgba(14,41,81,0.06)]">
             <div className="aspect-[97/60] overflow-hidden bg-[#f3ece4]">
               <img src={withBasePath(book.image.src)} alt={book.image.alt} width={book.image.width} height={book.image.height} loading="lazy" decoding="async" className="h-full w-full object-cover" />
             </div>
