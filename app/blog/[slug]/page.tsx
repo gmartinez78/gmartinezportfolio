@@ -27,6 +27,39 @@ function renderBody(body: string | Block[]) {
 }
 
 const posts: Record<string, Post> = {
+  "a-site-cant-be-only-a-little-accessible": {
+    hideCover: true,
+    date: "December 3, 2026",
+    cover: { src: "/blog/a-site-cant-be-only-a-little-accessible.gif", alt: "Two hands in sage knit sleeves hold a tablet on a warm sand table beside a grocery tote and a bowl of grapes, showing a Grove grocery app. A screen-reader focus ring moves from the search field onto a product, then stops on an unlabeled filter icon whose caption reads only Button." },
+    type: "Article",
+    time: "3 min",
+    title: "Twenty Years On, a Site Can't Be Only a Little Accessible.",
+    seoTitle: "Twenty Years On, a Site Can't Be Only a Little Accessible",
+    intro: "Today is the International Day of Persons with Disabilities. The UN is not asking teams to post a kind message. It is marking twenty years of a rights convention by looking at a gap product work still treats as optional: whether information is actually reachable.",
+    keywords: ["accessibility", "information accessibility", "CRPD", "European Accessibility Act", "inclusive design", "UX design"],
+    sections: [
+      ["The unfinished work is information, not a poster", [
+        "The 2026 theme is \"The CRPD at 20: Building on Progress, Advancing the Future,\" twenty years after the Convention on the Rights of Persons with Disabilities was adopted. The official observance is meant to examine remaining gaps in information accessibility and inclusive communication, and how digital products affect participation and employment ([un.org](https://www.un.org/en/observances/day-of-persons-with-disabilities)). An estimated 1.3 billion people live with significant disability, about 16% of the world's population ([un.org](https://www.un.org/en/observances/day-of-persons-with-disabilities)).",
+        "That is a product problem. If someone cannot find the price, complete a grocery order, or read the information a service is built around, they are not included in the product. A commemorative post does not fix that.",
+      ]],
+      ["Europe already made this an obligation", [
+        "In the EU, accessibility requirements have applied since 28 June 2025 to covered products and services placed on the market after that date, including online shops ([europa.eu](https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/accessibility/index_en.htm)).",
+        "A French court has already said what that means in practice. On 4 June 2026, the Tribunal judiciaire de Caen, in an emergency injunction, ordered Carrefour France to make its e-commerce services — carrefour.fr and the Carrefour mobile app — conform to the accessibility requirements of the French Consumer Code and the arrêté of 9 October 2023, under a penalty of €500 per day, six months after the order ([interetaagir.org](https://www.interetaagir.org/wp-content/uploads/2026/06/TJ-de-Caen-ord.-4-juin-2026_API-DV-et-DROIT-PLURIEL-c.-CARREFOUR.pdf)). Six months later is 4 December.",
+        "The court recorded that Carrefour's own accessibility statement put conformity at 71.21% against the RGAA, and wrote that the e-commerce site \"cannot be only a little accessible; it must be wholly so\" (\"ne peut pas être seulement un peu accessible, il doit l'être totalement\") ([interetaagir.org](https://www.interetaagir.org/wp-content/uploads/2026/06/TJ-de-Caen-ord.-4-juin-2026_API-DV-et-DROIT-PLURIEL-c.-CARREFOUR.pdf)).",
+        "This is a civil injunction with a daily penalty, not an administrative fine, and I am not claiming whether the order has been met. I am claiming that the court refused to treat a partial score as enough.",
+      ]],
+      ["Two ways to read a 71% score", [
+        "The progress reading says 71% is evidence of work already done. Accessibility is hard, large sites improve in stages, and an awareness day is for celebrating that movement. A score that high, in this view, should not be treated as failure.",
+        "The rights reading says a grocery service that is 71% accessible is still closed to the person who hits the unlabeled field, the image with no useful alternative, or the form they cannot complete. Partial progress is real. It is not the same as access.",
+        "I'm with the second. A little accessible is not accessible. The court said that plainly, and it matches what information accessibility actually demands: the person has to be able to use the service, not merely encounter a better percentage than last year.",
+      ]],
+      ["The work is still in the product", [
+        "If today is going to mean something in a product team, it is not a branded graphic. It is whether a person using a screen reader can get through the flow the business already offers everyone else.",
+        { list: ["treat information accessibility as an obligation of result, not a backlog theme;", "do not mistake a mid-range audit score for a usable service;", "judge the work by whether someone can complete the task, not by whether the company posted about the day."] },
+        "Twenty years after a treaty, the gap is still in the interface. That is the work.",
+      ]],
+    ],
+  },
   "more-valued-than-our-jobs": {
     hideCover: true,
     date: "November 27, 2026",
