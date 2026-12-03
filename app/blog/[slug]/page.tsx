@@ -61,6 +61,38 @@ const posts: Record<string, Post> = {
       ]],
     ],
   },
+  "agent-in-production-needs-a-way-to-be-wrong": {
+    hideCover: true,
+    date: "December 4, 2026",
+    cover: { src: "/blog/agent-in-production-needs-a-way-to-be-wrong.gif", alt: "A silver laptop on a dusty-teal desk, a hand on the trackpad beside a cream mug and notebook, showing an agent-run console. A shipping update fails, an Undo button and a Permission denied badge appear, and a Needs a person handoff card slides in with a Take over action." },
+    type: "Article",
+    time: "3 min",
+    title: "An Agent in Production Still Needs a Way to Be Wrong.",
+    seoTitle: "An Agent in Production Still Needs a Way to Be Wrong",
+    intro: "It's the last day of AWS re:Invent, a week framed around putting AI agents into production. The design problem that does not get solved on a keynote stage is what happens when the agent is wrong.",
+    keywords: ["AI agents", "AI product design", "enterprise UX", "human in the loop", "undo", "AWS re:Invent"],
+    sections: [
+      ["Production is not a demo that happens to be live", [
+        "Amazon's own preview of the conference said the conversation has shifted. Where last year introduced the concept, this year is \"the year organizations put AI agents to work running real operations,\" including how to run them safely and securely ([aboutamazon.com](https://www.aboutamazon.com/news/aws/what-is-aws-reinvent)). The Data and AI keynote was billed around getting agents into production ([aws.amazon.com](https://aws.amazon.com/events/reinvent/sessions/keynotes/)).",
+        "That is a different problem from a polished walkthrough. In a demo, the happy path is the point. In production, the agent already has permission to do something that affects a customer, a record, or a system of record. The design has to assume it will sometimes do the wrong thing.",
+      ]],
+      ["Two ways to treat a mistake", [
+        "The infrastructure argument says production is a reliability problem. Better models, better evaluation, better security, and the error rate will fall. When something goes wrong, engineering will see it in the logs. The interface, in this view, is not the main risk.",
+        "The operations argument says an agent in production still needs a way to fail in front of a person: an undo, clear permissions, an audit trail, and a clean handoff when it should stop. Logs help the team later. They do not help the person who has to reverse a change now.",
+        "I'm with the second. Quality and security matter. They are not a substitute for a designed recovery.",
+      ]],
+      ["What \"wrong\" looks like when it is already live", [
+        "An agent that books the wrong thing, changes an access right, or sends a message to a customer has already acted. If there is no undo, no record of what it did, and no way to pass the case to a person, it is not in production. It is a demo with real consequences.",
+        "In the enterprise products I've worked on, the hard part of automation was never the successful run. It was the moment someone had to interrupt it, understand what already changed, and take the next step without making the damage worse.",
+        "That is design work:",
+        { list: ["undo, or a clear reversal, for actions that should not be permanent on the first try;", "permissions that are visible before the agent acts, and denied when it should not;", "an audit trail a person can actually read, not only a log a system can store;", "a handoff that moves the case to a human with the context of what was attempted and what failed."] },
+      ]],
+      ["Don't ship the demo as the operating model", [
+        "If this week is really about agents in production, the question I would take back to a team is not how impressive the run looked. It is whether a person can stop it, reverse it, and take over when it is wrong.",
+        "A production agent that cannot be undone is not finished. It is only unsupervised.",
+      ]],
+    ],
+  },
   "a-site-cant-be-only-a-little-accessible": {
     hideCover: true,
     date: "December 3, 2026",
