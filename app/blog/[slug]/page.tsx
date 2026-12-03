@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -5,6 +6,10 @@ import { withBasePath } from "@/lib/site";
 import { SiteFooter } from "@/components/site-footer";
 import { BLOG_POSTS } from "@/lib/blog-posts";
 import { buildMetadata, getArticleSchema, getBreadcrumbSchema } from "@/lib/seo";
+import { BOOK_PROMOS, contactHref, getPostPromo } from "@/lib/blog-promo";
+import { RelatedArticleCards } from "@/components/blog/related-article-cards";
+import { InlineContactLine, RelatedProjectCard, TalkAboutThisBox } from "@/components/blog/post-promo";
+import { BookPromoCards } from "@/components/blog/book-promo-cards";
 
 type Block = string | { list: string[] };
 type Post = { type: string; time: string; title: string; intro: string; sections: Array<[string, string | Block[]]>; cover?: { src: string; alt: string }; hideCover?: boolean; date?: string; keywords?: string[]; seoTitle?: string };
@@ -641,6 +646,34 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   });
 }
 
+const STOPWORDS = new Set(["about", "after", "again", "being", "could", "design", "every", "from", "have", "into", "just", "more", "only", "other", "same", "that", "their", "them", "there", "these", "they", "this", "what", "when", "where", "which", "while", "with", "without", "would", "your", "yours"]);
+
+function topicTokens(slug: string, post: Post | undefined) {
+  const summary = BLOG_POSTS.find((item) => item.slug === slug);
+  const phrases = (post?.keywords ?? []).map((k) => k.toLowerCase());
+  const text = [...phrases, post?.title ?? summary?.title ?? "", summary?.description ?? ""].join(" ").toLowerCase();
+  const words = new Set(text.split(/[^a-z0-9áéíóúñ]+/).filter((w) => w.length > 3 && !STOPWORDS.has(w)));
+  if (/\bai\b/.test(text)) words.add("ai");
+  return { phrases: new Set(phrases), words };
+}
+
+/** Related posts: shared keywords first, then shared topic words, then most recent. */
+function pickRelated(slug: string, post: Post) {
+  const current = topicTokens(slug, post);
+  return BLOG_POSTS
+    .filter((item) => item.published && item.slug !== slug && posts[item.slug])
+    .map((item, index) => {
+      const other = topicTokens(item.slug, posts[item.slug]);
+      let score = 0;
+      for (const p of other.phrases) if (current.phrases.has(p)) score += 3;
+      for (const w of other.words) if (current.words.has(w)) score += 1;
+      return { item, score, index };
+    })
+    .sort((a, b) => b.score - a.score || b.item.publishedAt.localeCompare(a.item.publishedAt) || a.index - b.index)
+    .slice(0, 3)
+    .map(({ item }) => item);
+}
+
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = posts[slug];
@@ -665,7 +698,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     { name: "Blog", path: "/blog/" },
     { name: post.title, path: `/blog/${slug}/` },
   ]);
-  const related = BLOG_POSTS.filter((item) => item.published && item.slug !== slug).slice(0, 2);
+  const related = pickRelated(slug, post);
+  const promo = getPostPromo(slug, { title: post.title, description, keywords: post.keywords });
+  const bookPromo = BOOK_PROMOS[slug];
+  const talkHref = contactHref(promo, post.title);
+  // Soft inline line after roughly the middle section (only for posts with 3+ sections).
+  const inlineAfter = promo.showInlineCta && post.sections.length >= 3 ? Math.ceil(post.sections.length / 2) - 1 : -1;
   return (
     <main className="min-h-screen bg-white text-[var(--ui-color-text-body)] lg:my-2 lg:mr-2 lg:overflow-clip lg:rounded-[28px] lg:border lg:border-[#e5eef7] lg:shadow-[0_10px_34px_rgba(14,41,81,0.06)]">
       {articleSchema ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} /> : null}
@@ -695,28 +733,38 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             </div>
           )}
           <div className="mx-auto mt-14 max-w-[720px] space-y-12">
-            {post.sections.map(([heading, body], i) => (
-              <section key={heading || i}>
-                {heading ? <h2 className="text-3xl font-semibold tracking-[var(--ui-tracking-heading)] text-[#141114]">{heading}</h2> : null}
-                {renderBody(body)}
-              </section>
-            ))}
-            {related.length > 0 ? (
-              <section className="border-t border-[#e5eef7] pt-12" aria-labelledby="related-articles-heading">
-                <h2 id="related-articles-heading" className="text-3xl font-semibold tracking-[var(--ui-tracking-heading)] text-[#141114]">Related articles</h2>
-                <ul className="mt-6 space-y-4">
-                  {related.map((item) => (
-                    <li key={item.slug}>
-                      <Link href={withBasePath(`/blog/${item.slug}`)} className="text-lg font-semibold text-[#0e2951] underline decoration-[#1183D0]/40 underline-offset-4 transition-colors hover:text-[#0E6FB4]">
-                        {item.title}
-                      </Link>
-                      <p className="mt-1 text-base leading-7 text-[var(--ui-color-text-body)]">{item.description}</p>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ) : null}
+            {post.sections.map(([heading, body], i) => {
+              const promoHere = bookPromo && heading === bookPromo.section ? bookPromo : null;
+              let renderedBody = renderBody(body);
+              if (promoHere?.replaceList && Array.isArray(body)) {
+                const listIndex = body.findIndex((block) => typeof block !== "string");
+                if (listIndex >= 0) {
+                  renderedBody = [
+                    <Fragment key="before">{renderBody(body.slice(0, listIndex))}</Fragment>,
+                    <BookPromoCards key="book-promo" books={promoHere.books} />,
+                    <Fragment key="after">{renderBody(body.slice(listIndex + 1))}</Fragment>,
+                  ];
+                }
+              }
+              return (
+                <div key={heading || i} className="space-y-12">
+                  <section>
+                    {promoHere?.media ? (
+                      <figure className="mb-10 overflow-hidden rounded-[18px] bg-[#f3ece4] lg:-mx-16">
+                        <img src={withBasePath(promoHere.media.src)} alt={promoHere.media.alt} width={promoHere.media.width} height={promoHere.media.height} decoding="async" className="aspect-video h-auto w-full object-cover" />
+                      </figure>
+                    ) : null}
+                    {heading ? <h2 className="text-3xl font-semibold tracking-[var(--ui-tracking-heading)] text-[#141114]">{heading}</h2> : null}
+                    {renderedBody}
+                  </section>
+                  {i === inlineAfter ? <InlineContactLine href={talkHref} /> : null}
+                </div>
+              );
+            })}
+            {promo.project ? <RelatedProjectCard project={promo.project} /> : null}
+            {promo.showClosingCta ? <TalkAboutThisBox href={talkHref} /> : null}
           </div>
+          <RelatedArticleCards posts={related} />
         </article>
       </div>
       <SiteFooter />
