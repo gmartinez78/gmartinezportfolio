@@ -38,5 +38,13 @@
     "image": "/shop/navidad-ponche-estudio.webp",
     "alt": "Taza Échame un poquito con vasos de ponche crema y flores navideñas",
     "url": ""
+  },
+  {
+    "slug": "dulces",
+    "name": "Dulces venezolanos",
+    "description": "Quesillo con caramelo, golfeados, bocadillos de guayaba y otros dulces en un patrón envolvente sin texto.",
+    "image": "/shop/navidad-dulces-estudio.webp",
+    "alt": "Taza ilustrada con quesillo al frente y dulces venezolanos alrededor",
+    "url": ""
   }
 ]
