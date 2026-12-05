@@ -2,28 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import products from "./navidad.json";
+import CheckoutButton from "./checkout-button";
 
 export const metadata: Metadata = {
   title: "Tienda | Greddys Martinez",
   description: "Tazas ilustradas por Greddys Martinez, inspiradas en los sabores y las tradiciones de Venezuela.",
 };
 
-function fourthwallProduct(href: string) {
-  try {
-    const url = new URL(href);
-    if (
-      url.origin === "https://greddys-martinez-shop.fourthwall.com" &&
-      /^\/(?:[a-z]{2}(?:-[a-z]{2,3})?\/)?products\/[a-z0-9-]+\/?$/.test(url.pathname)
-    ) return url.href;
-  } catch {
-    // Products without an active listing are shown without a buy link.
-  }
-  return null;
-}
-
 export default function ShopPage() {
-  const hasCheckout = products.some((product) => fourthwallProduct(product.url));
-
   return (
     <main lang="es" className="min-h-dvh bg-white text-[#211d21]">
       <div className="mx-auto max-w-[78rem] px-5 sm:px-8 lg:px-12">
@@ -41,7 +27,6 @@ export default function ShopPage() {
 
         <section aria-label="Tazas de Navidad venezolana" className="grid gap-x-7 gap-y-9 pb-10 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((product) => {
-            const href = fourthwallProduct(product.url);
             return (
               <article key={product.slug} id={product.slug} className="flex flex-col border-b border-[#e7e2e5] pb-5">
                 <div className="relative aspect-[5/4] overflow-hidden rounded-lg border border-[#eee9eb] bg-white">
@@ -50,22 +35,15 @@ export default function ShopPage() {
                 <p className="mt-4 text-xs font-medium text-[#62545f]">Cerámica blanca · 11 oz</p>
                 <h2 className="mt-1 text-xl font-semibold leading-snug">{product.name}</h2>
                 <p className="mb-2 mt-2 text-sm leading-relaxed text-[#5a505a]">{product.description}</p>
-                {href ? (
-                  <a
-                    className="mt-auto inline-flex min-h-11 w-fit items-center gap-1.5 rounded-sm text-sm font-semibold text-[#6b213d] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b213d]"
-                    href={href}
-                    aria-label={`Comprar en Fourthwall: ${product.name}`}
-                  >Comprar en Fourthwall <span aria-hidden="true">↗</span></a>
-                ) : (
-                  <p className="mt-auto flex min-h-11 items-center text-sm text-[#62545f]">Próximamente</p>
-                )}
+                <p className="mt-1 text-sm font-semibold">US$12,95</p>
+                <CheckoutButton slug={product.slug} name={product.name} />
               </article>
             );
           })}
         </section>
 
         <footer className="pb-9 text-sm text-[#5a505a]">
-          {hasCheckout && <p>Fourthwall gestiona el pago, la impresión y el envío.</p>}
+          <p>Al comprar, irás directamente al pago de Fourthwall. El envío y los impuestos se calculan allí.</p>
         </footer>
       </div>
     </main>
