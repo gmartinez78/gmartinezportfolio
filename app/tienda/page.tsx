@@ -5,7 +5,7 @@ import products from "./navidad.json";
 
 export const metadata: Metadata = {
   title: "Navidad venezolana | Tienda de Greddys Martinez",
-  description: "Dos tazas ilustradas inspiradas en la mesa navideña venezolana, por Greddys Martinez.",
+  description: "Una colección de tazas ilustradas inspiradas en la Navidad venezolana, por Greddys Martinez.",
 };
 
 export default function ShopPage() {
@@ -16,7 +16,7 @@ export default function ShopPage() {
         <header className="mt-5 rounded-[2rem] bg-[#f5e1e2] px-6 py-10 sm:px-12 sm:py-14">
           <p className="text-sm font-bold uppercase tracking-[.17em] text-[#67243c]">La tienda de Greddys</p>
           <h1 className="mt-3 max-w-2xl text-balance font-serif text-5xl leading-tight sm:text-7xl">Navidad a la venezolana</h1>
-          <p className="mt-4 max-w-lg text-lg leading-relaxed">De la mesa navideña al café de la mañana. Dos tazas ilustradas para acordarnos de casa.</p>
+          <p className="mt-4 max-w-lg text-lg leading-relaxed">De la mesa navideña al café de la mañana. Tazas ilustradas con los sabores, la música y las tradiciones que nos recuerdan a casa.</p>
         </header>
         <section className="my-8 grid gap-6 sm:grid-cols-2" aria-label="Colección de tazas navideñas">
           {products.map((p) => (
