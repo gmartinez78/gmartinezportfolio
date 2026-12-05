@@ -36,10 +36,10 @@ export default function CheckoutButton({ slug, name }: { slug: string; name: str
   }
   return (
     <div className="mt-auto">
-      <button type="button" onClick={buy} disabled={busy} aria-label={`Comprar ${name}`} className="inline-flex min-h-11 w-fit items-center gap-1.5 rounded-sm text-sm font-semibold text-[#6b213d] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b213d] disabled:opacity-70">
+      <button type="button" onClick={buy} disabled={busy} aria-label={`Comprar ${name}`} className="inline-flex min-h-11 w-fit items-center gap-1.5 rounded-sm text-sm font-semibold text-[#0e6fb4] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e6fb4] disabled:opacity-70">
         {busy ? "Abriendo el pago…" : "Comprar →"}
       </button>
-      {message && <p role="status" className="text-sm text-[#6b213d]">{message}</p>}
+      {message && <p role="status" className="text-sm text-[#0e6fb4]">{message}</p>}
     </div>
   );
 }
