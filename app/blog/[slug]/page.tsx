@@ -12,7 +12,7 @@ import { InlineContactLine, RelatedProjectCard, TalkAboutThisBox } from "@/compo
 import { BookPromoCards } from "@/components/blog/book-promo-cards";
 
 import { MUG_ARTICLE, MUG_ARTICLE_SLUG } from "@/lib/venezuelan-mug-article";
-import { MugCollectionCards } from "@/components/blog/mug-collection-cards";
+import { MugCollectionCards, MugCollectionHero } from "@/components/blog/mug-collection-cards";
 
 type Block = string | { list: string[] };
 type Post = { type: string; time: string; title: string; intro: string; sections: Array<[string, string | Block[]]>; cover?: { src: string; alt: string }; hideCover?: boolean; visuallyHideTitle?: boolean; date?: string; keywords?: string[]; seoTitle?: string };
@@ -759,6 +759,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <h1 className={post.visuallyHideTitle ? "sr-only" : "mt-7 max-w-[880px] text-[clamp(2rem,3.4vw,3.1rem)] font-semibold leading-[1.02] tracking-[-0.065em] text-[#141114]"}>{post.title}</h1>
             <p className="mt-8 max-w-[760px] text-xl leading-8 text-[#5c5960]">{post.intro}</p>
           </div>
+          {slug === MUG_ARTICLE_SLUG ? <div className="mx-auto mt-8 max-w-[848px]"><MugCollectionHero /></div> : null}
           {post.hideCover ? null : post.cover ? (
             <div className="relative mt-12 aspect-video overflow-hidden rounded-[18px] bg-[#aeb8c4]">
               <img src={withBasePath(post.cover.src)} alt={post.cover.alt} className="h-full w-full object-cover" />

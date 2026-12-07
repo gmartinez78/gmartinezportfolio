@@ -12,7 +12,7 @@ const cards = [
 ];
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1183D0]";
 
-export function MugCollectionCards() {
+export function MugCollectionHero() {
   const [playing, setPlaying] = useState(false);
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -22,18 +22,21 @@ export function MugCollectionCards() {
     return () => reduced.removeEventListener("change", sync);
   }, []);
 
-  return <section aria-labelledby="mug-collections">
-    <h2 id="mug-collections" className="text-3xl font-semibold tracking-[var(--ui-tracking-heading)] text-[#141114]">Explore the collections</h2>
-    <ul className="mt-6 grid gap-6 md:grid-cols-3 lg:-mx-16">
-      <li className="overflow-hidden rounded-[18px] border border-[#d7e8f7] bg-white shadow-[0_10px_34px_rgba(14,41,81,0.06)] md:col-span-3">
+  return <figure className="overflow-hidden rounded-[18px] border border-[#d7e8f7] bg-white shadow-[0_10px_34px_rgba(14,41,81,0.06)]">
         <a href={shop + cards[0].slug} aria-label="Shop the Venezuelan Christmas collection" className={`block rounded-[18px] ${focus}`}>
-          <img src={withBasePath(media + (playing ? "christmas-back-home.gif" : "christmas-back-home.jpg"))} alt="Two white mugs cycle through six Venezuelan Christmas designs as steam rises from one cup." height={800} width={1200} loading="lazy" decoding="async" className="aspect-[3/2] h-auto w-full object-contain" />
+          <img src={withBasePath(media + (playing ? "christmas-back-home.gif" : "christmas-back-home.jpg"))} alt="Two white mugs cycle through six Venezuelan Christmas designs as steam rises from one cup." height={800} width={1200} fetchPriority="high" decoding="async" className="aspect-[3/2] h-auto w-full object-contain" />
         </a>
         <div className="flex flex-wrap items-center justify-between gap-3 p-4 sm:px-6">
           <a href={shop + cards[0].slug} className={`inline-flex min-h-11 items-center font-semibold text-[#0e2951] underline underline-offset-4 ${focus}`}>Shop the Venezuelan Christmas collection</a>
           <button type="button" onClick={() => setPlaying(!playing)} className={`inline-flex min-h-11 items-center rounded-full border border-[#d7e8f7] px-4 text-sm font-semibold text-[#0e2951] ${focus}`}>{playing ? "Pause animation" : "Play animation"}</button>
         </div>
-      </li>
+      </figure>;
+}
+
+export function MugCollectionCards() {
+  return <section aria-labelledby="mug-collections">
+    <h2 id="mug-collections" className="text-3xl font-semibold tracking-[var(--ui-tracking-heading)] text-[#141114]">Explore the collections</h2>
+    <ul className="mt-6 grid gap-6 md:grid-cols-3 lg:-mx-16">
       {cards.map(({ title, slug, image, alt, description }) => <li key={slug} className="rounded-[18px] border border-[#d7e8f7] bg-white shadow-[0_10px_34px_rgba(14,41,81,0.06)]">
         <a href={shop + slug} className={`group flex h-full flex-col overflow-hidden rounded-[18px] ${focus}`}>
           <img src={withBasePath(media + image)} alt={alt} width={960} height={960} loading="lazy" decoding="async" className="aspect-square h-auto w-full object-cover" />
