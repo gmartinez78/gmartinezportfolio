@@ -3,6 +3,7 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { PersonalCaseCards } from "@/components/personal-case-study";
 import { useSearchParams } from "next/navigation";
 import { SiteFooter } from "../../components/site-footer";
 import { SiteHeader } from "../../components/site-header";
@@ -382,6 +383,8 @@ function ProjectsPage() {
           </section>
         ))}
       </Container>
+
+      {!activeTopic && activeFilters.length === 0 && <PersonalCaseCards />}
 
       {/* Social proof */}
       <section className="flex min-h-[160px] flex-col items-center gap-6 border-t border-[#bcd2ff]/40 px-6 py-10 text-center md:px-10 lg:px-20">
