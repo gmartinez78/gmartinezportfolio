@@ -11,8 +11,11 @@ import { RelatedArticleCards } from "@/components/blog/related-article-cards";
 import { InlineContactLine, RelatedProjectCard, TalkAboutThisBox } from "@/components/blog/post-promo";
 import { BookPromoCards } from "@/components/blog/book-promo-cards";
 
+import { MUG_ARTICLE, MUG_ARTICLE_SLUG } from "@/lib/venezuelan-mug-article";
+import { MugCollectionCards } from "@/components/blog/mug-collection-cards";
+
 type Block = string | { list: string[] };
-type Post = { type: string; time: string; title: string; intro: string; sections: Array<[string, string | Block[]]>; cover?: { src: string; alt: string }; hideCover?: boolean; date?: string; keywords?: string[]; seoTitle?: string };
+type Post = { type: string; time: string; title: string; intro: string; sections: Array<[string, string | Block[]]>; cover?: { src: string; alt: string }; hideCover?: boolean; visuallyHideTitle?: boolean; date?: string; keywords?: string[]; seoTitle?: string };
 
 function renderInline(text: string) {
   return text.split(/(\[[^\]]+\]\([^)\s]+\)|\*\*[^*]+\*\*|\*[^*]+\*)/g).filter(Boolean).map((part, i) => {
@@ -35,6 +38,7 @@ function renderBody(body: string | Block[]) {
 }
 
 const posts: Record<string, Post> = {
+  [MUG_ARTICLE_SLUG]: MUG_ARTICLE,
   "for-anyone-who-lives-away": {
     hideCover: true,
     date: "December 3, 2026",
@@ -752,7 +756,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               <span className="rounded-[var(--ui-radius-pill)] bg-[var(--ui-color-brand-primary)] px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] text-white">{post.type}</span>
               <span className="text-sm text-[#5c5960]">{post.date ?? "October 28, 2026"} · {post.time} read</span>
             </div>
-            <h1 className="mt-7 max-w-[880px] text-[clamp(2rem,3.4vw,3.1rem)] font-semibold leading-[1.02] tracking-[-0.065em] text-[#141114]">{post.title}</h1>
+            <h1 className={post.visuallyHideTitle ? "sr-only" : "mt-7 max-w-[880px] text-[clamp(2rem,3.4vw,3.1rem)] font-semibold leading-[1.02] tracking-[-0.065em] text-[#141114]"}>{post.title}</h1>
             <p className="mt-8 max-w-[760px] text-xl leading-8 text-[#5c5960]">{post.intro}</p>
           </div>
           {post.hideCover ? null : post.cover ? (
@@ -793,6 +797,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 </div>
               );
             })}
+            {slug === MUG_ARTICLE_SLUG ? <MugCollectionCards /> : null}
             {promo.project ? <RelatedProjectCard project={promo.project} /> : null}
             {promo.showClosingCta ? <TalkAboutThisBox href={talkHref} /> : null}
           </div>

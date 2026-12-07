@@ -98,6 +98,7 @@ type PostPromoOverride = {
 export const POST_PROMO_OVERRIDES: Record<string, PostPromoOverride> = {
   // Personal book post: promote the books, not client work.
   "for-anyone-who-lives-away": { project: null, hideInlineCta: true },
+  "building-a-venezuelan-mug-shop-with-ai": { project: null, hideInlineCta: true, hideClosingCta: true },
   "agent-optimizes-goal-is-the-design": { project: "calendarKeeper" },
   "ai-reads-feedback-designers-decide": { project: "calendarKeeper" },
   "tell-clients-how-you-use-ai": { project: "protecta", interest: "website" },

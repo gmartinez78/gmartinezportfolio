@@ -1,3 +1,5 @@
+import { MUG_ARTICLE_SUMMARY } from "./venezuelan-mug-article";
+
 export type BlogPostSummary = {
   slug: string;
   type: string;
@@ -15,6 +17,7 @@ export type BlogPostSummary = {
 };
 
 export const BLOG_POSTS: BlogPostSummary[] = [
+  MUG_ARTICLE_SUMMARY,
   { slug: "for-anyone-who-lives-away", type: "Article", time: "2 min", publishedAt: "2026-12-03", date: "December 3, 2026", published: true, cover: { src: "/blog/for-anyone-who-lives-away.gif", alt: "A flat lay on a light wood table: the closed Viaja a Caracas coloring book tilted behind an open book showing a black-line teleférico illustration, with colored pencils, a watercolor palette and small gold stars around it. In the animation the pages turn through more Caracas illustrations: a plaza, a church, a cathedral and a street." }, title: "For Anyone Who Lives Away: I Colored Memories Instead of Bunnies", description: "For anyone who lives away from Venezuela: I colored memories instead of bunnies. Viaja a Caracas is the first book in a series of Venezuelan cities." },
   { slug: "a-site-cant-be-only-a-little-accessible", type: "Article", time: "3 min", publishedAt: "2026-12-03", date: "December 3, 2026", published: true, cover: { src: "/blog/a-site-cant-be-only-a-little-accessible.gif", alt: "Two hands in sage knit sleeves hold a tablet on a warm sand table beside a grocery tote and a bowl of grapes, showing a Grove grocery app. A screen-reader focus ring moves from the search field onto a product, then stops on an unlabeled filter icon whose caption reads only Button." }, title: "Twenty Years On, a Site Can't Be Only a Little Accessible.", description: "On the International Day of Persons with Disabilities, twenty years after the CRPD, a French court told Carrefour a site can't be only a little accessible." },
   { slug: "agent-in-production-needs-a-way-to-be-wrong", type: "Article", time: "3 min", publishedAt: "2026-12-04", date: "December 4, 2026", published: true, homeLine: "A production agent that cannot be undone is not finished. It is only unsupervised.", cover: { src: "/blog/agent-in-production-needs-a-way-to-be-wrong.gif", alt: "A silver laptop on a dusty-teal desk, a hand on the trackpad beside a cream mug and notebook, showing an agent-run console. A shipping update fails, an Undo button and a Permission denied badge appear, and a Needs a person handoff card slides in with a Take over action." }, title: "An Agent in Production Still Needs a Way to Be Wrong.", description: "On the last day of AWS re:Invent, the design problem for agents in production is not the demo. It is undo, permissions, an audit trail, and a handoff when the agent is wrong." },
