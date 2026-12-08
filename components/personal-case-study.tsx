@@ -45,15 +45,19 @@ export function PersonalCaseStudy({ study }: { study: PersonalCase }) {
                 <h1 className="text-[clamp(2.35rem,5.5vw,4.2rem)] font-semibold leading-[1.05] tracking-tight">{study.title}</h1>
                 <p className="mt-5 text-lg leading-relaxed text-[#545058]">{study.summary}</p>
                 <p className="mt-6 font-semibold">{study.stat}<span className="ml-2 font-normal text-[#545058]">{study.statLabel}</span></p>
-                <a className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#141114] px-5 py-2 text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4" href={study.project}>{study.cta}<span aria-hidden="true">↗</span></a>
+                {study.slug !== "personal-portfolio" && (
+                  <a className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#141114] px-5 py-2 text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4" href={study.project}>{study.cta}<span aria-hidden="true">↗</span></a>
+                )}
               </div>
-              <PersonalCaseMedia
-                animated={"animated" in study && study.animated ? media(study.asset, "gif") : undefined}
-                still={media(study.asset, "jpg")}
-                alt={study.mediaLabel}
-                width={study.mediaWidth}
-                height={study.mediaHeight}
-              />
+              {study.slug !== "personal-portfolio" && (
+                <PersonalCaseMedia
+                  animated={"animated" in study && study.animated ? media(study.asset, "gif") : undefined}
+                  still={media(study.asset, "jpg")}
+                  alt={study.mediaLabel}
+                  width={study.mediaWidth}
+                  height={study.mediaHeight}
+                />
+              )}
             </div>
           </header>
           <div className="border-y border-[#141114]/10 bg-[#fbf8f6]">
