@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { PersonalCaseCards } from "@/components/personal-case-study";
+import { personalCases } from "@/lib/personal-cases";
 import { useSearchParams } from "next/navigation";
 import { SiteFooter } from "../../components/site-footer";
 import { SiteHeader } from "../../components/site-header";
@@ -166,6 +166,20 @@ function ProjectsPage() {
 
     return counts;
   }, {});
+  const personalWorkCards = Object.values(personalCases).map((study) => ({
+    slug: study.slug,
+    cardId: study.slug + "-card",
+    title: study.title,
+    company: `${study.label} · ${study.stat}`,
+    description: study.summary,
+    previewImage: withBasePath(`/projects/personal/${study.asset}-work.jpg`),
+    animation: withBasePath(`/projects/personal/${study.asset}-work.gif`),
+    mediaAlt: study.asset === "venezuelan-books"
+      ? "The Viaja a Caracas cover beside an open book as its coloring pages turn"
+      : study.mediaLabel,
+    tags: study.asset === "portfolio" ? ["Product Design"] : [],
+    background: "#f7f2ef",
+  }));
   const projectGroups = [
     {
       title: translate("projectsPage.companyProjects"),
@@ -181,6 +195,11 @@ function ProjectsPage() {
           const rank = (slug: string) => (slug === "calendar-keeper" ? 0 : slug === "protecta" ? 2 : 1);
           return rank(left.slug) - rank(right.slug);
         }),
+    },
+    {
+      title: "Personal Projects",
+      description: "Independent projects I designed, built, and launched.",
+      projects: !activeTopic && activeFilters.length === 0 ? personalWorkCards : [],
     },
   ].filter((group) => group.projects.length > 0);
   const requiredCollaborators = [
@@ -338,18 +357,25 @@ function ProjectsPage() {
             </div>
             <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-[#5c7792]">{group.description}</p>
             <div className="mt-8 grid gap-x-10 gap-y-12 md:grid-cols-2 md:gap-x-16 md:gap-y-16">
-              {group.projects.map((project, projectIndex) => (
+              {group.projects.map((project, projectIndex) => {
+                const personalCard = "animation" in project;
+                return (
+                <div key={project.title} className={`relative ${projectIndex % 2 === 1 ? "md:translate-y-12" : ""}`}>
                 <Link
-                  key={project.title}
                   id={project.cardId}
-                  href={resolveProjectHref(project)}
-                  className={`group block ${projectIndex % 2 === 1 ? "md:translate-y-12" : ""}`}
+                  href={"status" in project ? resolveProjectHref(project) : withBasePath(`/projects/${project.slug}/`)}
+                  className="group block"
                 >
                   <div
                     className="relative aspect-[4/3] overflow-hidden rounded-[var(--ui-radius-card)]"
                     style={{ background: project.background }}
                   >
-                    {project.previewImage ? (
+                    {personalCard ? (
+                      <picture className="absolute inset-0 block">
+                        <source media="(prefers-reduced-motion: no-preference)" srcSet={project.animation} />
+                        <img src={project.previewImage} alt={project.mediaAlt} width={848} height={636} className="block h-full w-full object-cover" loading="lazy" decoding="async" />
+                      </picture>
+                    ) : project.previewImage ? (
                       <Image
                         src={project.previewImage}
                         alt={translate("projectsPage.previewAlt").replace("{project}", project.title)}
@@ -378,13 +404,13 @@ function ProjectsPage() {
                     ))}
                   </div>
                 </Link>
-              ))}
+                </div>
+                );
+              })}
             </div>
           </section>
         ))}
       </Container>
-
-      {!activeTopic && activeFilters.length === 0 && <PersonalCaseCards />}
 
       {/* Social proof */}
       <section className="flex min-h-[160px] flex-col items-center gap-6 border-t border-[#bcd2ff]/40 px-6 py-10 text-center md:px-10 lg:px-20">
