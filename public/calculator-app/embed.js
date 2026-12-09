@@ -5,7 +5,7 @@ if (window.parent !== window) {
   window.addEventListener('load', send);
   document.addEventListener('click', event => {
     const button = event.target.closest('button');
-    if (button && (button.dataset.tab || ['print','back-to-edit'].includes(button.id))) {
+    if (button && (button.dataset.tab || ['print','back-to-edit','wizard-next','wizard-prev'].includes(button.id))) {
       requestAnimationFrame(() => { send(); window.parent.postMessage({type:'greddys-calculator-top'}, window.location.origin); });
     }
   });
