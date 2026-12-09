@@ -1,5 +1,5 @@
-import { PersonalCaseStudy } from "@/components/personal-case-study";
+import { ColoringBooksCaseStudy } from "@/components/coloring-books-case-study";
 import { personalCaseMetadata, personalCases } from "@/lib/personal-cases";
-const study = personalCases.books;
-export const metadata = personalCaseMetadata(study);
-export default function Page() { return <PersonalCaseStudy study={study} />; }
+
+export const metadata = personalCaseMetadata(personalCases.books);
+export default function Page() { return <ColoringBooksCaseStudy />; }
