@@ -1,0 +1,4 @@
+/* Shared portfolio palette; keep calculator styles isolated. */
+:root{--ink:#221a21;--muted:#665861;--line:#e6dfe3;--bg:#faf7f8;--blue:#a32e57;--purple:#f7e7ed}
+.topbar .brand{display:none}.topbar{height:auto;min-height:64px;padding:12px 28px}.shell{display:block;max-width:1450px}.sidebar{min-height:0;padding:12px 28px;border-right:0;border-bottom:1px solid var(--line);background:#fff}.sidebar nav{display:flex;gap:6px;overflow:auto}.nav{width:auto;white-space:nowrap;margin:0;padding:10px 15px}.sidebar>.eyebrow,.sidebar-note,.side-foot{display:none}.nav.active{background:#f7e7ed}.nav:hover{background:#f5eef1}main{padding:36px 28px}.summary{position:static}
+@media(max-width:720px){.topbar{padding:12px 16px}.top-actions button{max-width:none}.sidebar{padding:8px}.nav{padding:10px;font-size:12px}main{padding:26px 16px}}
