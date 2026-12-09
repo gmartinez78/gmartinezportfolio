@@ -20,7 +20,7 @@ export function CalculatorFrame() {
     return () => window.removeEventListener("message", receive);
   }, []);
   return <>
-    <iframe ref={frame} src={withBasePath("/calculator-app/index.html")}
+    <iframe ref={frame} src={withBasePath("/calculator-app/index.html?v=3")}
       title="Calculadora de presupuestos: diseño, auditorías y producción con IA"
       className="block w-full border-0 scroll-mt-24" style={{height}} />
     <noscript><p className="p-6">Activa JavaScript para calcular tu presupuesto.</p></noscript>

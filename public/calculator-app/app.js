@@ -1,7 +1,7 @@
-import './wizard-layout.js';
-import {newFlow,stepsFor,labels,effectiveState,stepError,firstIncomplete,suggestion,applicableUsage} from './flow.js';
-import {catalog,DATE,sources,services,stages,defaults,fxDefault} from './catalog.js';
-import {calculate,num} from './engine.js';
+import './wizard-layout.js?v=3';
+import {newFlow,stepsFor,labels,effectiveState,stepError,firstIncomplete,suggestion,applicableUsage} from './flow.js?v=3';
+import {catalog,DATE,sources,services,stages,defaults,fxDefault} from './catalog.js?v=3';
+import {calculate,num} from './engine.js?v=3';
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function freshState(){const s=defaults();return {...s,version:3,flow:newFlow(),service:'',project:'',brief:'',qty:'',formats:1,rounds:0,rate:'',internal:'',hours:Array(6).fill(''),overhead:0,reserve:0,direct:0,tools:s.tools.map(t=>({...t,plan:'none',allocation:''}))};}
 const key='greddys-ai-pricing-v3';let state=freshState(),result=null,activeTab='profile';try{const saved=JSON.parse(localStorage.getItem(key));if(saved?.version===3&&saved.flow&&saved.fx&&saved.tools&&saved.hours?.length===6)state=saved;}catch{}
