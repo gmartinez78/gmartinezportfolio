@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {newFlow,stepsFor,effectiveState,firstIncomplete,stepError,suggestion} from '../../public/calculator-app/flow.js';
+import {defaults} from '../../public/calculator-app/catalog.js';
+import {calculate} from '../../public/calculator-app/engine.js';
+const ready=()=>({...defaults(),flow:{...newFlow(),level:'senior',market:'es',rateHelp:'known',confirmedRate:true,hoursConfirmed:true,ai:'no'},service:'ux'});
+test('starts with experience and rate, no financial preview before all required answers',()=>{const s=ready();s.flow=newFlow();assert.equal(firstIncomplete(s),'profile');s.flow.level='senior';s.flow.market='es';assert.equal(firstIncomplete(s),'market');assert.equal(stepsFor(s.flow)[0],'profile');});
+test('no IA skips subscription and consumption questions and excludes saved charges',()=>{const s=ready();s.usage=[{type:'tokens',name:'saved',input:1000000,output:0,inputRate:50,outputRate:0,covered:0,currency:'USD'}];assert(!stepsFor(s.flow).includes('tools'));assert(!stepsFor(s.flow).includes('usage'));const billed=effectiveState(s);assert.deepEqual(billed.tools,[]);assert.deepEqual(billed.usage,[]);assert.equal(calculate(billed).price,s.hours.reduce((a,b)=>a+b,0)*s.rate);assert.equal(s.tools[0].plan,'plus');});
+test('API-only flow skips subscriptions and removes inactive unit costs',()=>{const s=ready();Object.assign(s.flow,{ai:'yes',subscriptions:'no',extra:'tokens'});s.usage=[{type:'units'},{type:'tokens'}];assert(!stepsFor(s.flow).includes('tools'));assert(stepsFor(s.flow).includes('usage'));assert.deepEqual(effectiveState(s).usage,[{type:'tokens'}]);});
+test('rate and hours need explicit confirmation',()=>{const s=ready();s.flow.confirmedRate=false;assert(stepError('market',s));s.flow.confirmedRate=true;s.rate='';assert(stepError('market',s));s.rate=75;s.flow.hoursConfirmed=false;assert(stepError('hours',s));});
+test('activated subscriptions and both consumption types need answers',()=>{const s=ready();s.tools=[];s.custom=[];assert(stepError('tools',s));s.flow.ai='yes';s.flow.extra='both';s.usage=[{type:'tokens'}];assert(stepError('usage',s));});
+test('suggestions distinguish benchmark markets, positioning and missing evidence',()=>{assert.equal(suggestion({level:'senior',market:'us'}).amount,75);assert.equal(suggestion({level:'lead',market:'us'}).amount,90);assert.equal(suggestion({level:'senior',market:'es'}).currency,'EUR');assert.equal(suggestion({level:'junior',market:'es'}),null);});
+test('disabled profitability does not use a previous margin mode or internal overhead',()=>{const s=ready();s.mode='margin';const billed=effectiveState(s);assert.equal(billed.mode,'hourly');assert.equal(billed.overhead,0);assert.equal(billed.internal,0);});
