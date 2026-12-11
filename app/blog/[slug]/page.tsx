@@ -132,13 +132,13 @@ const posts: Record<string, Post> = {
   },
   "sale-didnt-end-when-the-timer-did": {
     hideCover: true,
-    date: "December 7, 2026",
+    date: "December 11, 2026",
     cover: { src: "/blog/sale-didnt-end-when-the-timer-did.gif", alt: "A pair of hands holding a phone against a dusty-rose background, beside a cream cup and a linen napkin, showing an Alder checkout for a clay wool throw. A dark banner reads Sale ends in 00:12, with a $89 price and an Only 2 left label. In the animation the timer counts down to 00:00 and then resets to 10:00, while the price does not change." },
     type: "Article",
     time: "3 min",
     title: "The Sale Didn't End When the Timer Did. That Was the Design.",
     seoTitle: "The Sale Didn't End When the Timer Did. That Was the Design",
-    intro: "Black Friday and Cyber Monday just ended, and a lot of those countdown timers are still sitting on checkout pages. Some of them were never counting down to anything real.",
+    intro: "Black Friday and Cyber Monday are behind us, the Christmas sales have started, and a lot of those countdown timers are still sitting on checkout pages. Some of them were never counting down to anything real.",
     keywords: ["dark patterns", "countdown timers", "fake urgency", "ecommerce UX", "checkout design", "UX design"],
     sections: [
       ["A timer that resets is not merchandising", [
