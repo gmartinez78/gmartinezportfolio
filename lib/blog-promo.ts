@@ -104,6 +104,8 @@ export const POST_PROMO_OVERRIDES: Record<string, PostPromoOverride> = {
   "tell-clients-how-you-use-ai": { project: "protecta", interest: "website" },
   "taste-won-the-vote": { project: "flock", interest: "support" },
   "where-senior-designers-come-from": { project: "calendarKeeper" },
+  // Hunger Games job-search piece: pair with the shipped self-service/roles case study; soft closing line is in the article text.
+  "every-job-application-is-a-small-hunger-games": { project: "benefits", hideClosingCta: true },
 };
 
 export type PostPromo = {

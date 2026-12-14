@@ -169,6 +169,35 @@ const posts: Record<string, Post> = {
       ]],
     ],
   },
+  "every-job-application-is-a-small-hunger-games": {
+    hideCover: true,
+    date: "December 14, 2026",
+    cover: { src: "/blog/every-job-application-is-a-small-hunger-games.jpg", alt: "A silver laptop on an emerald-green surface beside a white cup, hands on the keyboard, showing a Product Designer job application with three completed stages and a final round with 12 candidates remaining, one of them highlighted as You." },
+    type: "Article",
+    time: "3 min",
+    title: "Every Job Application Is a Small Hunger Games",
+    seoTitle: "Every Job Application Is a Small Hunger Games",
+    intro: "Every time I apply for a job, the Hunger Games begin. The part I'm really good at is getting through: I pass the stages and reach almost the last phase. And then I remember that everyone else is just as good at it.",
+    keywords: ["job search strategy","design careers","hiring for designers","skills-based hiring","job interviews","career strategy","product designer"],
+    sections: [
+      ["Everyone got good at the same thing", [
+        "When every finalist is strong, the decision stops being about who is good. It becomes about who is a little better than the other one. Companies have more candidates and more time to think, so they compare small differences. Greenhouse's 2026 hiring data says only 32 of every 1,000 applications reach a first interview ([greenhouse.com](https://www.greenhouse.com/recruiting-benchmarks)). Getting far is already an achievement. It is still not the end.",
+      ]],
+      ["How I prepare", [
+        "I prepare with AI. I adapt my CV to each role. I keep studying while I apply, and I ask friends to help me practice. None of this is a secret, and everyone is doing some version of it. That's the point: preparation is now the entry fee, not the advantage.",
+      ]],
+      ["Two ways to respond", [
+        "One camp says the answer is to get even better at the interview: tighter answers, more practice, a sharper story. The other says ignore the noise, do excellent work, and the right role will find you.",
+        "The first is necessary, and it is no longer enough. I already do that part. The second skips the fact that companies now compare very similar people.",
+      ]],
+      ["Choose your arena", [
+        "So I don't think growth now means being a better designer. It means choosing better: which interviews are worth your time, which companies you actually want to work for, or, if you'd rather stay where you are, which role and which team you want to keep growing in. Being honest about that isn't only about fit. It's what makes you unique. The question is no longer \"are you a great designer?\" It's \"how do you make everything work in your favor?\"",
+        { image: {"src":"/blog/every-job-application-is-a-small-hunger-games-volunteer.gif","alt":"Katniss Everdeen in a blue dress, surrounded by white-uniformed Peacekeepers and a crowd, shouting \"I volunteer as tribute!\" in a scene from The Hunger Games.","caption":"Picking your arena, the Katniss way. Scene from The Hunger Games (2012), via GIPHY.","width":480,"height":204} },
+        "I'd rather pick my arena than be the most rehearsed person in a very large pile. May the odds be ever in your favor. I'd rather make my own.",
+        "If something interesting is going on in your team, send me a message. And if you'd like to get in touch about a project, [contact me](/contact/?about=Every%20Job%20Application%20Is%20a%20Small%20Hunger%20Games).",
+      ]],
+    ],
+  },
   "more-valued-than-our-jobs": {
     hideCover: true,
     date: "November 27, 2026",
