@@ -14,7 +14,7 @@ import { BookPromoCards } from "@/components/blog/book-promo-cards";
 import { MUG_ARTICLE, MUG_ARTICLE_SLUG } from "@/lib/venezuelan-mug-article";
 import { MugCollectionCards, MugCollectionHero } from "@/components/blog/mug-collection-cards";
 
-type Block = string | { list: string[] };
+type Block = string | { list: string[] } | { image: { src: string; alt: string; caption?: string; width?: number; height?: number } };
 type Post = { type: string; time: string; title: string; intro: string; sections: Array<[string, string | Block[]]>; cover?: { src: string; alt: string }; hideCover?: boolean; visuallyHideTitle?: boolean; date?: string; keywords?: string[]; seoTitle?: string };
 
 function renderInline(text: string) {
@@ -34,7 +34,12 @@ function renderBody(body: string | Block[]) {
   const blocks = typeof body === "string" ? [body] : body;
   return blocks.map((block, i) => typeof block === "string"
     ? <p key={i} className="mt-4 text-lg leading-8 text-[var(--ui-color-text-body)]">{renderInline(block)}</p>
-    : <ul key={i} className="mt-4 list-disc space-y-2 marker:text-[var(--ui-color-brand-primary)] pl-6 text-lg leading-8 text-[var(--ui-color-text-body)]">{block.list.map((item, j) => <li key={j}>{renderInline(item)}</li>)}</ul>);
+    : "image" in block
+      ? <figure key={i} className="mt-8">
+          <img src={withBasePath(block.image.src)} alt={block.image.alt} width={block.image.width} height={block.image.height} loading="lazy" decoding="async" className="mx-auto h-auto w-full max-w-[480px] rounded-[18px]" />
+          {block.image.caption ? <figcaption className="mt-3 text-center text-sm leading-6 text-[#5c5960]">{block.image.caption}</figcaption> : null}
+        </figure>
+      : <ul key={i} className="mt-4 list-disc space-y-2 marker:text-[var(--ui-color-brand-primary)] pl-6 text-lg leading-8 text-[var(--ui-color-text-body)]">{block.list.map((item, j) => <li key={j}>{renderInline(item)}</li>)}</ul>);
 }
 
 const posts: Record<string, Post> = {
