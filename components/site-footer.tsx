@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/locale-link";
 import { isExternalHref, normalizeNavigableHref, withBasePath } from "../lib/site";
 import { usePublicSiteContent } from "../lib/cms/public";
 import { useTranslate } from "../lib/i18n/use-translate";

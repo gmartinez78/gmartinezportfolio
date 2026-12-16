@@ -1,12 +1,13 @@
 import { fallbackCaseStudies } from "@/lib/cms/fallback";
 import { CmsCaseStudyEditorClient } from "./editor-client";
 
-export default function CmsCaseStudyEditorPage({
+export default async function CmsCaseStudyEditorPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  return <CmsCaseStudyEditorClient slug={params.slug} />;
+  const { slug } = await params;
+  return <CmsCaseStudyEditorClient slug={slug} />;
 }
 
 export function generateStaticParams() {

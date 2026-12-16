@@ -2,7 +2,7 @@
 
 import { describeVisitSource, trackEvent } from "@/lib/analytics";
 import { useEffect, useState, type FormEvent } from "react";
-import Link from "next/link";
+import Link from "@/components/locale-link";
 import { X } from "lucide-react";
 import { BookACallLink } from "../../components/book-a-call-link";
 import { ContactFormCard } from "../../components/contact-form-card";
@@ -14,7 +14,7 @@ import type { DictionaryKey } from "../../lib/i18n/dictionary";
 import { withBasePath } from "../../lib/site";
 import { useTranslate } from "../../lib/i18n/use-translate";
 
-const CONTACT_INTERESTS = ["website", "marketing", "brand", "support"];
+const CONTACT_INTERESTS = ["product", "website", "marketing", "brand", "support"];
 
 export default function ContactPage() {
   const { siteContent } = usePublicSiteContent();
@@ -36,7 +36,7 @@ export default function ContactPage() {
     const interest = params.get("interest");
     const about = params.get("about")?.slice(0, 160);
     if (interest && CONTACT_INTERESTS.includes(interest)) setSelectedInterests([interest]);
-    if (about) setMessage((current) => current || `About your article "${about}":\n\n`);
+    if (about) setMessage((current) => current || `${translate("contactPage.mailAbout")} "${about}":\n\n`);
   }, []);
 
   function toggleInterest(interest: string) {
@@ -53,14 +53,14 @@ export default function ContactPage() {
       translate(`contactPage.interest.${interest}` as DictionaryKey)
     ));
     const subject = interestLabels.length > 0
-      ? `Portfolio inquiry: ${interestLabels.join(", ")}`
-      : "Portfolio inquiry";
+      ? `${translate("contactPage.mailSubject")}: ${interestLabels.join(", ")}`
+      : translate("contactPage.mailSubject");
     const visitSource = describeVisitSource();
     const body = [
-      `Name: ${name}`,
-      `Email: ${email}`,
-      ...(interestLabels.length > 0 ? [`Interested in: ${interestLabels.join(", ")}`] : []),
-      ...(visitSource ? [`Source: ${visitSource}`] : []),
+      `${translate("contactForm.name")}: ${name}`,
+      `${translate("contactForm.email")}: ${email}`,
+      ...(interestLabels.length > 0 ? [`${translate("contactPage.mailInterest")}: ${interestLabels.join(", ")}`] : []),
+      ...(visitSource ? [`${translate("contactPage.mailSource")}: ${visitSource}`] : []),
       "",
       message,
     ].join("\n");

@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npm run check:locales && next build",
+    "build": "npm run check:locales && node scripts/build-portfolio.mjs",
     "start": "next start",
     "lint": "next lint",
     "check:locales": "node scripts/check-locales.mjs",

@@ -1,0 +1,88 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import PortfolioPage from "@/portfolio-page";
+import ProjectsPage from "@/app/projects/page";
+import ResumePage from "@/app/resume/page";
+import ContactPage from "@/app/contact/page";
+import PrivacyPage from "@/app/privacy/page";
+import ClassicalWordPage from "@/app/classical-word/page";
+import BenefitsPage from "@/app/benefits/page";
+import ReverseTechPage from "@/app/reversetech/page";
+import SocialMediaDiagnosticPage from "@/app/social-media-diagnostic/page";
+import SocialGrowthAgentPage from "@/app/social-growth-agent/page";
+import PersonalPortfolio from "@/app/projects/personal-portfolio/page";
+import ColoringBooks from "@/app/projects/venezuelan-coloring-books/page";
+import MugShop from "@/app/projects/venezuelan-mug-shop/page";
+import { ProjectCaseStudyPageClient } from "@/app/projects/[slug]/page-client";
+import { spanishEnabled, spanishPaths, spanishLaunch, localizedPath } from "@/lib/i18n/spanish-routes";
+import { buildMetadata, getAbsoluteUrl } from "@/lib/seo";
+import studies from "@/content/case-studies.es.json";
+
+const pages = {
+  "/": PortfolioPage,
+  "/projects": ProjectsPage,
+  "/resume": ResumePage,
+  "/contact": ContactPage,
+  "/privacy": PrivacyPage,
+  "/classical-word": ClassicalWordPage,
+  "/benefits": BenefitsPage,
+  "/reversetech": ReverseTechPage,
+  "/social-media-diagnostic": SocialMediaDiagnosticPage,
+  "/social-growth-agent": SocialGrowthAgentPage,
+  "/projects/personal-portfolio": PersonalPortfolio,
+  "/projects/venezuelan-coloring-books": ColoringBooks,
+  "/projects/venezuelan-mug-shop": MugShop,
+} as const;
+
+const titles: Record<string, string> = {
+  "/": "Diseño de producto, UX e IA",
+  "/projects": "Proyectos de diseño de producto",
+  "/resume": "Currículum",
+  "/contact": "Contacto",
+  "/privacy": "Privacidad y cookies",
+  "/blog": "Blog de diseño de producto",
+  "/benefits": "Gestión de accesos y permisos en Paychex",
+  "/reversetech": "Optimización del embudo de Reverse Health",
+  "/classical-word": "Classical Word",
+  "/social-media-diagnostic": "Diagnóstico de contenido para redes sociales",
+  "/social-growth-agent": "Agente de crecimiento para redes sociales",
+  "/projects/personal-portfolio": "Mi portafolio: del diseño al código",
+  "/projects/venezuelan-coloring-books": "Libros para colorear de Venezuela",
+  "/projects/venezuelan-mug-shop": "Una tienda de tazas inspiradas en Venezuela",
+};
+
+type Props = { params: Promise<{ segments?: string[] }> };
+
+export function generateStaticParams() {
+  if (!spanishEnabled) return [{ segments: [] }];
+  return [...spanishPaths].map((path) => ({ segments: path === "/" ? [] : path.slice(1).split("/") }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { segments = [] } = await params;
+  const path = `/${segments.join("/")}`;
+  if (!spanishEnabled || !spanishPaths.has(path)) return { robots: { index: false, follow: false } };
+  const study = studies.find((item) => item.slug === segments.at(-1));
+  const esPath = localizedPath(path, "es");
+  const meta = buildMetadata({
+    title: `${titles[path] ?? study?.title ?? "Portafolio"} | Greddys Martínez`,
+    description: study?.tagline ?? "Portafolio de Greddys Martínez, diseñadora sénior de producto especializada en UX, accesibilidad e inteligencia artificial.",
+    path: esPath,
+    type: study ? "article" : "website",
+    noIndex: !spanishLaunch,
+  });
+  return { ...meta, alternates: { ...meta.alternates, languages: spanishLaunch ? {
+    es: getAbsoluteUrl(esPath), en: getAbsoluteUrl(localizedPath(path, "en")),
+    "x-default": getAbsoluteUrl(localizedPath(path, "en")),
+  } : undefined }, openGraph: { ...meta.openGraph, locale: "es_ES" } };
+}
+
+export default async function SpanishPage({ params }: Props) {
+  const { segments = [] } = await params;
+  const path = `/${segments.join("/")}`;
+  if (!spanishEnabled || !spanishPaths.has(path)) notFound();
+  const View = pages[path as keyof typeof pages];
+  if (View) return <View />;
+  if (segments[0] === "projects" && segments[1]) return <ProjectCaseStudyPageClient slug={segments[1]} />;
+  notFound();
+}

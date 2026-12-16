@@ -2,7 +2,7 @@
   "nav": {
     "logo_text": "Greddys Martinez",
     "links": [
-      { "label": "Work", "href": "/projects" },
+      { "label": "Proyectos", "href": "/projects" },
       { "label": "Currículum", "href": "/resume" },
       { "label": "Contacto", "href": "/contact" }
     ],
@@ -11,8 +11,8 @@
   },
   "home": {
     "hero": {
-      "greeting": "Soy Greddys Martinez",
-      "tagline": "diseñador en Investigación de IA y UX / UI",
+      "greeting": "Soy Greddys Martínez",
+      "tagline": "Diseñadora sénior de producto especializada en UX, accesibilidad e IA",
       "photo": "/images/projects/benefits-enrollment/hero/benefits-hero.png",
       "methodology_chips": [
         "Clásica",
@@ -59,10 +59,10 @@
     }
   },
   "footer": {
-    "tagline": "Senior Product Designer creando experiencias digitales cuidadas que marcan la diferencia.",
+    "tagline": "Diseñadora sénior de producto. Diseño experiencias claras y accesibles para productos complejos.",
     "cta_headline": "Trabajemos juntos",
-    "cta_body": "Siempre estoy abierto a nuevas oportunidades y colaboraciones.",
-    "cta_label": "Ponte en contacto →",
+    "cta_body": "Me interesan nuevas oportunidades y colaboraciones.",
+    "cta_label": "Hablemos →",
     "cta_href": "/contact",
     "copyright": "© 2026 Greddys Martinez. Todos los derechos reservados.",
     "social_links": [
@@ -74,84 +74,102 @@
   "contact": {
     "headline": "Ponte en contacto",
     "subheadline": "Hablemos",
-    "intro": "Ya sea que tengas un proyecto en mente, una pregunta, o simplemente quieras saludar, me encantaría saber de ti.",
-    "availability": "Actualmente resido en Málaga, España y estoy disponible para trabajar en remoto en cualquier parte del mundo. Suelo responder rápido, normalmente en menos de 24 horas.",
+    "intro": "Cuéntame qué necesita tu producto: simplificar un proceso, mejorar la accesibilidad o incorporar IA donde pueda ayudar.",
+    "availability": "Trabajo en remoto desde Málaga, España, con equipos de distintos países. Suelo responder en menos de 24 horas.",
     "details": [
-      { "label": "Email", "value": "greddysmartinez5@gmail.com", "href": "mailto:greddysmartinez5@gmail.com" },
+      { "label": "Correo electrónico", "value": "greddysmartinez5@gmail.com", "href": "mailto:greddysmartinez5@gmail.com" },
       { "label": "LinkedIn", "value": "linkedin.com/in/greddysmartinez", "href": "https://linkedin.com/in/greddysmartinez" },
       { "label": "Behance", "value": "behance.net/greddysmartinez", "href": "https://www.behance.net/greddysmartinez" },
       { "label": "UpWork", "value": "Disponible para freelance", "href": "https://www.upwork.com/freelancers/greddysmartinez" },
-      { "label": "Ubicación", "value": "Málaga, España · Abierto a remoto", "href": null }
+      { "label": "Ubicación", "value": "Málaga, España · Disponible para trabajar en remoto", "href": null }
     ]
   },
   "resume": {
     "name": "Greddys Martínez",
-    "title": "Senior Product Designer | UX impulsada por IA | SaaS empresarial",
+    "title": "Diseñadora sénior de producto | UX e IA",
     "email": "greddysmartinez5@gmail.com",
     "location": "Málaga, España",
     "website": "www.be.net/greddysmartinez",
     "linkedin": "linkedin.com/in/greddysmartinez",
-    "bio": "Senior Product Designer con más de 10 años de experiencia, certificado en Experiencia de Usuario con reconocimiento en diseño de interacción por el NN/Group. Diseño experiencias B2B empresariales en FinTech, RRHH y HealthTech. Fuerte enfoque en conectar estrategia y ejecución, liderando investigación, alineando equipos multidisciplinares y entregando soluciones de alto impacto en entornos Agile.",
-    "pdf_link": "/documents/greddys-martinez-resume-2026.pdf",
+    "bio": "Tengo más de 10 años de experiencia en diseño de productos empresariales para sectores como recursos humanos, beneficios y salud. Colaboro con equipos de producto e ingeniería, desde la investigación hasta la implementación, para simplificar flujos complejos y mejorar su accesibilidad.",
+    "pdf_link": "/documents/greddys-martinez-curriculum-2026-es.pdf",
     "experience": [
       {
-        "title": "Sr. Product Designer",
+        "title": "Diseñadora sénior de producto",
         "company": "ITX Corp",
         "client": "Paychex",
-        "period": "Mar. 2021, Presente",
+        "period": "Mar. 2021 – nov. 2026",
         "location": "Málaga, España (Remoto)",
         "bullets": [
-          "Lidero la arquitectura de diseño de extremo a extremo de una plataforma SaaS de RRHH empresarial con más de 2,3 millones de usuarios, tomando decisiones de diseño basadas en datos como Staff Designer, alineando equipos multidisciplinares en torno a una visión de producto unificada en múltiples productos de alto impacto.",
-          "Aplico fundamentos de UX y rigor de accesibilidad a la visualización de datos en entornos liderados por ingeniería, elevando la usabilidad, la claridad y la consistencia visual.",
-          "Utilizo métodos basados en evidencia mediante revisiones heurísticas, feedback de usabilidad y mapas de calor con Maze, Hotjar y UserTesting.com, refinando continuamente las experiencias a partir de la investigación para rediseñar flujos y reducir el tiempo de completado de formularios en un 35%.",
-          "Defino la estrategia, visión y hoja de ruta de diseño para productos complejos y ambiguos usando Jira y Confluence, mientras lidero varias iniciativas simultáneamente. Tomo decisiones de diseño claras, presento mejoras a stakeholders senior con una justificación sólida, incorporo sus comentarios y defiendo mi criterio cuando es necesario.",
-          "Construyo e implemento un sistema de diseño escalable basado en React con patrones y componentes UX reutilizables, mejorando la consistencia y escalabilidad del sistema en productos y plataformas.",
-          "Aplico fundamentos de layout, espaciado, tipografía y color dentro de sistemas basados en componentes para mantener la calidad del UI craft en productos de escala empresarial.",
-          "Estructuro la arquitectura de información para flujos de trabajo complejos y con mucho contenido, mejorando la claridad y la navegación.",
-          "Produzco wireframes, mockups de diseño y prototipos interactivos usando herramientas de IA como Balsamiq, Figma AI, Copilot y Framer.",
-          "Lanzo funcionalidades impulsadas por IA usando LLMs para mejorar la toma de decisiones del usuario durante la inscripción, enmarcando los problemas de forma efectiva alineando objetivos de usuario, tareas clave, restricciones, criterios de éxito y objetivos de negocio antes de la ejecución.",
-          "Uso IA como Copilot, Lovable, Claude y ChatGPT a lo largo del flujo de diseño para sintetizar investigación, generar conceptos iniciales y prototipar rápidamente, permitiendo al equipo validar y refinar experiencias mucho más rápido.",
-          "Reduzco los tickets de soporte en más de 500 y el volumen de llamadas de soporte en más de 9.000 al año mediante el rediseño de flujos de RRHH y contratación.",
-          "Juego un papel clave al superar el objetivo anual de inscripción en 5.500 usuarios, simplificando flujos de trabajo para mejorar las tasas de finalización y la confianza del usuario.",
-          "Trabajo estrechamente con equipos multidisciplinares de Producto, Ingeniería, Marketing, Finanzas, Cumplimiento normativo e Investigación para alinear la experiencia de usuario con los objetivos de negocio y de contenido.",
-          "Colaboro con equipos de ingeniería en un modelo de entrega basado en componentes, definiendo estados, variantes y comportamiento responsive para alinear estrategia UX y entrega usando Miro y Figma.",
-          "Apoyo y hago de mentor de diseñadores junior y senior mediante revisiones regulares, intercambiando feedback y contribuyendo a la calidad general del diseño.",
-          "Creo documentación de diseño, buenas prácticas y guías de uso, permitiendo la adopción de patrones compartidos entre equipos."
+          "Lideré el diseño de principio a fin para productos de Paychex, una plataforma de recursos humanos con más de 2,3 millones de usuarios. Colaboré con producto e ingeniería para definir flujos, componentes y estados de la interfaz.",
+          "Apliqué criterios de accesibilidad y de UX para que los datos complejos fueran más fáciles de leer e interpretar.",
+          "Usé revisiones heurísticas, pruebas de usabilidad y datos de Maze y Hotjar para identificar dónde se atascaban las personas. El rediseño redujo en un 35 % el tiempo necesario para completar formularios.",
+          "Definí prioridades de diseño con producto e ingeniería y documenté las decisiones en Figma, Jira y Confluence.",
+          "Lideré la auditoría de accesibilidad de Flock con Axe y VoiceOver. Trabajé con ingeniería para unificar patrones, variantes y estados en un sistema de diseño basado en React.",
+          "Definí reglas de composición, tipografía y color para mantener la coherencia de las interfaces.",
+          "Organicé la arquitectura de información de flujos complejos para facilitar la navegación.",
+          "Preparé esquemas de interfaz, maquetas y prototipos interactivos para validar decisiones antes de la implementación.",
+          "Diseñé la integración de Nayya Choose en Paychex Flex. Probé con siete participantes cómo explicar el paso a una herramienta externa y facilitar el regreso a Flex para completar la inscripción.",
+          "Usé herramientas de IA para sintetizar hallazgos, explorar conceptos y preparar prototipos para su validación.",
+          "Rediseñé flujos de recursos humanos y contratación, reduciendo más de 500 incidencias y 9.000 llamadas de soporte al año.",
+          "Simplifiqué pasos de inscripción para que las personas entendieran qué debían completar y pudieran retomar el proceso.",
+          "Trabajé con producto, ingeniería, marketing, finanzas, investigación y cumplimiento para alinear los objetivos de diseño.",
+          "Definí con ingeniería los estados, las variantes y el comportamiento adaptable de los componentes.",
+          "Acompañé a tres diseñadores para ayudarlos a explicar sus decisiones con evidencia y conectar su trabajo con objetivos de producto.",
+          "Documenté patrones, criterios de uso y buenas prácticas para que los equipos pudieran reutilizarlos."
         ],
-        "tags": ["B2C", "SaaS", "AI Features", "Design Systems", "Research", "React.js"]
+        "tags": ["B2C", "SaaS", "Funciones con IA", "Sistemas de diseño", "Investigación", "React.js"]
       },
       {
-        "title": "UX/UI Designer",
+        "title": "Diseñadora y desarrolladora web independiente",
+        "company": "Actividad independiente",
+        "client": "Varios clientes",
+        "period": "Mar. 2026 – actualidad",
+        "location": "En remoto",
+        "bullets": [
+          "Diseño y desarrollo sitios web adaptables, desde la estructura de contenidos y los prototipos en Figma hasta la implementación en HTML y CSS.",
+          "Uso Claude y Codex para probar interacciones en el navegador. Reviso su comportamiento, accesibilidad y adaptación a distintas pantallas antes de publicar.",
+          "Me encargo tanto del diseño como de la implementación y resuelvo los detalles en la interfaz real."
+        ],
+        "tags": [
+          "Diseño web",
+          "Desarrollo frontend",
+          "Accesibilidad",
+          "Prototipos con IA"
+        ]
+      },
+      {
+        "title": "Diseñadora UX/UI",
         "company": "Alquilando S.A.",
-        "client": "Marketplace PropTech",
-        "period": "Mar. 2019, May. 2021",
+        "client": "Plataforma inmobiliaria PropTech",
+        "period": "Mar. 2019 – may. 2021",
         "location": "Buenos Aires, Argentina (Remoto)",
         "bullets": [
-          "Diseño y entrego soluciones UX/UI de extremo a extremo para una startup PropTech construyendo una plataforma inmobiliaria a gran escala para el mercado LATAM.",
-          "Establecí la base centrada en el usuario de la empresa a través de personas inspiradas en el enfoque de Alan Cooper.",
+          "Diseñé y entregué soluciones de UX/UI para una plataforma inmobiliaria dirigida al mercado latinoamericano.",
+          "Creé perfiles de usuarios a partir del enfoque de Alan Cooper para orientar las decisiones de diseño.",
           "Construí un sistema de componentes desde cero basado en los estándares de Google Material Design.",
           "Entregué diseños UI de alta fidelidad y prototipos interactivos, reduciendo la ambigüedad de implementación y acelerando el traspaso a desarrollo."
         ],
-        "tags": ["PropTech", "B2C", "Material Design", "UI Systems", "Email HTML/CSS"]
+        "tags": ["PropTech", "B2C", "Material Design", "Sistemas de interfaz", "Correo en HTML/CSS"]
       },
       {
-        "title": "Freelance UX / UI Designer",
+        "title": "Diseñadora UX/UI independiente",
         "company": "Studio Hakuna",
         "client": "Paramount App LATAM",
-        "period": "Dic. 2019, May. 2020",
+        "period": "Dic. 2019 – may. 2020",
         "location": "Buenos Aires, Argentina (Remoto)",
         "bullets": [
           "Realicé investigación UX para entender las necesidades y comportamientos de la audiencia de Paramount App LATAM.",
-          "Rediseñé funcionalidades existentes de la plataforma, mejorando la usabilidad y el engagement general del usuario.",
+          "Rediseñé funciones de la plataforma para mejorar la usabilidad y la participación de la audiencia.",
           "Desarrollé wireframes, prototipos y diseños UI de alta fidelidad equilibrando las necesidades del usuario con los objetivos de negocio."
         ],
-        "tags": ["Streaming", "Research", "Prototyping", "UI Design"]
+        "tags": ["Streaming", "Investigación", "Prototipado", "Diseño de interfaces"]
       },
       {
-        "title": "UX/UI Designer",
+        "title": "Diseñadora UX/UI",
         "company": "Elevation",
         "client": "Soluciones web para ONG",
-        "period": "01/2017 – 02/2019",
+        "period": "Ene. 2017 – feb. 2019",
         "location": "Buenos Aires, Argentina (Híbrido)",
         "bullets": [
           "Entregué soluciones UX/UI para múltiples organizaciones sin ánimo de lucro (B2B y B2C).",
@@ -160,22 +178,22 @@
           "Colaboré con desarrolladores y estrategas para alinear las necesidades de los usuarios con los objetivos de negocio, y trabajé con equipos de marketing en experiencias web enfocadas en crecimiento e informadas por SEO, mejorando la estructura y usabilidad del contenido.",
           "Contribuí a la identidad de marca de varios clientes, aplicando principios de branding para fortalecer la identidad de producto y la consistencia visual en los distintos puntos de contacto digitales."
         ],
-        "tags": ["B2B", "B2C", "Accessibility", "Fundraising"]
+        "tags": ["B2B", "B2C", "Accesibilidad", "Captación de fondos"]
       },
       {
-        "title": "Diseñador freelance de UX/UI y diseño gráfico",
+        "title": "Diseñadora independiente de UX/UI y diseño gráfico",
         "company": "Múltiples clientes | Web y redes sociales",
         "client": "",
-        "period": "Feb. 2014, Feb. 2017",
+        "period": "Feb. 2014 – feb. 2017",
         "location": "LATAM, España, EE. UU. (Remoto)",
         "bullets": [
           "Entregué diseño UX/UI de extremo a extremo para productos en etapa temprana, plataformas de e-commerce y marketplaces en múltiples industrias.",
           "Diseñé y lancé identidades de marca y experiencias digitales desde cero, incluyendo sitios web, interfaces de producto y sistemas de diseño.",
-          "Mejoré el engagement y la conversión de usuarios mediante flujos optimizados, diseño visual y materiales de marketing.",
+          "Mejoré la interacción y la conversión con flujos más claros, diseño visual y piezas de marketing.",
           "Contribuí a iniciativas de crecimiento, incluyendo campañas sociales, landing pages y materiales de adquisición de pago (Google Ads, email, redes sociales).",
           "Diseñé y desarrollé interfaces responsive usando HTML/CSS, asegurando consistencia entre plataformas."
         ],
-        "tags": ["UX/UI Design", "Graphic Design", "E-commerce", "Social Media", "HTML/CSS"]
+        "tags": ["Diseño UX/UI", "Diseño gráfico", "Comercio electrónico", "Redes sociales", "HTML/CSS"]
       }
     ],
     "skills": {

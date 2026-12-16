@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/locale-link";
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, BrainCircuit, Check, Eye, FolderGit2, GitCommitHorizontal, GitFork, LayoutTemplate, Lightbulb, Mic, MousePointer2, Play, Sparkles, Target, Wand2 } from "lucide-react";
 import { SiteFooter } from "./components/site-footer";
@@ -27,6 +27,7 @@ import {
 } from "./lib/cms/public";
 import { BookACallLink } from "./components/book-a-call-link";
 import { withBasePath } from "./lib/site";
+import { spanishBlogEnabled, translatedArticleSlugs } from "./lib/i18n/spanish-routes";
 import { BLOG_POSTS_BY_RECENCY } from "./lib/blog-posts";
 
 const PROJECT_BACKGROUNDS: Record<string, string> = {
@@ -287,7 +288,7 @@ function resolveHeroAssistantQuery(
       .map((study) => ({
         id: `project-${study.slug}`,
         title: study.title,
-        snippet: study.tagline ?? `Case study for ${study.company}`,
+        snippet: study.tagline ?? `${translate("home.assistantProjectSnippet")}: ${study.company}`,
         href: resolveProjectHref(study),
         sectionId: "projects" as const,
         cardId: resolveHomeCardId(study.slug),
@@ -634,7 +635,7 @@ export default function PortfolioPage() {
     "home.assistantSuggestion4",
   ] as const;
   const logoCarousel = [...socialProofLogos, ...socialProofLogos];
-  const allProjects = appendLockedNayyaPlaceholder(caseStudies ?? []);
+  const allProjects = appendLockedNayyaPlaceholder(caseStudies ?? [], language);
   const homeProjects = allProjects
     .filter((study) => study?.slug && isVisibleOnMain(study.slug))
     .sort(compareCaseStudyPriority)
@@ -847,7 +848,7 @@ export default function PortfolioPage() {
                       {project.image ? (
                         <Image
                           src={project.image}
-                          alt={`${project.title} case study preview for ${project.company}`}
+                          alt={language === "es" ? `Vista previa de ${project.title} para ${project.company}` : `${project.title} case study preview for ${project.company}`}
                           fill
                           sizes="(max-width: 767px) 100vw, 520px"
                           className="object-cover transition-transform duration-500 group-hover:scale-[1.025]"
@@ -1036,16 +1037,18 @@ export default function PortfolioPage() {
 
           <Link
             href={withBasePath("/projects/nayya-ai-benefits")}
-            aria-label={`${translate("home.viewProject")}: ${translate("home.impact.enrollment")}`}
+            aria-label={`${translate("home.viewProject")}: ${translate(language === "es" ? "home.nayyaTesting" : "home.impact.enrollment")}`}
             className="group relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-xl bg-[var(--ui-color-brand-primary)] p-5 text-white transition-transform duration-300 hover:-translate-y-1 focus-visible:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141114] focus-visible:ring-offset-4 md:col-span-3 md:min-h-0"
           >
             <div>
-              <p className="text-[15px] font-normal leading-[1.16] text-white">{translate("home.impact.enrollment")}</p>
-              <strong className="mt-1 block text-[clamp(3.5rem,5vw,4.4rem)] font-bold leading-none tracking-[-0.07em]">5,500</strong>
+              <p className="text-[15px] font-normal leading-[1.16] text-white">{translate(language === "es" ? "home.nayyaTesting" : "home.impact.enrollment")}</p>
+              <strong className="mt-1 block text-[clamp(3.5rem,5vw,4.4rem)] font-bold leading-none tracking-[-0.07em]">{language === "es" ? "7" : "5,500"}</strong>
               <p className="mt-3 max-w-[180px] text-[15px] font-normal leading-[1.16] text-white/80">
-                {translate("home.impact.enrollmentContextLead")}
+                {language === "es" ? translate("home.nayyaParticipants") : <>
+                  {translate("home.impact.enrollmentContextLead")}
                 <span className="font-playfair font-normal italic">{translate("home.impact.enrollmentContextAccent")}</span>
                 {translate("home.impact.enrollmentContextTail")}
+                </>}
               </p>
             </div>
           </Link>
@@ -1513,37 +1516,47 @@ export default function PortfolioPage() {
   );
 
   // Home blog cards: newest published post is the feature card, the next four are small cards.
-  const [homeBlogFeature, ...homeBlogRest] = BLOG_POSTS_BY_RECENCY.filter((post) => post.published).slice(0, 5);
+  const spanishArticles = {
+    "every-job-application-is-a-small-hunger-games": ["Cada candidatura es como unos pequeños Juegos del Hambre", "El proceso vuelve a empezar con cada candidatura."],
+    "sale-didnt-end-when-the-timer-did": ["La oferta siguió después de que acabara la cuenta atrás", "Sobre la falsa urgencia en las compras en línea."],
+    "building-a-venezuelan-mug-shop-with-ai": ["De los bocetos a 25 diseños de tazas venezolanas", "Cómo convertí mis ilustraciones en una colección de tazas."],
+    "agent-in-production-needs-a-way-to-be-wrong": ["Un agente en producción necesita una forma de equivocarse", "Diseñar permisos, recuperación y traspasos cuando algo sale mal."],
+    "for-anyone-who-lives-away": ["Para quienes viven lejos: coloreé recuerdos en vez de conejitos", "Una forma de volver a Venezuela a través del color."],
+  } as Record<string, [string,string]>;
+  const [homeBlogFeature, ...homeBlogRest] = BLOG_POSTS_BY_RECENCY.filter((post) => post.published).slice(0, 5).map(post => {
+    const localized = language === "es" ? spanishArticles[post.slug] : undefined;
+    return localized ? { ...post, title: localized[0], homeLine: localized[1], type: "Artículo" } : post;
+  });
 
   const blogPreviewSection = (
     <section key="blog-preview" className="bg-[#f8fbff] px-6 py-20 md:px-16 xl:px-30">
       <div className="mx-auto max-w-[1180px]">
         <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div className="max-w-[620px]">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#1183D0]">Notes from the practice</p>
+            <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#1183D0]">{language === "es" ? "Notas de mi trabajo" : "Notes from the practice"}</p>
             <Heading as="h2" variant="section" className="mt-3 text-[clamp(2rem,3.4vw,3.1rem)] leading-[1.02] text-[#141114]">
-              Practical guidance for<br /><span className="font-playfair font-normal italic text-[#1183D0]">the AI era.</span>
+              {language === "es" ? "Ideas prácticas para" : "Practical guidance for"}<br /><span className="font-playfair font-normal italic text-[#1183D0]">{language === "es" ? "la era de la IA." : "the AI era."}</span>
             </Heading>
           </div>
           <Link href={withBasePath("/blog")} className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[#0e2951] transition-colors hover:text-[#1183D0]">
-            Visit the blog <ArrowRight aria-hidden="true" className="size-4" />
+            {language === "es" ? "Visitar el blog" : "Visit the blog"} <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
         </div>
         <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {homeBlogFeature ? (
-            <Link href={withBasePath(`/blog/${homeBlogFeature.slug}`)} className="relative group flex min-h-[330px] flex-col justify-between rounded-[22px] bg-[#0e2951] p-7 text-white transition-shadow hover:shadow-[0_10px_34px_rgba(14,41,81,0.18)] md:col-span-2 lg:min-h-[365px]"><span className="absolute right-6 top-6 rounded-full bg-[#1183D0] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">New</span>
+            <Link href={withBasePath(`/blog/${homeBlogFeature.slug}`)} className="relative group flex min-h-[330px] flex-col justify-between rounded-[22px] bg-[#0e2951] p-7 text-white transition-shadow hover:shadow-[0_10px_34px_rgba(14,41,81,0.18)] md:col-span-2 lg:min-h-[365px]"><span className="absolute right-6 top-6 rounded-full bg-[#1183D0] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">{language === "es" ? "Nuevo" : "New"}</span>
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#c9e3f4]">{homeBlogFeature.type} · {homeBlogFeature.time}</p>
                 <h3 className="mt-8 max-w-[560px] text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[0.98] tracking-[-0.045em]">{homeBlogFeature.title}</h3>
                 <p className="mt-5 max-w-[500px] text-sm leading-6 text-[#c9e3f4]">{homeBlogFeature.homeLine ?? homeBlogFeature.description}</p>
               </div>
-              <span className="inline-flex items-center gap-2 text-sm font-semibold text-white">Read article <ArrowRight className="size-4" /></span>
+              <span className="inline-flex items-center gap-2 text-sm font-semibold text-white">{language === "es" ? (translatedArticleSlugs.has(homeBlogFeature.slug) ? "Leer artículo" : "Leer original en inglés") : "Read article"} <ArrowRight className="size-4" /></span>
             </Link>
           ) : null}
           {homeBlogRest.map((post) => (
             <Link key={post.slug} href={withBasePath(`/blog/${post.slug}`)} className="relative group flex min-h-[230px] flex-col justify-between rounded-[22px] border border-[#d7e8f7] bg-white p-7 text-[#0e2951] transition-shadow hover:shadow-[0_10px_34px_rgba(14,41,81,0.12)]">
               <div><p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1183D0]">{post.type} · {post.time}</p><h3 className="mt-5 text-2xl font-semibold leading-[1.03] tracking-[-0.035em]">{post.title}</h3></div>
-              <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#0e2951] group-hover:text-[#1183D0]">Read article <ArrowRight className="size-4" /></span>
+              <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#0e2951] group-hover:text-[#1183D0]">{language === "es" ? (translatedArticleSlugs.has(post.slug) ? "Leer artículo" : "Leer original en inglés") : "Read article"} <ArrowRight className="size-4" /></span>
             </Link>
           ))}
         </div>
@@ -1572,7 +1585,7 @@ export default function PortfolioPage() {
     </section>
   );
 
-  const contentSections = [collaboratorsSection, githubProofSection, blogPreviewSection, ctaSection];
+  const contentSections = [collaboratorsSection, githubProofSection, ...(language === "es" && !spanishBlogEnabled ? [] : [blogPreviewSection]), ctaSection];
 
   return (
     <main className="bg-white text-[#3c3e3f] overflow-x-hidden lg:my-2 lg:mr-2 lg:overflow-clip lg:rounded-[28px] lg:border lg:border-[#e5eef7] lg:shadow-[0_10px_34px_rgba(14,41,81,0.06)]">

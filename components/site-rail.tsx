@@ -1,6 +1,9 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/locale-link";
+import { spanishBlogEnabled } from "@/lib/i18n/spanish-routes";
+import { useLanguage } from "@/lib/i18n/language-context";
+import { LocaleSwitcher } from "@/components/locale-switcher";
 import { FileText, FolderKanban, Home, Mail, Newspaper } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { withBasePath } from "../lib/site";
@@ -66,13 +69,12 @@ function RailLink({
 }
 
 function RailLanguageSelector() {
-  // i18n selector hidden for now — only English is exposed.
-  // To re-enable: restore body from git history (commit prior to this change).
-  return null;
+  return <LocaleSwitcher />;
 }
 
 export function SiteRail() {
   const pathname = usePathname();
+  const { language } = useLanguage();
   const translate = useTranslate();
   const { siteContent } = usePublicSiteContent();
 
@@ -102,7 +104,7 @@ export function SiteRail() {
           return (
             <div key={link.href} className="contents">
               {link.href.replace(/\/$/, "") === "/contact" ? (
-                <RailLink href="/blog" label="Blog" icon={Newspaper} active={isCurrentPath(pathname, "/blog")} />
+                <RailLink href="/blog" label={language === "es" && !spanishBlogEnabled ? "Blog (en inglés)" : "Blog"} icon={Newspaper} active={isCurrentPath(pathname, "/blog")} />
               ) : null}
               <RailLink href={link.href} label={link.label} icon={Icon} active={isCurrentPath(pathname, link.href)} />
             </div>

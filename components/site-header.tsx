@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import Link from "next/link";
+import Link from "@/components/locale-link";
+import { spanishBlogEnabled } from "@/lib/i18n/spanish-routes";
+import { LocaleSwitcher } from "@/components/locale-switcher";
 import { withBasePath } from "../lib/site";
 import { usePublicSiteContent } from "../lib/cms/public";
 import { useTranslate } from "../lib/i18n/use-translate";
+import { useLanguage } from "../lib/i18n/language-context";
 
 function LanguageToggle() {
-  // i18n toggle hidden for now — only English is exposed.
-  // To re-enable: restore body from git history (commit prior to this change).
-  return null;
+  return <LocaleSwitcher />;
 }
 
 export function LogoMark({ className = "" }: { className?: string }) {
@@ -39,7 +40,10 @@ export function SiteHeader({
   mobileMenuActions?: ReactNode;
 }) {
   const { siteContent } = usePublicSiteContent();
-  const navLinks = siteContent.nav.links;
+  const { language } = useLanguage();
+  const navLinks = language === "es" && !siteContent.nav.links.some(link => link.href === "/blog")
+    ? [...siteContent.nav.links, { label: spanishBlogEnabled ? "Blog" : "Blog (en inglés)", href: "/blog" }]
+    : siteContent.nav.links;
   const isTransparent = variant === "transparent";
   const [showStickyClone, setShowStickyClone] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -162,6 +166,7 @@ export function SiteHeader({
       </div>
       <div
         id="site-mobile-nav"
+        inert={!isMobileMenuOpen}
         className={`overflow-hidden transition-all duration-200 lg:hidden ${
           isMobileMenuOpen ? "max-h-96 pt-3 opacity-100" : "max-h-0 opacity-0"
         }`}

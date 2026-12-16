@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/locale-link";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ProjectTeaserCard } from "@/components/project-teaser-card";
@@ -73,7 +73,7 @@ export default function ClassicalWordPage() {
 
       <section className="relative isolate overflow-hidden bg-[#fcfafc]">
         <div className="relative mx-auto max-w-[1240px] px-6 pt-6 md:px-10 lg:px-20">
-          <nav className="flex flex-wrap items-center gap-3 text-sm text-[#5c5960]" aria-label="Breadcrumb">
+          <nav className="flex flex-wrap items-center gap-3 text-sm text-[#5c5960]" aria-label={language === "es" ? "Ruta de navegación" : "Breadcrumb"}>
             <Link href={withBasePath("/")} className="text-[#451044] transition-colors hover:text-[#0E6FB4]">{t.breadcrumbHome}</Link>
             <span className="text-[#aaa5aa]">›</span>
             <Link href={withBasePath("/projects")} className="transition-colors hover:text-[#0E6FB4]">{t.breadcrumbProjects}</Link>
@@ -91,7 +91,7 @@ export default function ClassicalWordPage() {
             <p className="mt-7 max-w-[560px] text-[17px] leading-[1.7] text-[#5c5960]">
               {t.lede}
             </p>
-            <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-[#5c5960]" aria-label="Project details">
+            <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-[#5c5960]" aria-label={language === "es" ? "Detalles del proyecto" : "Project details"}>
               {t.details.map((detail, index) => (
                 <span key={detail} className="inline-flex items-center gap-3">
                   {index > 0 ? <span aria-hidden="true">·</span> : null}
@@ -107,7 +107,7 @@ export default function ClassicalWordPage() {
         <div className="mx-auto grid max-w-[1240px] gap-12 px-6 md:px-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:px-20">
           <div>
             <h2 className="mt-3 max-w-[520px] font-inter text-[clamp(2rem,3.4vw,3.25rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-[#141114]">
-              A welcoming identity for a school rooted in language.
+              {language === "es" ? "Una identidad acogedora para una escuela que pone el lenguaje en el centro." : "A welcoming identity for a school rooted in language."}
             </h2>
             <p className="mt-6 max-w-[520px] text-[17px] leading-[1.7] text-[#5c5960]">{t.lede}</p>
           </div>
@@ -178,7 +178,7 @@ export default function ClassicalWordPage() {
               description={project.tagline ?? ""}
               tags={project.tags}
               image={project.previewImage}
-              imageAlt={`${project.title} case study preview for ${project.company}`}
+              imageAlt={language === "es" ? `Vista previa de ${project.title} para ${project.company}` : `${project.title} case study preview for ${project.company}`}
               background={project.background}
               ctaLabel={project.external_link ? translate("home.viewProject") : t.viewCaseStudy}
             />

@@ -196,7 +196,7 @@
         "title": "Leitender Produktdesigner",
         "company": "ITX Corp",
         "client": "Paychex",
-        "period": "März 2021, Heute",
+        "period": "März 2021 – Nov. 2026",
         "location": "Malaga, Spanien (Remote)",
         "bullets": [
           "Leiten Sie die End-to-End-Designarchitektur für eine HR-SaaS-Plattform für Unternehmen mit über 2,3 Millionen Benutzern, indem Sie datengesteuerte Designentscheidungen treffen und gleichzeitig als Staff Designer fungieren und funktionsübergreifende Teams auf eine einheitliche Produktvision für mehrere wirkungsvolle Produkte ausrichten.",
@@ -223,6 +223,24 @@
           "Designsysteme",
           "Forschung",
           "React.js"
+        ]
+      },
+      {
+        "title": "Freiberufliche Design Engineerin",
+        "company": "Freiberufliche Tätigkeit",
+        "client": "Verschiedene Kunden",
+        "period": "März 2026 – heute",
+        "location": "Remote",
+        "bullets": [
+          "Entwickle responsive Websites von der Inhaltsstruktur und Figma-Prototypen bis zur Umsetzung in HTML und CSS.",
+          "Teste Interaktionen mit Claude und Codex und prüfe vor der Veröffentlichung Barrierefreiheit, Komponentenverhalten und responsive Zustände.",
+          "Verantworte Design und Umsetzung und kläre Gestaltungsentscheidungen direkt an der funktionierenden Oberfläche."
+        ],
+        "tags": [
+          "Webdesign",
+          "Frontend-Entwicklung",
+          "Barrierefreiheit",
+          "KI-Prototyping"
         ]
       },
       {

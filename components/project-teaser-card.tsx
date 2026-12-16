@@ -1,13 +1,14 @@
 "use client"
 
 import Image from "next/image"
-import Link from "next/link"
+import Link from "@/components/locale-link"
 
 import { ClassicalWordBrochurePreview } from "@/components/classical-word-brochure-preview"
 import { Badge } from "@/components/ui/badge"
 import { Heading } from "@/components/ui/heading"
 import { cn } from "@/lib/utils"
 import { useTranslateTag } from "@/lib/i18n/use-translate"
+import { useLanguage } from "@/lib/i18n/language-context"
 import { getVisibleProjectTags } from "@/lib/project-tags"
 
 type ProjectTeaserCardProps = {
@@ -56,6 +57,10 @@ export function ProjectTeaserCard({
   const isCarousel = variant === "carousel"
   const isClassicalWordBrochure = image?.includes("/projects/classical-word/")
   const translateTag = useTranslateTag()
+  const { language } = useLanguage()
+  const effectiveAlt = language === "es" && (!imageAlt || imageAlt.includes(" case study preview"))
+    ? `Vista previa del caso de estudio: ${title}`
+    : imageAlt ?? `${title} case study preview`
   const visibleTags = getVisibleProjectTags(tags)
 
   return (
@@ -108,7 +113,7 @@ export function ProjectTeaserCard({
         ) : image ? (
           <Image
             src={image}
-            alt={imageAlt ?? `${title} case study preview`}
+            alt={effectiveAlt}
             fill
             className="object-cover transition-transform duration-500 group-hover:scale-[1.04] group-focus-visible:scale-[1.04]"
           />

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/locale-link";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { CookieSettingsButton, consentCopy } from "@/components/consent-banner";
@@ -50,7 +50,7 @@ const content: Record<Language, { eyebrow: string; title: string; updated: strin
         "Google Analytics solo instala cookies (_ga y _ga_<id>) cuando pulsas Aceptar. Si rechazas, o aún no has elegido, el modo de consentimiento de Google envía señales básicas sin cookies ni identificadores. Las funciones publicitarias están desactivadas.",
       ] },
       { title: "Qué se guarda en tu navegador", body: [
-        "Tu elección sobre cookies y tu idioma se guardan en el almacenamiento local del navegador. Durante la visita, la web también recuerda qué enlace o campaña te trajo (almacenamiento de sesión), para añadirlo como línea \"Source\" si me escribes desde el formulario de contacto.",
+        "Tu elección sobre cookies y tu idioma se guardan en el almacenamiento local del navegador. Durante la visita, la web también recuerda qué enlace o campaña te trajo (almacenamiento de sesión), para añadirlo como línea \"Origen\" si me escribes desde el formulario de contacto.",
       ] },
       { title: "Formulario de contacto", body: [
         "El formulario no envía nada a ningún servidor. Abre tu propia aplicación de correo con un mensaje preparado y tú decides si enviarlo.",

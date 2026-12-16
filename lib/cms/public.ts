@@ -1,5 +1,6 @@
 "use client";
 
+import { spanishEnabled, spanishReview } from "@/lib/i18n/spanish-routes";
 import { useEffect, useMemo, useState } from "react";
 import { fallbackCaseStudies, getFallbackCaseStudies, getFallbackSiteContent } from "@/lib/cms/fallback";
 import { buildLockedNayyaPlaceholder, LOCKED_NAYYA_PLACEHOLDER_SLUG } from "@/lib/cms/locked-placeholder";
@@ -291,7 +292,7 @@ export function usePublicSiteContent() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const supabase = getSupabaseBrowserClient();
+    const supabase = spanishReview || (spanishEnabled && language === "es") ? null : getSupabaseBrowserClient();
 
     if (!supabase) {
       setSiteContent(getFallbackSiteContent(language));
@@ -325,7 +326,7 @@ export function usePublicCaseStudies() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const supabase = getSupabaseBrowserClient();
+    const supabase = spanishReview || (spanishEnabled && language === "es") ? null : getSupabaseBrowserClient();
 
     if (!supabase) {
       setCaseStudies(getFallbackCaseStudies(language));
@@ -367,7 +368,7 @@ export function usePublicCaseStudies() {
 
 export function usePublicCaseStudy(slug: string) {
   const { language } = useLanguage();
-  const supabase = getSupabaseBrowserClient();
+  const supabase = spanishReview || (spanishEnabled && language === "es") ? null : getSupabaseBrowserClient();
   const fallbackStudy = useMemo(() => {
     const localCaseStudies = getFallbackCaseStudies(language);
     const matchingStudy = localCaseStudies.find((study) => study.slug === slug) ?? null;

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/locale-link";
 import { ArrowUp } from "lucide-react";
 import { SiteFooter } from "../../components/site-footer";
 import { SiteHeader } from "../../components/site-header";
@@ -17,7 +17,10 @@ import {
   usePublicCaseStudy,
 } from "../../lib/cms/public";
 import { withBasePath } from "../../lib/site";
-import { LocalizedCaseStudyRoute } from "../../components/localized-case-study-route";
+import { ProjectCaseStudyPageClient } from "@/app/projects/[slug]/page-client";
+import { useTranslateTag } from "@/lib/i18n/use-translate";
+import { useLanguage } from "@/lib/i18n/language-context";
+import { benefitsSpanish } from "./copy";
 
 // ── Assets from Figma ─────────────────────────────────────────────────────────
 const ASSETS = {
@@ -270,7 +273,7 @@ function ActionIcon({ title }: { title: string }) {
 }
 
 // ── User Management Table Preview ─────────────────────────────────────────────
-function ProductPreview() {
+function ProductPreview({ L }: { L: (value: string) => string }) {
   const [activeTab, setActiveTab] = useState<"user-accounts" | "roles-permissions">("user-accounts");
   const userRows = [
     { name: "Hanks, Tom", email: "tomhanks@mail.com", role: "Benefits Admin", branch: "Company", signIn: "Sep 12, 2022", status: "Active" },
@@ -318,21 +321,21 @@ function ProductPreview() {
       <div className="bg-[#f1f3f5] px-5 py-2.5 flex items-center gap-4 border-b border-[#e0e0e0]">
         <div className="bg-[#F3F7FA] h-3.5 w-10 rounded" />
         {["Clients", "Users", "Reports", "Forms", "Billing"].map((t) => (
-          <span key={t} className="text-[#7f868f] text-[9px] font-inter">{t}</span>
+          <span key={t} className="text-[#7f868f] text-[9px] font-inter">{L(t)}</span>
         ))}
       </div>
       {/* Tab bar */}
       <div className="bg-white px-10 pt-3 flex gap-6 border-b border-[#ccc]">
         <button type="button" onClick={() => setActiveTab("user-accounts")} className="flex flex-col gap-1.5 pb-0 text-left">
-          <span className={`text-[10px] font-inter ${activeTab === "user-accounts" ? "font-semibold text-black" : "text-[#7f868f]"}`}>User Accounts</span>
+          <span className={`text-[10px] font-inter ${activeTab === "user-accounts" ? "font-semibold text-black" : "text-[#7f868f]"}`}>{L("User Accounts")}</span>
           <div className={`h-[2px] rounded ${activeTab === "user-accounts" ? "bg-[#148ce6]" : "bg-transparent"}`} />
         </button>
         <button type="button" onClick={() => setActiveTab("roles-permissions")} className="flex flex-col gap-1.5 pb-0 text-left">
-          <span className={`text-[10px] font-inter ${activeTab === "roles-permissions" ? "font-semibold text-black" : "text-[#7f868f]"}`}>Roles and Permissions</span>
+          <span className={`text-[10px] font-inter ${activeTab === "roles-permissions" ? "font-semibold text-black" : "text-[#7f868f]"}`}>{L("Roles and Permissions")}</span>
           <div className={`h-[2px] rounded ${activeTab === "roles-permissions" ? "bg-[#148ce6]" : "bg-transparent"}`} />
         </button>
         <div className="flex flex-col gap-1.5 pb-0">
-          <span className="text-[10px] font-inter text-[#7f868f]">Settings</span>
+          <span className="text-[10px] font-inter text-[#7f868f]">{L("Settings")}</span>
           <div className="h-[2px] rounded bg-transparent" />
         </div>
       </div>
@@ -341,20 +344,20 @@ function ProductPreview() {
         <div className="mb-3 flex items-center justify-between">
           <div>
             <h3 className="text-[16px] font-semibold text-[#262a2d]">
-              {activeTab === "user-accounts" ? "User Accounts" : "Roles and Permissions"}
+              {activeTab === "user-accounts" ? L("User Accounts") : L("Roles and Permissions")}
             </h3>
             <p className="mt-1 text-[10px] text-[#303030] font-inter">
               {activeTab === "user-accounts"
-                ? "Manage platform access, account status, and assigned permission roles."
-                : "Set up admin roles to determine what people can access and do in Flock."}
+                ? L("Manage platform access, account status, and assigned permission roles.")
+                : L("Set up admin roles to determine what people can access and do in Flock.")}
             </p>
           </div>
           <div className="bg-[#46b275] text-[#FFF] text-[10px] px-4 py-1.5 rounded font-inter">
-            {activeTab === "user-accounts" ? "Add User" : "Create Role"}
+            {activeTab === "user-accounts" ? L("Add User") : L("Create Role")}
           </div>
         </div>
         <div className="mb-4 border border-[#d8d8d8] rounded px-3 py-1.5 text-[10px] text-[#303030] font-inter">
-          {activeTab === "user-accounts" ? "Search by name, role, or branch" : "Search by role"}
+          {activeTab === "user-accounts" ? L("Search by name, role, or branch") : L("Search by role")}
         </div>
         <table className="w-full text-left text-[10px] font-inter">
           {activeTab === "user-accounts" ? (
@@ -362,7 +365,7 @@ function ProductPreview() {
               <thead>
                 <tr className="bg-[#f7f9fb] text-[#000] uppercase text-[9px] font-semibold tracking-wide">
                   {["Name", "Role", "Branch Location", "Sign In", "Status", "Actions"].map((h) => (
-                    <th key={h} className="px-3 py-2">{h}</th>
+                    <th key={h} className="px-3 py-2">{L(h)}</th>
                   ))}
                 </tr>
               </thead>
@@ -373,14 +376,14 @@ function ProductPreview() {
                       <p className="font-bold text-[#262a2d]">{r.name}</p>
                       <p className="text-[#7f868f]">{r.email}</p>
                     </td>
-                    <td className="px-3 py-2 text-[#262a2d]">{r.role}</td>
-                    <td className="px-3 py-2 text-[#262a2d]">{r.branch}</td>
-                    <td className="px-3 py-2 text-[#262a2d]">{r.signIn}</td>
+                    <td className="px-3 py-2 text-[#262a2d]">{L(r.role)}</td>
+                    <td className="px-3 py-2 text-[#262a2d]">{L(r.branch)}</td>
+                    <td className="px-3 py-2 text-[#262a2d]">{L(r.signIn)}</td>
                     <td className="px-3 py-2">
                       <span className={`rounded-full px-2 py-0.5 text-[9px] font-semibold ${
                         r.status === "Active" ? "bg-[#e6f7ee] text-[#46b275]" : "bg-[#fff3e0] text-[#e67e00]"
                       }`}>
-                        {r.status}
+                        {L(r.status)}
                       </span>
                     </td>
                     <td className="px-3 py-2 text-[#7f868f]">···</td>
@@ -393,24 +396,24 @@ function ProductPreview() {
               <thead>
                 <tr className="bg-[#f7f9fb] text-[#000] uppercase text-[9px] font-semibold tracking-wide">
                   {["Roles", "People", "Description", "Product Offering", "Service Type", "Actions"].map((h) => (
-                    <th key={h} className="px-3 py-2">{h}</th>
+                    <th key={h} className="px-3 py-2">{L(h)}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {roleRows.map((r, i) => (
                   <tr key={i} className="border-t border-[#dbdde0]">
-                    <td className="px-3 py-2 font-bold text-[#148ce6] underline underline-offset-2">{r.role}</td>
+                    <td className="px-3 py-2 font-bold text-[#148ce6] underline underline-offset-2">{L(r.role)}</td>
                     <td className="px-3 py-2 text-[#262a2d]">{r.people}</td>
-                    <td className="max-w-[220px] px-3 py-2 text-[#262a2d]">{r.description}</td>
+                    <td className="max-w-[220px] px-3 py-2 text-[#262a2d]">{L(r.description)}</td>
                     <td className="px-3 py-2">
                       <span className="rounded bg-[#586072] px-2 py-0.5 text-[9px] font-semibold uppercase text-white">
-                        {r.productOffering}
+                        {L(r.productOffering)}
                       </span>
                     </td>
                     <td className="px-3 py-2">
                       <span className="rounded bg-[#148ce6] px-2 py-0.5 text-[9px] font-semibold uppercase text-white">
-                        {r.serviceType}
+                        {L(r.serviceType)}
                       </span>
                     </td>
                     <td className="px-3 py-2 text-[#7f868f]">···</td>
@@ -426,7 +429,7 @@ function ProductPreview() {
 }
 
 // ── Bar Chart ─────────────────────────────────────────────────────────────────
-function BarChart() {
+function BarChart({ L }: { L: (value: string) => string }) {
   const bars = [
     { h: 145, color: "#1183D0", label: "Before" },
     { h: 120, color: "#1183D0", label: "" },
@@ -443,7 +446,7 @@ function BarChart() {
             style={{ height: b.h, backgroundColor: b.color, transition: "height 0.6s ease" }}
           />
           {b.label && (
-            <span className="text-[10px] text-[#5c7792] font-inter mt-1">{b.label}</span>
+            <span className="text-[10px] text-[#5c7792] font-inter mt-1">{L(b.label)}</span>
           )}
         </div>
       ))}
@@ -452,7 +455,7 @@ function BarChart() {
 }
 
 // ── Design Strategy Illustration ──────────────────────────────────────────────
-function KanbanIllustration() {
+function KanbanIllustration({ L }: { L: (value: string) => string }) {
   const cols = [
     { color: "#87d4ac", items: [{ h: 92, c: "#87d4ac" }, { h: 66, c: "#f5e692" }, { h: 92, c: "#d1f090" }] },
     { color: "#68c7c1", items: [{ h: 55, c: "#f5e692" }, { h: 53, c: "#d9b8ff" }, { h: 66, c: "#68c7c1" }] },
@@ -490,14 +493,10 @@ function KanbanIllustration() {
       {/* Sticky note */}
       <div
         className="absolute bottom-10 left-12 bg-[#ffcd29] border border-[#ba9622] rounded-bl-xl rounded-br-xl rounded-tr-xl px-3 py-1.5 text-[#55440e] text-[11px] font-medium font-inter shadow-sm"
-      >
-        Agreed!
-      </div>
+      >{L("Agreed!")}</div>
       <div
         className="absolute top-16 right-8 bg-[#93c7c2] border border-[#4a8e88] rounded-bl-xl rounded-br-xl rounded-tr-xl px-3 py-1.5 text-[#1d4b47] text-[11px] font-medium font-inter shadow-sm"
-      >
-        I love using these!
-      </div>
+      >{L("I love using these!")}</div>
       <Image src={ASSETS.miscSticker} alt="" width={28} height={28} className="absolute bottom-20 left-1/2" />
     </div>
   );
@@ -505,6 +504,9 @@ function KanbanIllustration() {
 
 // ── Page ──────────────────────────────────────────────────────────────────────
 export default function BenefitsPage() {
+  const { language } = useLanguage();
+  const translateTag = useTranslateTag();
+  const L = (value: string) => language === "es" ? benefitsSpanish[value] ?? value : value;
   const { caseStudy } = usePublicCaseStudy("benefits-enrollment");
   const { caseStudies } = usePublicCaseStudies();
   const isLiveCaseStudy = Boolean(caseStudy && caseStudy.status === "published");
@@ -551,30 +553,23 @@ export default function BenefitsPage() {
       previewImage: resolveHomeCardImage(project.slug, project.images?.cover || project.images?.hero || ""),
       background: RELATED_PROJECT_BACKGROUNDS[project.slug],
     }));
+  if (language === "de") return <ProjectCaseStudyPageClient slug="benefits-enrollment" />;
   return (
-    <LocalizedCaseStudyRoute slug="benefits-enrollment">
     <main className="bg-white text-[#5c5960] overflow-x-hidden">
       <SiteHeader active="Projects" />
 
       {!isLiveCaseStudy ? (
         <>
           <section className="mx-auto flex min-h-[60vh] max-w-[1200px] flex-col items-center justify-center px-6 py-20 text-center">
-            <p className="text-[13px] font-semibold uppercase tracking-[0.45em] text-[#0E6FB4]">
-              Case Study Unavailable
-            </p>
-            <h1 className="mt-6 font-inter text-[44px] leading-[1.05] text-[#0e2951]">
-              This case study is no longer published
-            </h1>
+            <p className="text-[13px] font-semibold uppercase tracking-[0.45em] text-[#0E6FB4]">{L("Case Study Unavailable")}</p>
+            <h1 className="mt-6 font-inter text-[44px] leading-[1.05] text-[#0e2951]">{L("This case study is no longer published")}</h1>
             <p className="mt-5 max-w-[620px] text-base leading-7 text-[#5c7792]">
-              The CMS entry for this page was deleted or unpublished. It will reappear here once a
-              published record with the slug <span className="font-semibold text-[#0e2951]">benefits-enrollment</span> exists again.
-            </p>
+              {L("The CMS entry for this page was deleted or unpublished. It will reappear here once a")}
+              {" "}{L("published record with the slug")} <span className="font-semibold text-[#0e2951]">benefits-enrollment</span>{L("exists again.")}</p>
             <Link
               href={withBasePath("/projects")}
               className="mt-8 inline-flex rounded-[24px] bg-[#1183D0] px-7 py-3 text-base font-semibold text-white transition-colors hover:bg-[#0e75b8]"
-            >
-              Back to Projects
-            </Link>
+            >{L("Back to Projects")}</Link>
           </section>
           <SiteFooter />
         </>
@@ -587,11 +582,11 @@ export default function BenefitsPage() {
         />
         <div className="relative mx-auto max-w-[1200px] px-6 pt-6 lg:px-20">
           <div className="flex items-center gap-3 text-sm">
-            <Link href={withBasePath("/")} className="text-[#451044] transition-colors hover:text-[#0E6FB4]">Home</Link>
+            <Link href={withBasePath("/")} className="text-[#451044] transition-colors hover:text-[#0E6FB4]">{L("Home")}</Link>
             <span className="text-[#aaa5aa]">›</span>
-            <Link href={withBasePath("/projects")} className="transition-colors hover:text-[#0E6FB4]">Projects</Link>
+            <Link href={withBasePath("/projects")} className="transition-colors hover:text-[#0E6FB4]">{L("Projects")}</Link>
             <span className="text-[#aaa5aa]">›</span>
-            <span className="font-semibold text-[#141114]">{caseStudy?.title ?? "Self-Service Access and Role Management"}</span>
+            <span className="font-semibold text-[#141114]">{caseStudy?.title ?? L("Self-Service Access and Role Management")}</span>
           </div>
         </div>
 
@@ -600,11 +595,11 @@ export default function BenefitsPage() {
           <div className="mx-auto max-w-full pb-4">
             <div className="w-[60%] max-w-[1040px] pb-6 text-left">
               <p className="mb-3 inline-flex rounded-full bg-[#f8df36] px-4 py-2 font-inter text-xs font-semibold text-[#141114]">
-                {caseStudy?.industry ?? "Case Study Redesign 2025"}
+                {caseStudy?.industry ?? L("Case Study Redesign 2025")}
               </p>
               <h1 className="mb-5 max-w-[1000px] font-inter text-[clamp(2.5rem,5.5vw,4.5rem)] font-bold leading-[0.98] tracking-[-0.055em] text-[#141114]">
                 {(() => {
-                  const t = caseStudy?.title ?? "Self-Service Access and Role Management";
+                  const t = caseStudy?.title ?? L("Self-Service Access and Role Management");
                   const words = t.trim().split(/\s+/);
                   if (words.length < 2) return t;
                   const accent = words[words.length - 1];
@@ -618,17 +613,17 @@ export default function BenefitsPage() {
                 })()}
               </h1>
               <p className="max-w-full font-inter text-[18px] leading-[1.6] text-[#5c5960]">
-                {caseStudy?.tagline ?? "Replaced a manual workflow with a centralized, self-managed platform; cutting processing time by 72%."}
+                {caseStudy?.tagline ?? L("Replaced a manual workflow with a centralized, self-managed platform; cutting processing time by 72%.")}
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-[15px] text-[#5c5960]">
                 {[
                   String(caseStudy?.year ?? 2024),
-                  caseStudy?.role ?? "Sr. Product Designer",
-                  `Client: ${caseStudy?.client_context ?? "Paychex via ITX Corp"}`,
+                  caseStudy?.role ?? L("Sr. Product Designer"),
+                  `${L("Client")}: ${caseStudy?.client_context ?? L("Paychex via ITX Corp")}`,
                 ].map((detail, index) => (
-                  <span key={`${detail}-${index}`} className="inline-flex items-center gap-3">
+                  <span key={`${L(detail)}-${index}`} className="inline-flex items-center gap-3">
                     {index > 0 ? <span aria-hidden="true">·</span> : null}
-                    <span>{detail}</span>
+                    <span>{L(detail)}</span>
                   </span>
                 ))}
               </div>
@@ -645,11 +640,11 @@ export default function BenefitsPage() {
                 key={metric.label}
                 className={`flex min-h-[190px] flex-col md:min-h-[240px] md:px-10 ${index > 0 ? "md:border-l md:border-[#d7d2d3]" : "md:pl-0"} ${index === results.slice(0, 3).length - 1 ? "md:pr-0" : ""}`}
               >
-                <p className="text-[15px] font-semibold tracking-[0.04em] text-[#0E6FB4]">{metric.title}</p>
-                <p className="mt-4 max-w-[32ch] text-[18px] leading-[1.45] text-[#5c5960]">{metric.label}</p>
+                <p className="text-[15px] font-semibold tracking-[0.04em] text-[#0E6FB4]">{L(metric.title)}</p>
+                <p className="mt-4 max-w-[32ch] text-[18px] leading-[1.45] text-[#5c5960]">{L(metric.label)}</p>
                 <div className="relative mt-auto mb-4 flex items-end justify-between gap-2">
                   <p className="text-[clamp(2.1rem,3.3vw,4rem)] font-bold leading-[0.88] tracking-[-0.065em] text-[#090909]">
-                    {metric.value}
+                    {L(metric.value)}
                   </p>
                   <ArrowUp aria-hidden="true" className="mb-1 size-7 shrink-0 text-[#090909] sm:size-8" strokeWidth={2} />
                 </div>
@@ -662,20 +657,18 @@ export default function BenefitsPage() {
       {/* ── Overview ── */}
       <section className="mx-auto max-w-[1200px] px-6 py-10 md:px-10 xl:px-20">
         <div className="rounded-[24px] border-l-[3px] border-[#f8df36] bg-white px-6 py-7 shadow-[8px_10px_0_#c7e8f7] md:px-10 md:py-9">
-          <p className="mb-6 font-inter text-[15px] font-semibold uppercase tracking-[0.16em] text-[#141114]">
-            Structure
-          </p>
+          <p className="mb-6 font-inter text-[15px] font-semibold uppercase tracking-[0.16em] text-[#141114]">{L("Structure")}</p>
           <p className="mt-8 max-w-[860px] font-inter text-[18px] leading-[1.8] text-[#5c5960]">
             {caseStudy?.content_blocks?.find((block) => block.id === "overview")?.body ??
-              "A cross-functional team aligned around one goal: replacing a fragmented, ticket-driven access workflow with a centralized self-service platform."}
+              L("A cross-functional team aligned around one goal: replacing a fragmented, ticket-driven access workflow with a centralized self-service platform.")}
           </p>
           <p className="mt-6 font-inter text-[17px] leading-[1.7] text-[#3c3e3f]">
-            {`My role was ${myRole.join(", ")}, across a ${caseStudy?.duration ?? "3 months"} timeline.`}
+            {language === "es"
+              ? `Mi papel: ${myRole.map(L).join(", ")}. Duración: ${caseStudy?.duration ?? "3 meses"}.`
+              : `My role was ${myRole.join(", ")}, across a ${caseStudy?.duration ?? "3 months"} timeline.`}
           </p>
           <div className="mt-8">
-            <p className="mb-4 font-inter text-[13px] font-semibold uppercase tracking-[0.14em] text-[#5c5960]">
-              Tools Used
-            </p>
+            <p className="mb-4 font-inter text-[13px] font-semibold uppercase tracking-[0.14em] text-[#5c5960]">{L("Tools Used")}</p>
             <ul className="flex flex-wrap gap-3">
               {toolsUsed.map((tool) => {
                 const icon = resolveToolIconOptional(tool);
@@ -707,33 +700,29 @@ export default function BenefitsPage() {
         <div className="mx-auto max-w-[1200px] px-6 md:px-10 xl:px-20">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
           <div>
-            <NayyaHeading title="The Problem" className="mb-8" />
+            <NayyaHeading title={L("The Problem")} className="mb-8" />
             <div className="space-y-10">
             <div>
               {CHALLENGE_POINTS.map((point) => (
                 <p key={point} className="mb-4 max-w-[720px] font-inter text-[16px] leading-[1.7] text-[#5c5960] last:mb-0">
-                  {point}
+                  {L(point)}
                 </p>
               ))}
             </div>
 
             <div>
-              <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.16em] text-[#0E6FB4]">
-                Supporting signals
-              </p>
+              <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.16em] text-[#0E6FB4]">{L("Supporting signals")}</p>
               {userPainPoints.map((point) => (
                 <p key={point} className="mb-4 max-w-[720px] font-inter text-[16px] leading-[1.7] text-[#5c5960] last:mb-0">
-                  {point}
+                  {L(point)}
                 </p>
               ))}
             </div>
 
             <div>
-              <p className="mb-4 text-[15px] normal-case tracking-normal font-semibold text-[#0E6FB4]">
-                Context
-              </p>
+              <p className="mb-4 text-[15px] normal-case tracking-normal font-semibold text-[#0E6FB4]">{L("Context")}</p>
               <p className="max-w-[720px] font-inter text-[16px] leading-[1.7] text-[#5c5960]">
-                {TASK_SUMMARY}
+                {L(TASK_SUMMARY)}
               </p>
             </div>
             </div>
@@ -748,9 +737,9 @@ export default function BenefitsPage() {
                     ["bg-[#f8df36]", "bg-[#c7e8f7]", "bg-[#f3b4ed]", "bg-[#00d9cf]"][index % 4]
                   }`}
                 />
-                <p className="relative text-[30px] font-bold leading-none text-[#141114]">{metric.value}</p>
+                <p className="relative text-[30px] font-bold leading-none text-[#141114]">{L(metric.value)}</p>
                 <p className="relative mt-4 max-w-[220px] text-[16px] leading-[1.6] text-[#5c5960]">
-                  {metric.label}
+                  {L(metric.label)}
                 </p>
               </div>
             ))}
@@ -768,10 +757,10 @@ export default function BenefitsPage() {
                 <ActionIcon title={item.title} />
               </div>
               <h3 className="font-inter text-[clamp(1.5rem,2vw,1.75rem)] font-semibold leading-[1.15] tracking-[-0.03em] text-[#141114]">
-                {item.title}
+                {L(item.title)}
               </h3>
               <p className="mt-5 max-w-[320px] text-[17px] leading-[1.7] text-[#5c5960]">
-                {item.body}
+                {L(item.body)}
               </p>
             </div>
           ))}
@@ -780,7 +769,7 @@ export default function BenefitsPage() {
 
       {/* ── Design Thinking Process ── */}
       <section className="px-6 py-10 md:px-10 xl:px-20 max-w-[1200px] mx-auto">
-        <NayyaHeading title="Methodology" className="mb-12" />
+        <NayyaHeading title={L("Methodology")} className="mb-12" />
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
           {methodologySteps.map((step, i) => (
             <div key={i} className="flex flex-col gap-4">
@@ -810,7 +799,7 @@ export default function BenefitsPage() {
         <div className="grid items-center gap-16 lg:grid-cols-2">
           {/* Left text */}
           <div>
-            <NayyaHeading title="Design Strategy" className="mb-8" />
+            <NayyaHeading title={L("Design Strategy")} className="mb-8" />
             <div className="flex flex-col gap-8">
               {strategyPoints.map((p, i) => (
                 <div key={i}>
@@ -824,7 +813,7 @@ export default function BenefitsPage() {
           <div className="flex justify-end">
             <div className="w-full overflow-hidden rounded-[20px] border border-[#d7d2d3] bg-white shadow-[0_24px_64px_rgba(29,22,36,0.10)]">
               <iframe
-                title="Design Strategy Figma Embed"
+                title={L("Design Strategy Figma Embed")}
                 src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2FsCK6Jts4ID7bDc5dCmTgsY%2FAE---porft%3Fnode-id%3D223-1186%26m%3Ddev%26t%3DNP7TGuZDFhnLT48c-1"
                 className="h-[520px] w-full"
                 allowFullScreen
@@ -836,32 +825,30 @@ export default function BenefitsPage() {
 
       {/* ── Product Deep Dive ── */}
       <section className="px-6 py-10 md:px-10 xl:px-20 max-w-[1200px] mx-auto">
-        <NayyaHeading title="The Platform" centered className="mb-4" />
-        <p className="mb-8 text-center text-[17px] leading-[1.7] text-[#5c5960]">
-          The dashboard below is an interactive example, click the tabs to explore the User Accounts and Roles &amp; Permissions views.
-        </p>
-        <ProductPreview />
+        <NayyaHeading title={L("The Platform")} centered className="mb-4" />
+        <p className="mb-8 text-center text-[17px] leading-[1.7] text-[#5c5960]">{L("The dashboard below is an interactive example, click the tabs to explore the User Accounts and Roles & Permissions views.")}</p>
+        <ProductPreview L={L} />
       </section>
 
       {/* ── Results ── */}
       <section className="px-6 py-10 md:px-10 xl:px-20 max-w-[1200px] mx-auto">
-        <NayyaHeading title="Results" centered className="mb-12" />
+        <NayyaHeading title={L("Results")} centered className="mb-12" />
 
         <div className="overflow-x-auto rounded-[20px] border border-[#d7d2d3] bg-white">
           <div className="grid min-w-[820px] grid-cols-[1.2fr_1.4fr_1.4fr_0.8fr] bg-[#faf8f7] text-[13px] font-semibold uppercase tracking-[0.16em] text-[#5c5960]">
-            <div className="px-5 py-4">Metric</div>
-            <div className="px-5 py-4">Before</div>
-            <div className="px-5 py-4">After</div>
-            <div className="px-5 py-4 text-right">Change</div>
+            <div className="px-5 py-4">{L("Metric")}</div>
+            <div className="px-5 py-4">{L("Before")}</div>
+            <div className="px-5 py-4">{L("After")}</div>
+            <div className="px-5 py-4 text-right">{L("Change")}</div>
           </div>
           {resultRows.map((row) => (
             <div
               key={row.metric}
               className="grid min-w-[820px] grid-cols-[1.2fr_1.4fr_1.4fr_0.8fr] border-t border-[#d7d2d3] text-[15px] leading-[1.6] text-[#5c5960]"
             >
-              <div className="px-5 py-5 font-semibold text-[#141114]">{row.metric}</div>
-              <div className="px-5 py-5">{row.before}</div>
-              <div className="px-5 py-5">{row.after}</div>
+              <div className="px-5 py-5 font-semibold text-[#141114]">{L(row.metric)}</div>
+              <div className="px-5 py-5">{L(row.before)}</div>
+              <div className="px-5 py-5">{L(row.after)}</div>
               <div className="px-5 py-5 text-right text-[24px] font-bold leading-none text-[#090909]">
                 {row.change}
               </div>
@@ -869,13 +856,13 @@ export default function BenefitsPage() {
           ))}
         </div>
         <div className="mt-12">
-          <NayyaHeading title="Outcome Signals" centered className="mb-6" />
+          <NayyaHeading title={L("Outcome Signals")} centered className="mb-6" />
           <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {ADDITIONAL_RESULT_SIGNALS.map((item) => (
               <div key={item.title} className="rounded-[20px] border border-[#d7d2d3] bg-white p-7">
                 <p className="text-[30px] font-bold leading-none text-[#141114]">{item.value}</p>
-                <h3 className="mt-3 text-[16px] font-semibold leading-snug text-[#141114]">{item.title}</h3>
-                <p className="mt-4 text-[15px] leading-[1.7] text-[#5c5960]">{item.body}</p>
+                <h3 className="mt-3 text-[16px] font-semibold leading-snug text-[#141114]">{L(item.title)}</h3>
+                <p className="mt-4 text-[15px] leading-[1.7] text-[#5c5960]">{L(item.body)}</p>
               </div>
             ))}
           </div>
@@ -884,16 +871,14 @@ export default function BenefitsPage() {
 
       {/* ── Impact ── */}
       <section className="px-6 py-10 md:px-10 xl:px-20 max-w-[1200px] mx-auto">
-        <NayyaHeading title="Impact" centered className="mb-6" />
-        <p className="mx-auto max-w-[820px] text-center text-[17px] leading-[1.7] text-[#5c5960]">
-          Following the rollout of the redesigned self-service workflow, product, support, and security reporting showed improvements in operational efficiency, access clarity, and compliance.
-        </p>
+        <NayyaHeading title={L("Impact")} centered className="mb-6" />
+        <p className="mx-auto max-w-[820px] text-center text-[17px] leading-[1.7] text-[#5c5960]">{L("Following the rollout of the redesigned self-service workflow, product, support, and security reporting showed improvements in operational efficiency, access clarity, and compliance.")}</p>
         <div className="mx-auto mt-8 max-w-[1040px] overflow-x-auto rounded-[20px] border border-[#d7d2d3] bg-white">
           <table className="w-full min-w-[720px] border-collapse text-left">
             <thead>
               <tr className="bg-[#faf8f7] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5c5960]">
-                <th className="border-b border-[#d7d2d3] px-6 py-4">Outcome</th>
-                <th className="border-b border-[#d7d2d3] px-6 py-4">Result</th>
+                <th className="border-b border-[#d7d2d3] px-6 py-4">{L("Outcome")}</th>
+                <th className="border-b border-[#d7d2d3] px-6 py-4">{L("Result")}</th>
               </tr>
             </thead>
             <tbody className="text-[14px] leading-[1.65] text-[#5c5960]">
@@ -908,21 +893,20 @@ export default function BenefitsPage() {
                 ["Compliance readiness", "100%", "of supported roles had a documented owner and audit-ready permission structure"],
               ].map(([outcome, value, detail]) => (
                 <tr key={outcome} className="border-b border-[#d7d2d3] last:border-0">
-                  <td className="px-6 py-4 font-inter font-semibold text-[#141114]">{outcome}</td>
-                  <td className="px-6 py-4"><strong className="font-semibold text-[#0E6FB4]">{value}</strong> {detail}</td>
+                  <td className="px-6 py-4 font-inter font-semibold text-[#141114]">{L(outcome)}</td>
+                  <td className="px-6 py-4"><strong className="font-semibold text-[#0E6FB4]">{L(value)}</strong> {L(detail)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
         <p className="mx-auto mt-5 max-w-[1040px] text-center text-[13px] leading-[1.65] text-[#5c5960]">
-          <strong className="font-semibold text-[#5c5960]">Measurement period:</strong> Post-launch product, support, and security reporting. Metrics reflect the released self-service access and role-management workflow.
-        </p>
+          <strong className="font-semibold text-[#5c5960]">{L("Measurement period:")}</strong>{L("Post-launch product, support, and security reporting. Metrics reflect the released self-service access and role-management workflow.")}</p>
       </section>
 
       {/* ── Reflections ── */}
       <section className="px-6 py-10 md:px-10 xl:px-20 max-w-[1200px] mx-auto">
-        <NayyaHeading title="Learnings" centered className="mb-12" />
+        <NayyaHeading title={L("Learnings")} centered className="mb-12" />
 
         <div className="mx-auto grid max-w-[1040px] gap-6 md:grid-cols-2">
           {reflections.map((r, i) => (
@@ -941,15 +925,15 @@ export default function BenefitsPage() {
       <section className="px-6 pb-10 md:px-10 xl:px-20 max-w-[1200px] mx-auto">
         <div className="border-t border-[#d7d2d3] pt-8 mt-10">
           <p className="mx-auto max-w-[900px] text-center font-inter text-[14px] leading-[1.7] text-[#5c5960]">
-            <strong className="font-semibold text-[#5c5960]">NDA notice:</strong> {caseStudy?.nda_notice ?? "Parts of this presentation, including some screens and project details, have been redacted or blurred due to a confidentiality agreement signed with the client. The work shown is real; full details are withheld to protect client privacy."}
+            <strong className="font-semibold text-[#5c5960]">{L("NDA notice:")}</strong> {caseStudy?.nda_notice ?? L("Parts of this presentation, including some screens and project details, have been redacted or blurred due to a confidentiality agreement signed with the client. The work shown is real; full details are withheld to protect client privacy.")}
           </p>
         </div>
       </section>
 
       {/* ── Other Projects ── */}
       <section className="px-6 py-10 md:px-10 xl:px-20 max-w-[1200px] mx-auto">
-        <p className="text-[13px] font-semibold uppercase tracking-[0.45em] text-[#0E6FB4] mb-2">More work</p>
-        <h2 className="mb-8 font-inter text-[clamp(1.75rem,2.6vw,2.5rem)] font-semibold leading-[1.1] tracking-[-0.035em] text-[#141114]">Other Projects</h2>
+        <p className="text-[13px] font-semibold uppercase tracking-[0.45em] text-[#0E6FB4] mb-2">{L("More work")}</p>
+        <h2 className="mb-8 font-inter text-[clamp(1.75rem,2.6vw,2.5rem)] font-semibold leading-[1.1] tracking-[-0.035em] text-[#141114]">{L("Other Projects")}</h2>
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {otherProjects.map((p) => (
             <Link
@@ -973,7 +957,7 @@ export default function BenefitsPage() {
               <div className="flex flex-wrap gap-3">
                 {(p.tags ?? []).map((tag) => (
                   <Badge key={tag} size="tag">
-                    {tag}
+                    {translateTag(tag)}
                   </Badge>
                 ))}
               </div>
@@ -986,7 +970,7 @@ export default function BenefitsPage() {
                     {p.tagline ?? ""}
                   </p>
                   <span className="inline-flex text-[14px] font-medium text-[#0E6FB4] underline-offset-2 group-hover:underline group-focus-visible:underline">
-                    {p.external_link ? "View project" : "View case study"} →
+                    {L(p.external_link ? "View project" : "View case study")} →
                   </span>
                 </div>
               </div>
@@ -999,6 +983,5 @@ export default function BenefitsPage() {
         </>
       )}
     </main>
-    </LocalizedCaseStudyRoute>
   );
 }

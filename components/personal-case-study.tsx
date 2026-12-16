@@ -1,18 +1,23 @@
+"use client";
+
 import { PersonalCaseMedia } from "@/components/personal-case-media";
-import Link from "next/link";
+import Link from "@/components/locale-link";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { personalCases, type PersonalCase } from "@/lib/personal-cases";
+import { getPersonalCase, getPersonalCases, type PersonalCase } from "@/lib/personal-cases";
+import { useLanguage } from "@/lib/i18n/language-context";
 import { withBasePath } from "@/lib/site";
 
 const media = (asset: string, ext: string) => withBasePath(`/projects/personal/${asset}.${ext}`);
 const href = (study: PersonalCase) => `/projects/${study.slug}/`;
 
 export function PersonalCaseCards({ except }: { except?: string }) {
-  const cases = Object.values(personalCases).filter((study) => study.slug !== except);
+  const { language } = useLanguage();
+  const es = language === "es";
+  const cases = Object.values(getPersonalCases(language)).filter((study) => study.slug !== except);
   return (
     <section className="mx-auto w-full max-w-[1200px] px-6 py-12 md:px-10 lg:px-20" aria-labelledby="personal-projects">
-      <h2 id="personal-projects" className="text-2xl font-semibold tracking-tight">Personal projects</h2>
+      <h2 id="personal-projects" className="text-2xl font-semibold tracking-tight">{es ? "Proyectos personales" : "Personal projects"}</h2>
       <div className="mt-5 grid gap-5 md:grid-cols-2">
         {cases.map((study) => (
           <Link key={study.slug} href={href(study)} className="group rounded-3xl border border-[#141114]/10 bg-white p-3 transition-colors hover:border-[#5369a3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
@@ -20,7 +25,7 @@ export function PersonalCaseCards({ except }: { except?: string }) {
             <div className="px-3 py-4">
               <p className="text-sm text-[#545058]">{study.label} · {study.stat}</p>
               <h3 className="mt-1 text-xl font-semibold">{study.title}</h3>
-              <span className="mt-3 block text-sm font-medium underline underline-offset-4">View case study <span aria-hidden="true">→</span></span>
+              <span className="mt-3 block text-sm font-medium underline underline-offset-4">{es ? "Ver caso de estudio" : "View case study"} <span aria-hidden="true">→</span></span>
             </div>
           </Link>
         ))}
@@ -29,19 +34,22 @@ export function PersonalCaseCards({ except }: { except?: string }) {
   );
 }
 
-export function PersonalCaseStudy({ study }: { study: PersonalCase }) {
+export function PersonalCaseStudy({ study: original }: { study: PersonalCase }) {
+  const { language } = useLanguage();
+  const es = language === "es";
+  const study = getPersonalCase(original, language);
   return (
     <>
       <SiteHeader active="Projects" />
       <main className="text-[#141114]">
         <article>
           <header className="mx-auto max-w-[1200px] px-6 pb-10 pt-8 md:px-10 md:pb-16 md:pt-12 lg:px-20">
-            <nav aria-label="Breadcrumb" className="mx-auto mb-9 max-w-[920px] text-sm text-[#545058]">
-              <Link href="/projects/" className="underline underline-offset-4">Work</Link><span aria-hidden="true"> / </span>{study.label}
+            <nav aria-label={es ? "Ruta de navegación" : "Breadcrumb"} className="mx-auto mb-9 max-w-[920px] text-sm text-[#545058]">
+              <Link href="/projects/" className="underline underline-offset-4">{es ? "Proyectos" : "Work"}</Link><span aria-hidden="true"> / </span>{study.label}
             </nav>
             <div className="mx-auto max-w-[920px]">
               <div className="max-w-[750px]">
-                <p className="mb-3 text-xs font-semibold uppercase tracking-[.16em] text-[#545058]">Independent project</p>
+                <p className="mb-3 text-xs font-semibold uppercase tracking-[.16em] text-[#545058]">{es ? "Proyecto independiente" : "Independent project"}</p>
                 <h1 className="text-[clamp(2.35rem,5.5vw,4.2rem)] font-semibold leading-[1.05] tracking-tight">{study.title}</h1>
                 <p className="mt-5 text-lg leading-relaxed text-[#545058]">{study.summary}</p>
                 <p className="mt-6 font-semibold">{study.stat}<span className="ml-2 font-normal text-[#545058]">{study.statLabel}</span></p>
@@ -71,12 +79,12 @@ export function PersonalCaseStudy({ study }: { study: PersonalCase }) {
               ))}
               {study.slug === "venezuelan-coloring-books" && (
                 <section className="mb-9 last:mb-0">
-                  <h2 className="text-2xl font-semibold tracking-tight">Inside Viaja a Caracas</h2>
-                  <p className="mt-3 text-base leading-[1.75] text-[#47424a]">Flip through a few of the line drawings from the Caracas book.</p>
+                  <h2 className="text-2xl font-semibold tracking-tight">{es ? "Por dentro: Viaja a Caracas" : "Inside Viaja a Caracas"}</h2>
+                  <p className="mt-3 text-base leading-[1.75] text-[#47424a]">{es ? "Hojea algunas de las ilustraciones del libro de Caracas." : "Flip through a few of the line drawings from the Caracas book."}</p>
                   <PersonalCaseMedia
                     animated={withBasePath("/blog/for-anyone-who-lives-away.gif")}
                     still={withBasePath("/blog/for-anyone-who-lives-away.jpg")}
-                    alt="Pages turn through the cable car, a plaza, churches and streets in the Viaja a Caracas coloring book"
+                    alt={es ? "Páginas para colorear de Viaja a Caracas con el teleférico, una plaza, iglesias y calles" : "Pages turn through the cable car, a plaza, churches and streets in the Viaja a Caracas coloring book"}
                     width={1280}
                     height={720}
                     lazy

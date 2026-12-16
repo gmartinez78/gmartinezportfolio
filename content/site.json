@@ -98,7 +98,7 @@
         "title": "Sr. Product Designer",
         "company": "ITX Corp",
         "client": "Paychex",
-        "period": "Mar. 2021, Present",
+        "period": "Mar. 2021 – Nov. 2026",
         "location": "Malaga, Spain (Remote)",
         "bullets": [
           "Lead end-to-end design architecture for an enterprise HR SaaS platform with over 2.3 million users by making data-driven design decisions while acting as Staff Designer, aligning cross-functional teams around a unified product vision across multiple high-impact products.",
@@ -119,6 +119,24 @@
           "Create design documentation, best practices, and usage guidelines, enabling cross-team adoption of shared patterns."
         ],
         "tags": ["B2C", "SaaS", "AI Features", "Design Systems", "Research", "React.js"]
+      },
+      {
+        "title": "Freelance Design Engineer",
+        "company": "Independent practice",
+        "client": "Multiple clients",
+        "period": "Mar. 2026 – Present",
+        "location": "Remote",
+        "bullets": [
+          "Design and build responsive websites end to end, from content structure and Figma prototypes to production-ready HTML and CSS.",
+          "Prototype interactions with Claude and Codex, then review component behavior, accessibility, and responsive states before release.",
+          "Own the design and implementation and resolve design trade-offs in the working interface."
+        ],
+        "tags": [
+          "Web Design",
+          "Frontend Development",
+          "Accessibility",
+          "AI Prototyping"
+        ]
       },
       {
         "title": "UX/UI Designer",

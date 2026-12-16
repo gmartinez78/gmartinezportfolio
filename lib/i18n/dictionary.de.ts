@@ -2,6 +2,14 @@
  * German UI copy. Keep every key aligned with dictionary.ts.
  */
 export const germanDictionary = {
+  "contactPage.interest.product": "Produktdesign & UX",
+  "contactPage.mailSubject": "Portfolio-Anfrage",
+  "contactPage.mailInterest": "Interesse an",
+  "contactPage.mailSource": "Quelle",
+  "contactPage.mailAbout": "Zu deinem Artikel",
+  "home.assistantProjectSnippet": "Fallstudie",
+  "home.nayyaTesting": "Usability-Tests",
+  "home.nayyaParticipants": "Teilnehmende testeten den Wechsel von Flex zu Nayya.",
   "header.openMenu": "Menü öffnen",
   "header.closeMenu": "Menü schließen",
   "header.homeAria": "Greddys Martinez Zuhause",

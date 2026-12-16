@@ -1,6 +1,8 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
+import { isSpanishPath, spanishEnabled } from "@/lib/i18n/spanish-routes";
 import { isSupportedLocale, type SupportedLocale } from "@/lib/i18n/locales";
 
 export type Language = SupportedLocale;
@@ -25,7 +27,10 @@ function readStoredLanguage(): Language | null {
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>("en");
+  const path = usePathname() ?? "/";
+  const [storedLanguage, setLanguageState] = useState<Language>("en");
+  const explicitLocale = spanishEnabled && isSpanishPath(path);
+  const language = explicitLocale ? "es" : spanishEnabled && path !== "/social-media-diagnostic" && path !== "/social-media-diagnostic/" ? "en" : storedLanguage;
 
   useEffect(() => {
     const stored = readStoredLanguage();

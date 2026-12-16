@@ -4,7 +4,7 @@ import { FormEvent, Fragment, useEffect, useRef, useState } from "react";
 import { ArrowUp, ArrowUpRight, BadgeDollarSign, ChevronDown, ChevronLeft, ChevronRight, CircleAlert, Component, Contact, CreditCard, LayoutTemplate, Menu, Minus, MousePointerClick, PanelTop, Pill, Plus, RotateCcw, Tag, TextCursorInput, TriangleAlert, X } from "lucide-react";
 import Image from "next/image";
 import { Kalam, Newsreader } from "next/font/google";
-import Link from "next/link";
+import Link from "@/components/locale-link";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ContentPanel } from "@/components/content-panel";
@@ -1973,7 +1973,7 @@ function LocalizedCaseStudyOverview({ caseStudy }: { caseStudy: CaseStudyRecord 
                 ) : null}
               </h1>
               <p className="mt-7 max-w-full break-words text-[clamp(1rem,1.5vw,1.25rem)] leading-[1.55] text-[#5c5960] lg:w-3/5">{caseStudy.tagline}</p>
-              <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-[#5c5960]" aria-label="Project details">
+              <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-[#5c5960]" aria-label={language === "es" ? "Detalles del proyecto" : "Project details"}>
                 {[
                   String(caseStudy.year ?? ""),
                   caseStudy.role ?? "",
@@ -3623,7 +3623,7 @@ export function ProjectCaseStudyPageClient({ slug }: { slug: string }) {
                 </h1>
                 <p className={`break-words leading-[1.55] ${usesNayyaVisualStyle ? "mt-7 max-w-full text-[clamp(1rem,1.5vw,1.25rem)] text-[#5c5960] lg:w-3/5" : "text-[16px] text-[#5c7792]"}`}>{caseStudy.tagline}</p>
                 {usesNayyaVisualStyle ? (
-                  <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-[#5c5960]" aria-label="Project details">
+                  <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-[#5c5960]" aria-label={language === "es" ? "Detalles del proyecto" : "Project details"}>
                     {[
                       String(projectYear ?? ""),
                       caseStudy.role ?? "",
@@ -7973,7 +7973,7 @@ export function ProjectCaseStudyPageClient({ slug }: { slug: string }) {
               </button>
               <button
                 type="button"
-                aria-label="Reset zoom"
+                aria-label={language === "es" ? "Restablecer zoom" : "Reset zoom"}
                 onClick={() => setExperimentModalZoom(1)}
                 className="inline-flex h-10 items-center justify-center rounded-full bg-white px-4 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#0e2951] shadow-[0_12px_30px_rgba(0,0,0,0.18)] transition-colors hover:text-[#0E6FB4]"
               >
@@ -8049,7 +8049,7 @@ export function ProjectCaseStudyPageClient({ slug }: { slug: string }) {
               </button>
               <button
                 type="button"
-                aria-label="Reset zoom"
+                aria-label={language === "es" ? "Restablecer zoom" : "Reset zoom"}
                 onClick={() => setLightboxZoom(1)}
                 className="inline-flex h-10 items-center justify-center rounded-full bg-white px-4 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#0e2951] shadow-[0_12px_30px_rgba(0,0,0,0.18)] transition-colors hover:text-[#0E6FB4]"
               >

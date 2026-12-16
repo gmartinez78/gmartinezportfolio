@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/locale-link";
 import { OPEN_CONSENT_EVENT, readConsent, saveConsent, type ConsentChoice } from "@/lib/analytics";
 import { useLanguage, type Language } from "@/lib/i18n/language-context";
 import { withBasePath } from "@/lib/site";

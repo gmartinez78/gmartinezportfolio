@@ -2,8 +2,8 @@
 
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { personalCases } from "@/lib/personal-cases";
+import Link from "@/components/locale-link";
+import { getPersonalCases } from "@/lib/personal-cases";
 import { useSearchParams } from "next/navigation";
 import { SiteFooter } from "../../components/site-footer";
 import { SiteHeader } from "../../components/site-header";
@@ -166,7 +166,7 @@ function ProjectsPage() {
 
     return counts;
   }, {});
-  const personalWorkCards = Object.values(personalCases).map((study) => ({
+  const personalWorkCards = Object.values(getPersonalCases(language)).map((study) => ({
     slug: study.slug,
     cardId: study.slug + "-card",
     title: study.title,

@@ -1,7 +1,11 @@
 "use client";
 
+import { spanishEnabled } from "@/lib/i18n/spanish-routes";
+import { getFallbackSiteContent } from "@/lib/cms/fallback";
+import { useLanguage } from "@/lib/i18n/language-context";
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "@/components/locale-link";
 import { BookACallLink } from "../../components/book-a-call-link";
 import { ResumeExperienceCard } from "../../components/resume-experience-card";
 import { SiteFooter } from "../../components/site-footer";
@@ -57,7 +61,7 @@ const EXPERIENCE: ExperienceEntry[] = [
   {
     role: "Sr. Product Designer",
     company: "ITX Corp | Paychex",
-    period: "Mar. 2021, Present",
+    period: "Mar. 2021 – Nov. 2026",
     location: "Malaga, Spain (Remote)",
     bullets: [
       {
@@ -411,8 +415,14 @@ export default function ResumePage() {
   const [courseraCertificationsExpanded, setCourseraCertificationsExpanded] = useState(false);
   const [udemyCertificationsExpanded, setUdemyCertificationsExpanded] = useState(false);
   const translate = useTranslate();
+  const { language } = useLanguage();
   const { siteContent } = usePublicSiteContent();
-  const resume = siteContent.resume;
+  const localResume = getFallbackSiteContent(language).resume;
+  const resume = spanishEnabled ? { ...siteContent.resume, experience: localResume.experience, pdf_link: localResume.pdf_link } : siteContent.resume;
+  const es = language === "es";
+  const downloadHref = es
+    ? "/documents/greddys-martinez-curriculum-2026-es.pdf"
+    : resume.pdf_link || "/documents/greddys-martinez-resume-2026.pdf";
 
   useEffect(() => {
     const updateScrollState = () => setHasScrolled(window.scrollY > 0);
@@ -484,13 +494,13 @@ export default function ResumePage() {
               size="sm"
               className="w-full justify-center border-[#1183D0]/40 bg-transparent text-[#1183D0] hover:border-[#1183D0] hover:bg-[#E0EEFB] hover:text-[#1183D0]"
             >
-              <a href={withBasePath(resume.pdf_link || "/documents/greddys-martinez-resume-2026.pdf")} download>
-                {translate("resume.downloadResume")}
+              <a href={withBasePath(downloadHref)} download>
+                {es ? "Descargar CV en español" : translate("resume.downloadResume")}
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               </a>
             </Button>
             <Button asChild size="sm" className="w-full justify-center bg-[#1183D0] text-white hover:bg-[#0e2951]">
-              <a href={withBasePath("/contact")}>{translate("resume.getInTouch")}</a>
+              <Link href="/contact">{translate("resume.getInTouch")}</Link>
             </Button>
           </>
         }
@@ -499,10 +509,10 @@ export default function ResumePage() {
       <div className={`sticky top-[88px] z-[70] bg-[#1183D0] transition-shadow duration-200 lg:top-0 ${hasScrolled ? "shadow-[0_8px_24px_rgba(14,41,81,0.14)]" : ""}`}>
         <Container size="wide" className="px-6">
           <div className="flex items-center justify-between gap-4 py-3">
-            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm">
-              <a href={withBasePath("/")} className="text-white/70 transition-colors hover:text-white">
+            <nav aria-label={es ? "Ruta de navegación" : "Breadcrumb"} className="flex items-center gap-2 text-sm">
+              <Link href="/" className="text-white/70 transition-colors hover:text-white">
                 {translate("footer.home")}
-              </a>
+              </Link>
               <span aria-hidden="true" className="text-white/40">/</span>
               <span className="font-medium text-white">{translate("resume.eyebrow")}</span>
             </nav>
@@ -513,8 +523,8 @@ export default function ResumePage() {
                 size="sm"
                 className="border-white/70 bg-transparent text-white hover:border-white hover:bg-white/10 hover:text-white"
               >
-                <a href={withBasePath(resume.pdf_link || "/documents/greddys-martinez-resume-2026.pdf")} download>
-                  {translate("resume.downloadResume")}
+                <a href={withBasePath(downloadHref)} download>
+                  {es ? "Descargar CV en español" : translate("resume.downloadResume")}
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 </a>
               </Button>
@@ -523,7 +533,7 @@ export default function ResumePage() {
                 size="sm"
                 className="bg-white text-[#1183D0] hover:bg-white/90"
               >
-                <a href={withBasePath("/contact")}>{translate("resume.getInTouch")}</a>
+                <Link href="/contact">{translate("resume.getInTouch")}</Link>
               </Button>
             </div>
           </div>
@@ -567,15 +577,19 @@ export default function ResumePage() {
       </Container>
       </section>
 
-      <Container as="section" size="wide" aria-label="Product design approach" className="relative z-20 px-6 pb-14 pt-0 md:pb-20">
+      <Container as="section" size="wide" aria-label={es ? "Mi enfoque de diseño de producto" : "Product design approach"} className="relative z-20 px-6 pb-14 pt-0 md:pb-20">
         <div className="pt-12 md:pt-16">
           <div className="max-w-[700px]">
             <p className="flex items-center gap-2 text-sm font-semibold text-[#1183D0]">
               <span aria-hidden="true" className="size-1.5 rounded-full bg-[#1183D0]" />
-              Product design approach
+              {es ? "Mi enfoque de diseño de producto" : "Product design approach"}
             </p>
             <p className="mt-6 max-w-[700px] text-[17px] leading-[1.8] tracking-[-0.02em] text-[#141114] sm:text-[20.4px]">
-              <strong className="font-semibold">Double Diamond design thinking</strong> guides the work: simplifying complex workflows, clarifying <strong className="font-semibold">information architecture</strong>, and building <strong className="font-semibold">reusable systems</strong>. Content-rich, data-heavy experiences are structured with scalable hierarchy and interaction patterns, in partnership with product and engineering to define success, strengthen implementation, and <strong className="font-semibold">reduce design debt</strong>.
+              {es ? (
+                <><strong className="font-semibold">El doble diamante</strong> guía mi trabajo: simplifico procesos complejos, aclaro la <strong className="font-semibold">arquitectura de la información</strong> y creo <strong className="font-semibold">sistemas reutilizables</strong>. Trabajo con producto e ingeniería para ordenar interfaces con mucho contenido y datos, acordar cómo mediremos el éxito y reducir la deuda de diseño.</>
+              ) : (
+                <><strong className="font-semibold">Double Diamond design thinking</strong> guides the work: simplifying complex workflows, clarifying <strong className="font-semibold">information architecture</strong>, and building <strong className="font-semibold">reusable systems</strong>. Content-rich, data-heavy experiences are structured with scalable hierarchy and interaction patterns, in partnership with product and engineering to define success, strengthen implementation, and <strong className="font-semibold">reduce design debt</strong>.</>
+              )}
             </p>
           </div>
           </div>
@@ -965,7 +979,7 @@ export default function ResumePage() {
                   aria-expanded={!collapsedSkillGroups[group.category]}
                 >
                   <Heading as="h3" variant="card" className="text-xl font-semibold text-[#141114]">
-                    {group.category === "Languages" ? translate("resume.languagesHighlight") : group.category}
+                    {group.category === "Languages" ? translate("resume.languagesHighlight") : language === "es" ? (({ Design: "Diseño", "Data-Heavy Interfaces": "Interfaces con muchos datos", Research: "Investigación", "Collaboration & Delivery": "Colaboración y entrega", "AI in Design": "IA aplicada al diseño", Soft: "Habilidades interpersonales" } as Record<string, string>)[group.category] ?? group.category) : group.category}
                   </Heading>
                 </button>
                 {!collapsedSkillGroups[group.category] ? (
@@ -1009,9 +1023,9 @@ export default function ResumePage() {
               size="sm"
               className="border-transparent bg-white text-[#141114] hover:bg-white/90"
             >
-              <a href={withBasePath("/contact")}>
+              <Link href="/contact">
                 {translate("resume.getInTouch")}
-              </a>
+              </Link>
             </Button>
           </div>
         </div>

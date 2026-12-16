@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/locale-link";
 import { useMemo, useState } from "react";
 import { ArrowLeft, Check, Globe2, Mail, Phone, Sparkles } from "lucide-react";
 
@@ -619,6 +619,11 @@ export default function SocialMediaDiagnosticPage() {
     setSuccessMessage(null);
 
     if (!validateForm()) {
+      return;
+    }
+
+    if (process.env.NEXT_PUBLIC_SPANISH_REVIEW === "1") {
+      setSuccessMessage(locale === "es" ? "Vista previa: no se enviaron datos." : "Preview: no information was sent.");
       return;
     }
 

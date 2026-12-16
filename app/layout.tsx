@@ -63,8 +63,10 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning className={`${inter.variable} ${playfairDisplay.variable} font-sans`}>
       <head>
         {/* Consent Mode v2 defaults (all denied) must run before gtag.js loads. */}
-        <script dangerouslySetInnerHTML={{ __html: ANALYTICS_HEAD_SCRIPT }} />
-        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} />
+        {process.env.NEXT_PUBLIC_SPANISH_REVIEW !== "1" && <>
+          <script dangerouslySetInnerHTML={{ __html: ANALYTICS_HEAD_SCRIPT }} />
+          <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} />
+        </>}
       </head>
       <body className={`${inter.variable} font-inter`} suppressHydrationWarning>
         <script

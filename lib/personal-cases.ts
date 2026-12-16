@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { Language } from "@/lib/i18n/language-context";
 import { getAbsoluteUrl } from "@/lib/seo";
 
 export const personalCases = {
@@ -69,7 +70,110 @@ export const personalCases = {
   },
 } as const;
 
-export type PersonalCase = (typeof personalCases)[keyof typeof personalCases];
+type SourcePersonalCase = (typeof personalCases)[keyof typeof personalCases];
+type LocalizedFields = Record<"label" | "title" | "summary" | "role" | "stat" | "statLabel" | "cta" | "mediaLabel", string> & {
+  sections: readonly { title: string; body: string }[];
+};
+export type PersonalCase = Omit<SourcePersonalCase, keyof LocalizedFields> & LocalizedFields & { animated?: boolean };
+const spanishCases: Record<keyof typeof personalCases, LocalizedFields> = {
+  "portfolio": {
+    "label": "Portafolio personal",
+    "title": "Diseñé mi portafolio directamente en código",
+    "summary": "Usé una biblioteca de componentes existente y agentes de IA para diseñar, desarrollar y publicar un portafolio que permite entender cómo tomo decisiones de producto.",
+    "role": "Diseño de producto y desarrollo frontend",
+    "stat": "4 días",
+    "statLabel": "de la idea a la publicación",
+    "cta": "Explorar el portafolio",
+    "mediaLabel": "Recorrido animado por la página de inicio y las tarjetas de proyectos del portafolio",
+    "sections": [
+      {
+        "title": "El reto",
+        "body": "Una galería puede mostrar el resultado de un diseño. Yo quería que mi portafolio mostrara también cómo llegué a él: de qué problema partí, qué alternativas descarté y qué cambió después del lanzamiento. Quería que una persona de selección pudiera revisar el trabajo rápidamente y que un responsable de diseño pudiera seguir el razonamiento en detalle."
+      },
+      {
+        "title": "Mi papel",
+        "body": "Me encargué de todo el proyecto, desde la estructura del contenido y el diseño visual hasta la implementación y la publicación. Usé agentes de IA para ordenar el material, explorar composiciones y agilizar el desarrollo. Yo decidí qué debía contar cada proyecto."
+      },
+      {
+        "title": "Diseño y desarrollo",
+        "body": "Partí de una biblioteca de componentes existente para centrarme en cómo se encuentra y se lee el trabajo. Adapté los componentes para que cada proyecto tuviera una entrada clara y reservé el caso completo para explicar decisiones y resultados. Como puedo trabajar con el código, iteré directamente en el navegador y comprobé cómo funcionaban juntas las tarjetas sin mantener una maqueta aparte en Figma."
+      },
+      {
+        "title": "Resultados y aprendizajes",
+        "body": "Diseñé, desarrollé y publiqué el portafolio en cuatro días. Trabajar directamente en código me permitió decidir sobre una página real sin tener que repetir esas decisiones al pasar del diseño a la implementación."
+      }
+    ]
+  },
+  "shop": {
+    "label": "Tienda de tazas venezolanas",
+    "title": "Del papel a 25 diseños de tazas",
+    "summary": "Convertí bocetos de lo que echaba de menos de Venezuela en una tienda de impresión bajo demanda. Investigué cómo producir y enviar los pedidos y publiqué la tienda.",
+    "role": "Ilustración, investigación de mercado y comercio electrónico",
+    "stat": "8 horas",
+    "statLabel": "para lanzar la tienda con 25 diseños",
+    "cta": "Visitar la tienda",
+    "mediaLabel": "Recorrido animado por la tienda de tazas venezolanas y sus colecciones",
+    "sections": [
+      {
+        "title": "La idea",
+        "body": "Empecé por las cosas que echaba de menos de Venezuela: el puente de Maracaibo, el hilo con el que se amarra una hallaca y las figuritas del pesebre. Quería llevar esos detalles a una taza que alguien pudiera usar todas las mañanas."
+      },
+      {
+        "title": "Investigación y decisiones",
+        "body": "Ya había vendido tazas y camisetas en Venezuela, así que sabía que el trabajo no terminaba con la ilustración. Usé agentes de IA para comparar productos similares, costes de impresión, gestión de pedidos y destinos de envío. Elegí Fourthwall y lo conecté a mi dominio con GoDaddy, manteniendo la tienda separada del portafolio."
+      },
+      {
+        "title": "Diseño y desarrollo",
+        "body": "Fotografié mis bocetos y usé IA para convertirlos en diseños que pudiera refinar. Revisé cómo se adaptaban alrededor del asa y a distintos tamaños de taza. A veces todo dependía de un detalle: si la hallaca parecía un tamal, volvía al boceto. Organicé la tienda en colecciones para que fuera fácil encontrar ciudades, comidas y tradiciones conocidas."
+      },
+      {
+        "title": "Resultados y próximos pasos",
+        "body": "Lancé la tienda en ocho horas con 25 diseños. Esa cifra mide lo que publiqué, no lo que vendí. El siguiente paso es comprobar si las historias detrás de las ilustraciones pueden atraer visitas sin publicidad pagada."
+      }
+    ]
+  },
+  "books": {
+    "label": "Libros de Venezuela para colorear",
+    "title": "Ilustrar Venezuela, página a página",
+    "summary": "Diseñé y publiqué una colección de libros para recorrer con lápices de colores los lugares y tradiciones de Venezuela.",
+    "role": "Investigación, ilustración, diseño editorial y autopublicación",
+    "stat": "Colección impresa",
+    "statLabel": "de la investigación al libro",
+    "cta": "Ver Viaja a Caracas en Amazon",
+    "mediaLabel": "Portada ilustrada de Viaja a Maracaibo junto a una página para colorear con el puente Rafael Urdaneta",
+    "sections": [
+      {
+        "title": "La idea",
+        "body": "Cuando pienso en Caracas, pienso en el Ávila detrás de la ciudad. Quería que quienes crecieron con esa vista y quienes la conocen por primera vez pudieran pasar un rato allí, lápiz en mano. Empecé por lugares y tradiciones reconocibles."
+      },
+      {
+        "title": "Investigación e ilustración",
+        "body": "Decido qué incluir en cada libro, busco referencias y reviso qué debería reconocerse de un vistazo. Uso IA para explorar y refinar algunas ilustraciones, pero tomo las decisiones editoriales y compruebo los detalles con las referencias."
+      },
+      {
+        "title": "Diseño y producción",
+        "body": "Creé una estructura común para interiores y cubiertas sin hacer que todos los libros se vieran iguales. Reviso márgenes, grosor del trazo y orden de páginas, y preparo los dos archivos por separado para comprobarlos en Amazon KDP."
+      },
+      {
+        "title": "Publicación y próximos pasos",
+        "body": "La colección incluye libros impresos como Viaja a Caracas y Viaja a Barquisimeto. Sigo ampliándola y probando si las portadas y las muestras explican bien lo que incluye cada título."
+      }
+    ]
+  }
+};
+
+export function getPersonalCases(language: Language): Record<keyof typeof personalCases, PersonalCase> {
+  if (language !== "es") return personalCases;
+  return {
+    portfolio: { ...personalCases.portfolio, ...spanishCases.portfolio },
+    shop: { ...personalCases.shop, ...spanishCases.shop },
+    books: { ...personalCases.books, ...spanishCases.books },
+  };
+}
+
+export function getPersonalCase(study: PersonalCase, language: Language): PersonalCase {
+  return Object.values(getPersonalCases(language)).find((candidate) => candidate.slug === study.slug) ?? study;
+}
 
 export function personalCaseMetadata(study: PersonalCase): Metadata {
   const url = getAbsoluteUrl(`/projects/${study.slug}/`);

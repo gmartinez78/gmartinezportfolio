@@ -92,11 +92,11 @@
     "title": "Acceso de autoservicio y gestión de roles",
     "company": "Paychex & Flock",
     "client_context": "Paychex & Flock",
-    "role": "Diseñador de Producto Senior (Crecimiento y Monetización)",
+    "role": "Diseñadora sénior de producto (crecimiento y monetización)",
     "year": 2025,
     "duration": "3 meses",
     "industry": "BENEFICIOS / SAAS DE SEGUROS",
-    "tagline": "Sustituyó un flujo de trabajo manual por una plataforma centralizada y autogestionada, reduciendo el tiempo de procesamiento en un 72%.",
+    "tagline": "Sustituí un proceso manual por una plataforma de autoservicio que redujo el tiempo de tramitación en un 72 %.",
     "tags": [
       "BENEFITS / ENSURANCE SAAS",
       "UX Research",
@@ -274,11 +274,11 @@
     "title": "Integración de beneficios con IA",
     "company": "Nayya AI",
     "client_context": "Paychex a través de ITX Corp",
-    "role": "Diseñador de Producto Sr.",
+    "role": "Diseñadora sénior de producto",
     "year": 2025,
     "duration": "6 meses",
     "industry": "Beneficios con IA / SaaS de RRHH",
-    "tagline": "Diseñé la integración de Nayya como una herramienta de beneficios impulsada por IA que guía a las personas empleadas a elegir la cobertura que mejor se ajusta a sus necesidades.",
+    "tagline": "Diseñé la integración de Nayya Choose en Paychex Flex para ayudar a los empleados a elegir su cobertura y volver a Flex para terminar la inscripción.",
     "tags": [
       "BENEFITS / ENSURANCE SAAS",
       "UX Research",
@@ -318,13 +318,13 @@
     "metrics": [
       {
         "value": "307%",
-        "label": "TIR",
-        "context": "ROI proyectado, retorno estimado por el aumento en la contratación de planes (VAN $11.4M)."
+        "label": "ROI proyectado",
+        "context": "Estimación financiera, no un resultado observado después del lanzamiento."
       },
       {
-        "value": "~115,500",
-        "label": "Beneficios Anuales",
-        "context": "Inscripciones completadas un 5% por encima del objetivo de 100K."
+        "value": "7",
+        "label": "Participantes en las pruebas",
+        "context": "Pruebas moderadas del prototipo y del paso de Flex a Nayya Choose."
       },
       {
         "value": "67%",
@@ -505,11 +505,11 @@
     "title": "Auditoría de accesibilidad y unificación del sistema de diseño de Flock",
     "company": "Flock",
     "client_context": "Paychex a través de ITX Corp",
-    "role": "Diseñador de Producto",
+    "role": "Diseñadora de producto",
     "year": 2025,
     "duration": "6 meses de auditoría + 1 año de construcción",
     "industry": "Accesibilidad / Sistemas de Diseño",
-    "tagline": "Lideró una auditoría de accesibilidad y ayudó a unificar el sistema de diseño. Esto redujo la deuda de patrones, hizo el producto más coherente y mejoró la colaboración entre los equipos de diseño y desarrollo.",
+    "tagline": "Lideré una auditoría de accesibilidad y ayudé a unificar el sistema de diseño. Así redujimos patrones duplicados, mejoramos la coherencia del producto y facilitamos la colaboración entre diseño e ingeniería.",
     "tags": [
       "Accessibility",
       "Design Systems",
@@ -605,7 +605,7 @@
         {
           "step": 5,
           "label": "Validar",
-          "description": "Se revisaron diseños y builds, usando el feedback para mejorar la coherencia."
+          "description": "Revisamos los diseños y las implementaciones y usamos los comentarios para mejorar la coherencia."
         }
       ]
     },
@@ -613,7 +613,7 @@
       "Clarificar las bases, componentes, patrones y módulos para que los equipos supieran cuándo usar cada patrón y cómo debía comportarse.",
       "Se separaron las correcciones de accesibilidad de las decisiones del sistema de diseño documentando patrones, variantes, estados y reglas de uso.",
       "Se trabajó estrechamente con los desarrolladores para adaptar las decisiones de componentes a las realidades de implementación, las necesidades de control de calidad y la claridad en la entrega.",
-      "Se utilizaron revisiones de diseño, comprobaciones de accesibilidad y feedback de implementación para reforzar la adopción y la coherencia."
+      "Combinamos revisiones de diseño, comprobaciones de accesibilidad y comentarios del equipo de desarrollo para reforzar la adopción y la coherencia."
     ],
     "reflections": [
       {
@@ -710,7 +710,7 @@
     "title": "Integración de I-9 y E-Verify",
     "company": "Paychex Flex",
     "client_context": "Paychex a través de ITX Corp",
-    "role": "Diseñador de Producto Sr.",
+    "role": "Diseñadora sénior de producto",
     "year": 2024,
     "duration": "Alrededor de 3 años",
     "industry": "Cumplimiento de RRHH / SaaS de Onboarding",
@@ -789,7 +789,7 @@
       "user_pain_points": [
         "Los nuevos empleados debían completar la Sección 1 del Formulario I-9 como parte del onboarding sin sentirse desconectados de la experiencia de Flex.",
         "Los usuarios necesitaban señales más claras antes de salir de Flex hacia la experiencia externa de HIREtech.",
-        "Empleados y administradores necesitaban una titularidad más clara, estados de progreso, feedback de finalización y acciones de seguimiento."
+        "Los empleados y administradores necesitaban saber quién debía actuar, qué quedaba por hacer y cuándo se completaba el trámite."
       ]
     },
     "constraints": [
@@ -818,7 +818,7 @@
         {
           "step": 4,
           "label": "Clarificar",
-          "description": "Se definieron los momentos de transferencia, la visibilidad del estado, la titularidad de la tarea y el feedback de finalización."
+          "description": "Definimos cuándo se pasaba a la herramienta externa, cómo mostrar el estado, quién tenía que actuar y cómo confirmar la finalización."
         },
         {
           "step": 5,
@@ -828,7 +828,7 @@
       ]
     },
     "design_strategy": [
-      "Usar una comunicación de transferencia más clara, estados de progreso y feedback de finalización para reducir la confusión en torno a la experiencia externa de HIREtech."
+      "Usar una comunicación de transferencia más clara, estados de progreso y confirmación al terminar para reducir la confusión en torno a la experiencia externa de HIREtech."
     ],
     "reflections": [
       {
@@ -888,7 +888,7 @@
           "delivery_items": [
             "Se entregaron especificaciones de diseño detalladas para desarrollo, incluyendo comportamientos, ejemplos de contenido, definiciones de componentes y documentación de casos límite.",
             "Se diseñaron comunicaciones por correo electrónico para anunciar la nueva integración y hacer seguimiento a los usuarios que no completaron el proceso de I-9.",
-            "Se crearon directrices de transferencia que documentaban cómo se comunicaba a los usuarios la integración de Flex con HIREtech, cubriendo los mensajes de redirección, los estados de progreso y el feedback de finalización."
+            "Se crearon directrices de transferencia que documentaban cómo se comunicaba a los usuarios la integración de Flex con HIREtech, cubriendo los mensajes de redirección, los estados de progreso y el confirmación al terminar."
           ]
         }
       },
@@ -956,7 +956,7 @@
     "title": "Marca y sitio web bilingüe",
     "company": "Protecta Advisory",
     "client_context": "Sitio web bilingüe de asesoría de seguros para familias multiculturales en Estados Unidos",
-    "role": "Ingeniero de Diseño",
+    "role": "Ingeniera de diseño",
     "year": 2026,
     "duration": "Cinco días desde la investigación hasta el lanzamiento inicial; las páginas restantes llegaron después.",
     "industry": "Seguros / Asesoría",
@@ -1053,7 +1053,7 @@
       "El proyecto se estructuró en torno a una decisión central: usar la IA para comprimir la investigación, el andamiaje de textos y la aceleración de la construcción, reservando el criterio de diseño para el tono de marca, la jerarquía, la accesibilidad y los momentos de generación de confianza.",
       "Dado que el diferenciador de Protecta es una asesoría humana y continua durante todo el año, el sitio debía sentirse cálido y creíble, en lugar de pulido de una forma genérica propia de una insurtech.",
       "La estrategia bilingüe no partía de la traducción. El contenido en inglés y en español se construyó como sistemas de voz paralelos, para que cada recorrido de audiencia se sintiera intencionado.",
-      "Traté el sitio en producción, y no un mazo estático de diseño, como el artefacto de revisión. Eso cambió la calidad del feedback del cliente, porque este evaluó una experiencia funcional en dispositivos reales."
+      "Usé el sitio en producción para la revisión, en lugar de una presentación estática. El cliente pudo probar una experiencia que funcionaba en dispositivos reales y dar comentarios más concretos."
     ],
     "reflections": [
       {
@@ -1066,7 +1066,7 @@
       },
       {
         "title": "Un producto en producción cambia la calidad de la revisión.",
-        "body": "Mostrar al cliente un sitio funcional, en lugar de pantallas estáticas, hizo que el feedback fuera más rápido y fundamentado, porque pudo evaluar la experiencia real en vez de imaginarla."
+        "body": "Mostrar al cliente un sitio funcional, en lugar de pantallas estáticas, ayudó al cliente a dar comentarios más rápidos y concretos, porque pudo evaluar la experiencia real en vez de imaginarla."
       }
     ],
     "nda_notice": null,
@@ -1120,7 +1120,7 @@
     "title": "Optimización del embudo de salud",
     "company": "Reverse Tech",
     "client_context": "Embudo de adquisición mediante búsqueda de pago",
-    "role": "Diseñador de Producto Sr.",
+    "role": "Diseñadora sénior de producto",
     "year": 2026,
     "duration": "Estrategia y análisis de embudo",
     "industry": "Salud y Fitness / Embudo de Crecimiento",
@@ -1393,7 +1393,7 @@
             {
               "title": "Nielsen Norman Group, \"Progress Indicators Make a Slow System Less Insufferable\"",
               "url": "https://www.nngroup.com/articles/progress-indicators/",
-              "description": "Respalda la idea de que el feedback de progreso reduce la incertidumbre y mantiene a los usuarios avanzando. Advertencia: este artículo de NN/g trata sobre el progreso de sistemas y tiempos de espera, no sobre contadores de varios pasos, por lo que funciona mejor combinado con la investigación sobre el efecto gradiente de meta citada más abajo, específicamente para el punto sobre el número de pasos."
+              "description": "Respalda la idea de que las indicaciones de progreso reducen la incertidumbre y mantiene a los usuarios avanzando. Advertencia: este artículo de NN/g trata sobre el progreso de sistemas y tiempos de espera, no sobre contadores de varios pasos, por lo que funciona mejor combinado con la investigación sobre el efecto gradiente de meta citada más abajo, específicamente para el punto sobre el número de pasos."
             },
             {
               "title": "Baymard Institute, \"Checkout Flows Average 5 Steps and 11+ Form Fields\"",
@@ -1445,11 +1445,11 @@
     "title": "Administrador de calendario",
     "company": "HRS",
     "client_context": "HRS",
-    "role": "Diseñador Sr de Producto",
+    "role": "Diseñadora sénior de producto",
     "year": 2026,
     "duration": "Sprint de descubrimiento independiente asistido por IA",
     "industry": "SaaS de gestión de consultas y atención sanitaria",
-    "tagline": "Descubrimiento de productos asistido por IA para la programación clínica, convirtiendo las dependencias de recursos, las interrupciones y las limitaciones de cumplimiento en una estrategia de producto por fases.",
+    "tagline": "Usé IA en la investigación de un producto de gestión de citas clínicas. Convertí las dependencias de recursos, las interrupciones y los requisitos normativos en una estrategia de producto por fases.",
     "tags": [
       "Salud",
       "Estrategia de Producto",
@@ -1484,7 +1484,7 @@
       "Socios de investigación de IA"
     ],
     "my_role": [
-      "Diseñador Sr de Producto"
+      "Diseñadora sénior de producto"
     ],
     "problem": {
       "admin_pain_points": [
@@ -1699,7 +1699,7 @@
             },
             {
               "group": "Gerentes/administradores de clínicas y equipos internos de CX/soporte",
-              "status": "🔴 Research gap",
+              "status": "🔴 Pendiente de investigación",
               "note": "Aún no hay evidencia directa. El material original se dirige a recepcionistas y médicos, pero no a propietarios/gerentes de consultorios ni a equipos de implementación internos. Marcado como una necesidad de investigación abierta en lugar de necesidades de invención."
             }
           ]
@@ -1986,13 +1986,13 @@
           "layers": [
             {
               "tier": "Núcleo (alta fidelidad)",
-              "name": "Appointment-type setup with resource dependency → booking that respects it",
+              "name": "Configurar los recursos necesarios por tipo de cita → reservar con esos requisitos",
               "details": "Sala + equipamiento + practicante + preparación, donde las plataformas genéricas tratan todo como franjas horarias.",
               "why": "Funciona con liquidez cero. Es útil en la primera cita de la primera clínica. Es la verdadera brecha estructural: los competidores no hacen esto porque su arquitectura nació del lado de la demanda. Es el flujo que la clínica evalúa durante la venta, no seis meses después. Pone a prueba la suposición técnica más peligrosa (acceso de escritura y calidad del esquema), porque las dependencias de recursos son exactamente lo que rompe una mala sincronización."
             },
             {
               "tier": "Secundario (alta fidelidad, 1 o 2 pantallas)",
-              "name": "Degraded mode and conflict resolution",
+              "name": "Modo degradado y resolución de conflictos",
               "details": "Estado visible \"no sincronizado\", cola de conciliación, cita creada localmente con identidad pendiente de verificación, nunca un bloqueo de día completo.",
               "why": "Convierte el problema de falla de sincronización en una respuesta diseñada en lugar de un reclamo vacío. Cuando falla la TI o el lector eGK, el programa sigue siendo confiable y operable. Esto es lo que el jefe de CX quiere escuchar, porque es la diferencia entre un ticket y una crisis."
             },
@@ -2020,7 +2020,7 @@
             },
             {
               "claim": "Programación basada en recursos",
-              "status": "Partially occupied",
+              "status": "Oportunidad cubierta en parte",
               "angle": "Samedi lo envía, pero el verdadero diferenciador defendible que queda es más limitado y más honesto."
             }
           ],
@@ -2047,42 +2047,42 @@
           "table": [
             {
               "prior": "Doctolib es una herramienta de reservas que se traslada al PMS",
-              "status": "⚠️ False in France, it's #1 in PMS",
+              "status": "⚠️ No se cumple en Francia: ocupa el primer puesto en software de gestión clínica",
               "action": "Reescribe la diapositiva competitiva"
             },
             {
               "prior": "Secuencia GTM indecisa",
-              "status": "🔵 Evidence now favours Germany-first",
+              "status": "🔵 La evidencia favorece empezar por Alemania",
               "action": "Llevar como recomendación a las partes interesadas"
             },
             {
               "prior": "La programación consciente de los recursos es nuestro diferenciador",
-              "status": "⚠️ Samedi ships it at scale",
+              "status": "⚠️ Samedi ya lo ofrece a escala",
               "action": "Necesario, no suficiente, reposicionar"
             },
             {
               "prior": "La soberanía es nuestro diferenciador",
-              "status": "⚠️ Occupied by both rivals",
+              "status": "⚠️ Ambos competidores ya cubren esta oportunidad",
               "action": "Cambio a arquitectura de consentimiento + transparencia"
             },
             {
               "prior": "La inestabilidad heredada es la cuña",
-              "status": "🔵 Confirmed and quantified",
+              "status": "🔵 Confirmado y cuantificado",
               "action": "Mantener; fortalecer con datos Zi"
             },
             {
               "prior": "Arquitectura de tres capas",
-              "status": "✅ Unaffected",
+              "status": "✅ Sin cambios",
               "action": "Mantener"
             },
             {
               "prior": "Usuario principal de Calendar Keeper",
-              "status": "✅ Unaffected, Doctolib built its PVS in close collaboration with MFAs and doctors",
+              "status": "✅ Sin cambios: Doctolib desarrolló su PVS con personal de asistencia médica y médicos",
               "action": "Mantener; valida que el MFA es el objetivo correcto"
             },
             {
               "prior": ", ",
-              "status": "🆕 Migration risk as adoption blocker",
+              "status": "🆕 El riesgo de migración dificulta la adopción",
               "action": "Agregar a los requisitos iniciales; posiblemente más decisivo que cualquier característica del calendario"
             }
           ]
