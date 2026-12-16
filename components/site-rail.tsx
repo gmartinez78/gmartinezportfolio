@@ -68,10 +68,6 @@ function RailLink({
   );
 }
 
-function RailLanguageSelector() {
-  return <LocaleSwitcher />;
-}
-
 export function SiteRail() {
   const pathname = usePathname();
   const { language } = useLanguage();
@@ -113,7 +109,7 @@ export function SiteRail() {
       </nav>
 
       <div className="mt-auto flex flex-col items-center gap-3">
-        <RailLanguageSelector />
+        <LocaleSwitcher rail />
         <a
           href="https://linkedin.com/in/greddysmartinez"
           target="_blank"
