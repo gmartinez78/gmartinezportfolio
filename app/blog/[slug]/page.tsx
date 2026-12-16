@@ -43,6 +43,7 @@ function renderBody(body: string | Block[]) {
 }
 
 const posts: Record<string, Post> = {
+  "by-9am-linkedin-has-already-lapped-me": {"type":"Article","time":"2 min","title":"By 9 a.m., LinkedIn Has Already Lapped Me","intro":"I opened LinkedIn while my coffee was brewing. One person had built an app over the weekend. Another had automated their entire workday. A third was explaining why the tool I learned last Tuesday was already obsolete.","date":"December 16, 2026","cover":{"src":"/blog/by-9am-linkedin-has-already-lapped-me.gif","alt":"Michael Scott from The Office bursts out of his office and says, “Oh my god! Okay, it’s happening!”"},"sections":[["",["My coffee machine was still preheating. Frankly, so was I.","The funny part is that I know these are three different people. My brain puts them in a trench coat and calls them **“everyone.”** Then I compare my Tuesday morning to their combined output."]],["Apparently, everyone is using AI. Except most people aren’t using it daily.",["In [Gallup’s August 2026 survey](https://www.gallup.com/workplace/716585/ai-changing-employees-spend-time-work.aspx), **16% of U.S. employees said they used AI at work every day.** That’s real adoption. It’s also a long way from the version of LinkedIn where even the office printer has an agent.","And there’s a reason the scroll can leave you feeling a little worse about yourself. A [meta-analysis of social media experiments](https://doi.org/10.1080/15213269.2023.2180647) found that exposure to people who seemed better off tended to make viewers feel worse and judge themselves more harshly. The studies weren’t about AI on LinkedIn specifically, but they make that little post-scroll mood drop feel less mysterious."]],["I like AI. I just don’t want every shortcut to become a deadline.",["As a designer, I love that I can try five versions of an idea without losing an afternoon. I can also make five versions of the wrong idea before lunch. Very efficient. Terrible use of lunch.","The extra time is useful when I spend it on something that actually improves the work: watching someone try the flow, fixing the confusing bit, or closing my laptop before I invent a sixth version no one asked for.","So the next time I feel behind, I want to ask: **Was this something I wanted to do before I opened the app?**","And if the answer is no, I’m going to finish my coffee."]],["",["Cover: [The Office on GIPHY](https://giphy.com/gifs/theoffice-MZocLC5dJprPTcrm65)."]]],"keywords":["AI at work","social comparison","product design","LinkedIn"]},
   [MUG_ARTICLE_SLUG]: MUG_ARTICLE,
   "for-anyone-who-lives-away": {
     hideCover: true,
@@ -813,11 +814,21 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       {articleSchema ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} /> : null}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <div className="mx-auto max-w-[1280px] px-6 pt-6 pb-10">
-        <div className="flex items-center gap-3 text-sm text-[#5c5960]">
-          <Link href={withBasePath("/blog")} className="hover:text-[var(--ui-color-brand-primary)]">Blog</Link>
-          <span>/</span>
-          <span className="text-[#141114]">{post.type}</span>
-        </div>
+        {slug === "by-9am-linkedin-has-already-lapped-me" ? (
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-3 text-sm text-[#5c5960]">
+            <Link href={withBasePath("/")} className="hover:text-[var(--ui-color-brand-primary)]">Home</Link>
+            <span aria-hidden="true">/</span>
+            <Link href={withBasePath("/blog/")} className="hover:text-[var(--ui-color-brand-primary)]">Blog</Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page" className="min-w-0 break-words text-[#141114]">{post.title}</span>
+          </nav>
+        ) : (
+          <div className="flex items-center gap-3 text-sm text-[#5c5960]">
+            <Link href={withBasePath("/blog")} className="hover:text-[var(--ui-color-brand-primary)]">Blog</Link>
+            <span>/</span>
+            <span className="text-[#141114]">{post.type}</span>
+          </div>
+        )}
         <article className="mt-12">
           <div className="mx-auto max-w-[720px]">
             <div className="flex flex-wrap items-center gap-3">
@@ -829,8 +840,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </div>
           {slug === MUG_ARTICLE_SLUG ? <div className="mx-auto mt-8 max-w-[848px]"><MugCollectionHero /></div> : null}
           {post.hideCover ? null : post.cover ? (
-            <div className="relative mt-12 aspect-video overflow-hidden rounded-[18px] bg-[#aeb8c4]">
-              <img src={withBasePath(post.cover.src)} alt={post.cover.alt} className="h-full w-full object-cover" />
+            <div className={slug === "by-9am-linkedin-has-already-lapped-me" ? "relative mt-12 aspect-video overflow-hidden rounded-[18px] bg-[#161616]" : "relative mt-12 aspect-video overflow-hidden rounded-[18px] bg-[#aeb8c4]"}>
+              <img src={withBasePath(post.cover.src)} alt={post.cover.alt} className={slug === "by-9am-linkedin-has-already-lapped-me" ? "h-full w-full object-contain" : "h-full w-full object-cover"} />
             </div>
           ) : (
             <div className="relative mt-12 flex h-[260px] items-center justify-center overflow-hidden rounded-[18px] bg-[#aeb8c4] md:h-[430px]">
