@@ -14,7 +14,8 @@ import { BookPromoCards } from "@/components/blog/book-promo-cards";
 import { MUG_ARTICLE, MUG_ARTICLE_SLUG } from "@/lib/venezuelan-mug-article";
 import { MugCollectionCards, MugCollectionHero } from "@/components/blog/mug-collection-cards";
 
-type Block = string | { list: string[] } | { image: { src: string; alt: string; caption?: string; width?: number; height?: number; maxWidth?: number } };
+type GalleryImage = { src: string; alt: string; caption: string };
+type Block = { gallery: GalleryImage[] } | string | { list: string[] } | { image: { src: string; alt: string; caption?: string; width?: number; height?: number; maxWidth?: number } };
 type Post = { type: string; time: string; title: string; intro: string; sections: Array<[string, string | Block[]]>; cover?: { src: string; alt: string }; hideCover?: boolean; visuallyHideTitle?: boolean; date?: string; keywords?: string[]; seoTitle?: string };
 
 function renderInline(text: string) {
@@ -34,6 +35,15 @@ function renderBody(body: string | Block[]) {
   const blocks = typeof body === "string" ? [body] : body;
   return blocks.map((block, i) => typeof block === "string"
     ? <p key={i} className="mt-4 text-lg leading-8 text-[var(--ui-color-text-body)]">{renderInline(block)}</p>
+    : "gallery" in block
+      ? <div key={i} className="my-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
+          {block.gallery.map((image) => (
+            <figure key={image.src}>
+              <img src={withBasePath(image.src)} alt={image.alt} decoding="async" className="h-auto w-full rounded-[18px]" />
+              <figcaption className="mt-2 text-sm leading-6 text-[#5c5960]">{image.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
     : "image" in block
       ? <figure key={i} className="mt-8">
           <img src={withBasePath(block.image.src)} alt={block.image.alt} width={block.image.width} height={block.image.height} loading="lazy" decoding="async" className="mx-auto h-auto w-full max-w-[480px] rounded-[18px]" style={block.image.maxWidth ? { maxWidth: block.image.maxWidth } : undefined} />
@@ -43,6 +53,7 @@ function renderBody(body: string | Block[]) {
 }
 
 const posts: Record<string, Post> = {
+  "that-cheese-looks-wrong": {"type": "Article", "time": "2 min", "title": "My Most Useful AI Feedback This Year Was “That Cheese Looks Wrong.”", "date": "December 17, 2026", "cover": {"src": "/blog/cheese-after.jpg", "alt": "Illustrated Venezuelan arepa with two flat rounds of queso de mano"}, "intro": "I was working on an illustration of a Venezuelan arepa. The composition was right. The colors worked. The cheese looked believable.", "sections": [["", ["It was also the wrong cheese.", "If you’ve held a piece of queso de mano, you know what I mean. It has a particular shape and thickness. The illustration was close enough that someone unfamiliar with it could approve it immediately. I could see why it was wrong before I could explain why.", {"gallery": [{"src": "/blog/cheese-before.jpg", "alt": "Illustrated arepa with a folded slice of cheese", "caption": "First draft: the cheese folds over itself."}, {"src": "/blog/cheese-after.jpg", "alt": "Illustrated Venezuelan arepa with two flat rounds of queso de mano", "caption": "Revised: two larger, flatter rounds of queso de mano."}]}, "This is the part of working with AI that doesn’t make the demo reel. Nobody wants to watch me inspect cheese for twenty minutes. Fair. I didn’t particularly want to be there either.", "But that moment changed the feedback I gave. Instead of asking for a more realistic image, I could point to a reference and say: look at the thickness and how it sits inside the arepa. And please, for the love of lunch, don’t change the rest of the illustration.", "I’ve been thinking about how often that happens in product design, too. You see a polished screen and something feels off. The useful work is turning that feeling into something specific enough for another person to see, test, or disagree with.", "My favorite review question lately is: What would someone who knows this really well notice first?", "Sometimes it’s a confusing label. Sometimes it’s the cheese."]]], "hideCover": true, "keywords": ["product design", "AI illustration", "design feedback", "Venezuelan arepa"]},
   "by-9am-linkedin-has-already-lapped-me": {"type":"Article","time":"2 min","title":"By 9 a.m., LinkedIn Has Already Lapped Me","intro":"I opened LinkedIn while my coffee was brewing. One person had built an app over the weekend. Another had automated their entire workday. A third was explaining why the tool I learned last Tuesday was already obsolete.","date":"December 16, 2026","cover":{"src":"/blog/by-9am-linkedin-has-already-lapped-me.gif","alt":"Michael Scott from The Office bursts out of his office and says, “Oh my god! Okay, it’s happening!”"},"sections":[["",["My coffee machine was still preheating. Frankly, so was I.",{"image":{"src":"/blog/by-9am-linkedin-has-already-lapped-me.gif","alt":"Michael Scott from The Office bursts out of his office and says, “Oh my god! Okay, it’s happening!”","maxWidth":280}},"The funny part is that I know these are three different people. My brain puts them in a trench coat and calls them **“everyone.”** Then I compare my Tuesday morning to their combined output."]],["Apparently, everyone is using AI. Except most people aren’t using it daily.",["In [Gallup’s August 2026 survey](https://www.gallup.com/workplace/716585/ai-changing-employees-spend-time-work.aspx), **16% of U.S. employees said they used AI at work every day.** That’s real adoption. It’s also a long way from the version of LinkedIn where even the office printer has an agent.","And there’s a reason the scroll can leave you feeling a little worse about yourself. A [meta-analysis of social media experiments](https://doi.org/10.1080/15213269.2023.2180647) found that exposure to people who seemed better off tended to make viewers feel worse and judge themselves more harshly. The studies weren’t about AI on LinkedIn specifically, but they make that little post-scroll mood drop feel less mysterious."]],["I like AI. I just don’t want every shortcut to become a deadline.",["As a designer, I love that I can try five versions of an idea without losing an afternoon. I can also make five versions of the wrong idea before lunch. Very efficient. Terrible use of lunch.","The extra time is useful when I spend it on something that actually improves the work: watching someone try the flow, fixing the confusing bit, or closing my laptop before I invent a sixth version no one asked for.","So the next time I feel behind, I want to ask: **Was this something I wanted to do before I opened the app?**","And if the answer is no, I’m going to finish my coffee."]],["",["GIF: [The Office on GIPHY](https://giphy.com/gifs/theoffice-MZocLC5dJprPTcrm65)."]]],"keywords":["AI at work","social comparison","product design","LinkedIn"],"hideCover":true},
   [MUG_ARTICLE_SLUG]: MUG_ARTICLE,
   "for-anyone-who-lives-away": {
@@ -814,7 +825,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       {articleSchema ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} /> : null}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <div className="mx-auto max-w-[1280px] px-6 pt-6 pb-10">
-        {slug === "by-9am-linkedin-has-already-lapped-me" ? (
+        {(slug === "by-9am-linkedin-has-already-lapped-me" || slug === "that-cheese-looks-wrong") ? (
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-3 text-sm text-[#5c5960]">
             <Link href={withBasePath("/")} className="hover:text-[var(--ui-color-brand-primary)]">Home</Link>
             <span aria-hidden="true">/</span>
