@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { books, bookPath, getBookLink, primaryMarkets } from "./books";
 import styles from "./page.module.css";
 
 const url = "https://greddys.com/libros/";
@@ -12,59 +14,9 @@ export const metadata: Metadata = {
   openGraph: { type: "website", url, title, description, locale: "es_ES", images: ["/images/libros/belen.webp"] },
 };
 
-const books = [
-  [
-    "maracaibo",
-    "Viaja a Maracaibo",
-    "B0HTTW17H2",
-    true
-  ],
-  [
-    "caracas",
-    "Viaja a Caracas",
-    "B0HTCP5FG5",
-    true
-  ],
-  [
-    "barquisimeto",
-    "Viaja a Barquisimeto",
-    "B0HTGT4FFP",
-    true
-  ],
-  [
-    "merida",
-    "Viaja a Mérida",
-    "B0HVXYCF7H",
-    false
-  ],
-  [
-    "abc",
-    "ABC de los estados de Venezuela",
-    "B0HV2G4XBR",
-    true
-  ],
-  [
-    "belen",
-    "Camino a Belén",
-    "B0HTQGBRM6",
-    true
-  ],
-  [
-    "recetas",
-    "Navidad venezolana: Recetas para colorear",
-    "B0HV2KG4CT",
-    false
-  ],
-  [
-    "cozy",
-    "Cozy Venezuelan Christmas",
-    "B0HVY1GDF1",
-    false
-  ]
-] as const;
 const collections = [
-  { title: "Viaja por Venezuela", books: books.slice(0, 5) },
-  { title: "Navidad venezolana", books: books.slice(5) },
+  { title: "Viaja por Venezuela", books: books.filter((book) => !book.christmas) },
+  { title: "Navidad venezolana", books: books.filter((book) => book.christmas) },
 ];
 
 export default function LibrosPage() {
@@ -83,16 +35,21 @@ export default function LibrosPage() {
         <section key={collection.title} className={styles.collection}>
           <h2>{collection.title}</h2>
           <ul className={styles.grid}>
-            {collection.books.map(([cover, name, asin, usa]) => (
-              <li key={asin} className={styles.card}>
-                <div className={styles.cover}>
-                  <Image unoptimized fill sizes="(max-width: 720px) 46vw, 260px" src={`/images/libros/${cover}.webp`} alt={`Portada de ${name}`} />
-                </div>
-                <h3 lang={cover === "cozy" ? "en" : undefined}>{name}</h3>
+            {collection.books.map((book) => (
+              <li key={book.asin} className={styles.card}>
+                <Link href={bookPath(book)} className={styles.cardTitle}>
+                  <div className={styles.cover}>
+                    <Image unoptimized fill sizes="(max-width: 720px) 46vw, 260px" src={`/images/libros/${book.cover}.webp`} alt="" />
+                  </div>
+                  <h3 lang={book.language}>{book.title}</h3>
+                </Link>
                 <div className={styles.links}>
-                  <a aria-label={`${name} en Amazon España`} href={`https://www.amazon.es/dp/${asin}`}>Amazon España</a>
-                  {usa && <a aria-label={`${name} en Amazon USA`} href={`https://www.amazon.com/dp/${asin}`}>Amazon USA</a>}
+                  {primaryMarkets.map((country) => {
+                    const { label, url } = getBookLink(book, country);
+                    return <a key={country} aria-label={`${label}: ${book.title}`} href={url}>{label}</a>;
+                  })}
                 </div>
+                <Link href={bookPath(book)} className={styles.more} aria-label={`Ver todas las tiendas para ${book.title}`}>Ver todas las tiendas <span aria-hidden="true">→</span></Link>
               </li>
             ))}
           </ul>
