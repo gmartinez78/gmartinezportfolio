@@ -47,3 +47,9 @@
 .catalogBooks { scroll-margin-top: 5rem; }
 .marketFooter { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: 2.5rem; }
 .marketFooter a { color: #6a293c; text-decoration: underline; text-underline-offset: .18em; }
+.catalogCardMarkets { border-top: 1px solid #eadfe2; }
+.catalogCardMarkets summary { color: #6a293c; cursor: pointer; font-size: .9rem; font-weight: 650; line-height: 1.4; padding: .55rem 0; min-height: 44px; }
+.catalogCardMarkets summary:focus-visible { outline: 2px solid #6a293c; outline-offset: 3px; }
+.catalogCardMarkets ul { display: grid; list-style: none; margin: 0; padding: 0; }
+.catalogCardMarkets a { display: flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; color: #6a293c; text-decoration: underline; text-underline-offset: .15em; font-size: .88rem; line-height: 1.35; padding: .2rem .25rem; }
+.catalogCardMarkets p { color: #554952; font-size: .78rem; line-height: 1.4; padding-top: .35rem; }

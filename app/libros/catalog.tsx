@@ -50,7 +50,16 @@ export function Catalog() {
                       return <a key={country} aria-label={`${label}: ${book.title}`} href={url}>{label}</a>;
                     })}
                   </div>
-                  <Link href={bookPath(book)} className={styles.more} aria-label={`Ver todas las tiendas de Amazon para ${book.title}`}>Ver todas las tiendas de Amazon <span aria-hidden="true">→</span></Link>
+                  <details className={styles.catalogCardMarkets}>
+                    <summary aria-label={`Ver las 14 tiendas de Amazon para ${book.title}`}>Ver las 14 tiendas de Amazon</summary>
+                    <ul aria-label={`Tiendas de Amazon para ${book.title}`}>
+                      {marketCodes.map((country) => {
+                        const { label, url } = getBookLink(book, country);
+                        return <li key={country}><a aria-label={`${label}: ${book.title}`} href={url}>{label}</a></li>;
+                      })}
+                    </ul>
+                    {book.markets.length < marketCodes.length && <p>“Buscar” no confirma que el libro esté disponible en esa tienda.</p>}
+                  </details>
                 </li>
               ))}
             </ul>
