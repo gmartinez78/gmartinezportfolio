@@ -54,6 +54,7 @@ function renderBody(body: string | Block[]) {
 
 const posts: Record<string, Post> = {
   "grateful-to-spend-christmas-with-myself": {
+    hideCover: true,
     date: "December 21, 2026",
     cover: { src: "/blog/grateful-to-spend-christmas-with-myself.gif", alt: "Flat illustrated Christmas card on a deep forest-green background with \"Merry Christmas\" lettering, a decorated tree with twinkling lights, wrapped gifts, a hallaca, a blue floral mug and a coloring book. On a cream postcard, a handwritten letter writes itself: \"Dear Santa, this year I want to spend Christmas by myself\" with a heart, and a stamp reads \"Con cariño, Greddys\" with a small Venezuelan flag. Snow falls gently." },
     type: "Article",
