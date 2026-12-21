@@ -69,14 +69,16 @@ const posts: Record<string, Post> = {
                 [
                       "Every December I hear the same thing. People get together, even if it's just two or three of them, so they feel less alone, because they grew up with big family Christmases. I understand that. When you remember a full house, a loud kitchen and a long table, a smaller night can feel like something is missing.",
                       "But I think feeling small is mostly about how you look at it. It happens when you compare tonight with the past instead of being in the present.",
-                      "I have already spent Christmas with people I barely knew, just because you shouldn't be alone on Christmas. It didn't make me miss home less. So this year I stopped listening to that rule. Why the hell not?"
+                      "I have already spent Christmas with people I barely knew, just because you shouldn't be alone on Christmas. It didn't make me miss home less. So this year I stopped listening to that rule. Why the hell not?",
+        {"image": {"src": "/blog/grateful-to-spend-christmas-with-myself-home-alone-run.gif", "alt": "Kevin McCallister from Home Alone runs happily through the empty family house, arms in the air.", "caption": "Me, the first morning I chose Christmas on my own. Scene from Home Alone (1990), via GIPHY.", "width": 280, "height": 210, "maxWidth": 420}}
                 ]
           ],
           [
                 "Designing a Christmas for one",
                 [
                       "I like knowing myself well enough to be comfortable on my own. I love spending time with myself, and I don't need a full room to make Christmas at home.",
-                      "So this year I'm designing Christmas for me. I'm cooking my own Christmas dinner, calling my family on video, writing about the season, and staying close to home through the [Venezuelan coloring books](/libros/) and [mugs](https://shop.greddys.com/) I've been making. I'm not trying to copy a family night for twenty people. I chose each part: the food I want to cook, the people I want to call, the things I want to make."
+                      "So this year I'm designing Christmas for me. I'm cooking my own Christmas dinner, calling my family on video, writing about the season, and staying close to home through the [Venezuelan coloring books](/libros/) and [mugs](https://shop.greddys.com/) I've been making. I'm not trying to copy a family night for twenty people. I chose each part: the food I want to cook, the people I want to call, the things I want to make.",
+        {"image": {"src": "/blog/grateful-to-spend-christmas-with-myself-home-alone-sundae.gif", "alt": "Kevin McCallister from Home Alone sits in a big armchair eating a giant ice cream sundae on his own.", "caption": "Christmas dinner, my rules. Scene from Home Alone (1990), via GIPHY.", "width": 360, "height": 360, "maxWidth": 360}}
                 ]
           ],
           [
@@ -861,21 +863,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       {articleSchema ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} /> : null}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <div className="mx-auto max-w-[1280px] px-6 pt-6 pb-10">
-        {(slug === "by-9am-linkedin-has-already-lapped-me" || slug === "that-cheese-looks-wrong") ? (
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-3 text-sm text-[#5c5960]">
-            <Link href={withBasePath("/")} className="hover:text-[var(--ui-color-brand-primary)]">Home</Link>
-            <span aria-hidden="true">/</span>
-            <Link href={withBasePath("/blog/")} className="hover:text-[var(--ui-color-brand-primary)]">Blog</Link>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page" className="min-w-0 break-words text-[#141114]">{post.title}</span>
-          </nav>
-        ) : (
-          <div className="flex items-center gap-3 text-sm text-[#5c5960]">
-            <Link href={withBasePath("/blog")} className="hover:text-[var(--ui-color-brand-primary)]">Blog</Link>
-            <span>/</span>
-            <span className="text-[#141114]">{post.type}</span>
-          </div>
-        )}
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-3 text-sm text-[#5c5960]">
+          <Link href={withBasePath("/")} className="hover:text-[var(--ui-color-brand-primary)]">Home</Link>
+          <span aria-hidden="true">/</span>
+          <Link href={withBasePath("/blog/")} className="hover:text-[var(--ui-color-brand-primary)]">Blog</Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" className="min-w-0 break-words text-[#141114]">{post.title}</span>
+        </nav>
         <article className="mt-12">
           <div className="mx-auto max-w-[720px]">
             <div className="flex flex-wrap items-center gap-3">
