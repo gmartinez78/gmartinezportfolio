@@ -45,11 +45,20 @@ export function bookPath(book: Book) {
   return `/libros/${book.slug}/`;
 }
 
+const verifiedShareLinks: Partial<Record<string, Partial<Record<MarketCode, string>>>> = {
+  "camino-a-belen": {
+    ES: "https://www.amazon.es/dp/B0HTQGBRM6/ref=cm_sw_em_r_mt_dp_A58NPKAAJD7DCGR2JC7M",
+    CA: "https://www.amazon.ca/dp/B0HTQGBRM6/ref=cm_sw_em_r_mt_dp_S8DSGMT6P6MGZC8HQRN2",
+    IE: "https://www.amazon.ie/dp/B0HTQGBRM6/ref=cm_sw_em_r_mt_dp_P7VCX0JVP8D0G289YED0",
+    SE: "https://www.amazon.se/dp/B0HTQGBRM6/ref=cm_sw_em_r_mt_dp_KRSVA1P13GJF3FAS9X81",
+  },
+};
+
 export function getBookLink(book: Book, country: MarketCode) {
   const market = markets[country];
   const direct = book.markets.includes(country);
   const base = `https://www.${market.domain}`;
-  if (direct) return { direct, label: market.label, url: `${base}/dp/${book.asin}` };
+  if (direct) return { direct, label: market.label, url: verifiedShareLinks[book.slug]?.[country] ?? `${base}/dp/${book.asin}` };
   return { direct, label: `Buscar en ${market.label}`, url: `${base}/s?k=${encodeURIComponent(book.asin)}` };
 }
 
