@@ -46,6 +46,9 @@ export function bookPath(book: Book) {
 }
 
 const verifiedShareLinks: Partial<Record<string, Partial<Record<MarketCode, string>>>> = {
+  "viaja-a-caracas": {
+    GB: "https://www.amazon.co.uk/dp/B0HTCP5FG5/ref=cm_sw_em_r_mt_dp_7Q2EJJV6NY04A0RYTSWN",
+  },
   "camino-a-belen": {
     ES: "https://www.amazon.es/dp/B0HTQGBRM6/ref=cm_sw_em_r_mt_dp_A58NPKAAJD7DCGR2JC7M",
     CA: "https://www.amazon.ca/dp/B0HTQGBRM6/ref=cm_sw_em_r_mt_dp_S8DSGMT6P6MGZC8HQRN2",
