@@ -17,6 +17,20 @@ export type BlogPostSummary = {
 };
 
 export const BLOG_POSTS: BlogPostSummary[] = [
+  {
+    slug: "grateful-to-spend-christmas-with-myself",
+    type: "Article",
+    time: "3 min",
+    publishedAt: "2026-12-21",
+    published: true,
+    date: "December 21, 2026",
+    title: "This Year, I'm Grateful to Spend Christmas With Myself",
+    description: "Dear Santa, this year I want to spend Christmas by myself. Why I'm grateful for a Christmas on my own, and what it taught me about design.",
+    homeLine: "Why the hell not spend Christmas with myself?",
+    cover: {
+      src: "/blog/grateful-to-spend-christmas-with-myself.gif", alt: "Flat illustrated Christmas card on a deep forest-green background with \"Merry Christmas\" lettering, a decorated tree with twinkling lights, wrapped gifts, a hallaca, a blue floral mug and a coloring book. On a cream postcard, a handwritten letter writes itself: \"Dear Santa, this year I want to spend Christmas by myself\" with a heart, and a stamp reads \"Con cariño, Greddys\" with a small Venezuelan flag. Snow falls gently.",
+    },
+  },
   {"type": "Article", "time": "2 min", "title": "My Most Useful AI Feedback This Year Was “That Cheese Looks Wrong.”", "date": "December 17, 2026", "cover": {"src": "/blog/cheese-after.jpg", "alt": "Illustrated Venezuelan arepa with two flat rounds of queso de mano"}, "slug": "that-cheese-looks-wrong", "publishedAt": "2026-12-17", "published": true, "description": "An arepa illustration, the wrong cheese, and what good feedback actually looks like.", "homeLine": "What a slice of queso de mano taught me about giving better design feedback."},
   {"slug":"by-9am-linkedin-has-already-lapped-me","type":"Article","time":"2 min","publishedAt":"2026-12-16","date":"December 16, 2026","published":true,"title":"By 9 a.m., LinkedIn Has Already Lapped Me","description":"By the time the coffee is ready, the internet can make you feel a day behind. What AI adoption and social comparison tell us about that feeling.","homeLine":"A little reality check for anyone who’s ever opened LinkedIn and felt behind before breakfast.","cover":{"src":"/blog/by-9am-linkedin-has-already-lapped-me.gif","alt":"Michael Scott from The Office bursts out of his office and says, “Oh my god! Okay, it’s happening!”"}},
   { slug: "sale-didnt-end-when-the-timer-did", type: "Article", time: "3 min", publishedAt: "2026-12-11", date: "December 11, 2026", published: true, homeLine: "If the deadline isn't real, don't put a clock on it.", cover: { src: "/blog/sale-didnt-end-when-the-timer-did.gif", alt: "A pair of hands holding a phone against a dusty-rose background, beside a cream cup and a linen napkin, showing an Alder checkout for a clay wool throw. A dark banner reads Sale ends in 00:12, with a $89 price and an Only 2 left label. In the animation the timer counts down to 00:00 and then resets to 10:00, while the price does not change." }, title: "The Sale Didn't End When the Timer Did. That Was the Design.", description: "After Black Friday, many checkout countdown timers reset or keep the same discount. Why a fake deadline is a design choice, not merchandising." },

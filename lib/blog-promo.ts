@@ -96,6 +96,8 @@ type PostPromoOverride = {
 };
 
 export const POST_PROMO_OVERRIDES: Record<string, PostPromoOverride> = {
+  // Personal Christmas + design reflection: keep warm and non-salesy; soft closing line is in the article text.
+  "grateful-to-spend-christmas-with-myself": { project: null, hideInlineCta: true, hideClosingCta: true },
   // Personal book post: promote the books, not client work.
   "for-anyone-who-lives-away": { project: null, hideInlineCta: true },
   "building-a-venezuelan-mug-shop-with-ai": { project: null, hideInlineCta: true, hideClosingCta: true },
