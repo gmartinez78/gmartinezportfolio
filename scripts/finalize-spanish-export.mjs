@@ -19,8 +19,23 @@ async function walk(dir) {
   return (await Promise.all(entries.map(e => e.isDirectory() ? walk(path.join(dir, e.name)) : path.join(dir, e.name)))).flat();
 }
 const pages = (await walk(esRoot)).filter(file => path.basename(file) === 'index.html');
-const allowedEnglish = new Set((await fs.readFile(path.join(out, 'sitemap.xml'), 'utf8'))
+const indexedRoutes = new Set((await fs.readFile(path.join(out, 'sitemap.xml'), 'utf8'))
   .match(/<loc>[^<]+<\/loc>/g)?.map(loc => new URL(loc.slice(5, -6)).pathname.replace(/\/$/, '') || '/') ?? []);
+// Book storefront is Spanish-first and has its own /libros/en counterpart.
+// Verify that alternate structure separately, leaving portfolio /es checks intact.
+const bookRoutes = [...indexedRoutes].filter(route => /^\/libros(?:\/|$)/.test(route));
+const allowedEnglish = new Set([...indexedRoutes].filter(route => !/^\/libros(?:\/|$)/.test(route)));
+for (const route of bookRoutes) {
+  const english = /^\/libros\/en(?:\/|$)/.test(route);
+  const corresponding = english ? route.replace(/^\/libros\/en/, '/libros') : route.replace(/^\/libros/, '/libros/en');
+  if (!bookRoutes.includes(corresponding)) throw new Error(`Missing book locale for ${route}`);
+  const file = path.join(out, route.slice(1), 'index.html');
+  let html = await fs.readFile(file, 'utf8');
+  const expected = english ? 'en' : 'es';
+  html = html.replace(/(<html\b[^>]*\blang=")[^"]+(")/, `$1${expected}$2`);
+  if (!html.includes(`<html lang="${expected}"`) && !new RegExp(`<html\\b[^>]*\\blang="${expected}"`).test(html)) throw new Error(`Missing book document language for ${route}`);
+  await fs.writeFile(file, html);
+}
 const publicSpanish = [];
 for (const file of pages) {
   const rel = path.relative(esRoot, path.dirname(file)).split(path.sep).filter(Boolean).join('/');

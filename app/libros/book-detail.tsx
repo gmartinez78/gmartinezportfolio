@@ -20,8 +20,7 @@ export function BookImage(props: ImgHTMLAttributes<HTMLImageElement>) {
 // Original Spanish publisher lockup supplied by Amazon Associates:
 // https://affiliate-program.amazon.com/help/operating/amazonmarks/
 export function AmazonAvailability({ light = false, decorative = false, locale = "es" }: { light?: boolean; decorative?: boolean; locale?: BookLocale }) {
-  if (locale === "en") return decorative ? null : <span className={styles.amazonText}>Available on Amazon</span>;
-  return <img src={withBasePath(`/images/libros/amazon-available-${light ? "white" : "squid"}.png`)} width={90} height={43} className={styles.amazonBadge} alt={decorative ? "" : "Disponible en Amazon"} />;
+  return <img src={withBasePath(`/images/libros/amazon-available-${locale === "en" ? "en-" : ""}${light ? "white" : "squid"}.png`)} width={90} height={43} className={styles.amazonBadge} alt={decorative ? "" : (locale === "en" ? "Available at Amazon" : "Disponible en Amazon")} />;
 }
 
 export type Slide = { src: string; label: string };
