@@ -1,14 +1,13 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { books, bookPath, getBookLink, markets, type MarketCode, type Book, type BookLocale, marketName } from "./books";
+import { books, bookPath, type Book, type BookLocale } from "./books";
 import styles from "./page.module.css";
 import { bookImageProtection, AmazonAvailability } from "./book-detail";
 import { getDetailCover } from "./book-content";
 
-const marketCodes = Object.keys(markets) as MarketCode[];
+import { GeoPurchase } from "./geo-purchase";
 const collections = [
   { title: "Navidad venezolana", id: "navidad", books: books.filter((book) => book.christmas) },
   { title: "Viaja por Venezuela", id: "viaja", books: books.filter((book) => !book.christmas) },
@@ -16,20 +15,13 @@ const collections = [
 
 function BookCardActions({ book, locale }: { book: Book; locale: BookLocale }) {
   const en = locale === "en";
-  const [country, setCountry] = useState<MarketCode>("US");
-  const directMarkets = marketCodes.filter(code => getBookLink(book, code).direct);
-  const link = getBookLink(book, country);
   return (
     <div className={styles.cardActions}>
       <Link href={bookPath(book, locale)} className={styles.detailButton} aria-label={`${en ? "View details of" : "Ver detalles de"} ${book.title}`}>{en ? "View details" : "Ver detalles"}</Link>
-      <label className={styles.cardCountryLabel} htmlFor={`country-${book.slug}`}>{en ? "Amazon country" : "País de Amazon"}<span className={styles.srOnly}> {en ? "for" : "para"} {book.title}</span></label>
-      <select className={styles.cardCountry} id={`country-${book.slug}`} value={country} onChange={event => setCountry(event.target.value as MarketCode)}>
-        {directMarkets.map(code => <option key={code} value={code}>{marketName(code,locale)}</option>)}
-      </select>
-      {link.direct && <a className={styles.amazonBuy} href={link.url} target="_blank" rel="noopener noreferrer" aria-label={`${en ? "Buy on Amazon " + marketName(country,locale) : "Comprar en " + link.label}: ${book.title}`}>
+      <GeoPurchase book={book} locale={locale} className={styles.amazonBuy} helperClassName={styles.geoHelper}>
         <span>{en ? "Buy on Amazon" : "Comprar en Amazon"}</span>
         <AmazonAvailability light decorative locale={locale} />
-      </a>}
+      </GeoPurchase>
     </div>
   );
 }

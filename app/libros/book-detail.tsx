@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, type ImgHTMLAttributes, type MouseEvent, type DragEvent } from "react";
-import { type Book, markets, primaryMarkets, getBookLink, type MarketCode, type BookLocale, marketName } from "./books";
+import { type Book, type BookLocale } from "./books";
 import { withBasePath } from "@/lib/site";
 import styles from "./detail.module.css";
+import { GeoPurchase } from "./geo-purchase";
 
 // A narrowly scoped deterrent against casual image saving. This is not DRM;
 // public images can still be downloaded or captured by a browser or OS.
@@ -46,26 +47,12 @@ export function BookGallery({ title, slides, locale = "es" }: { title: string; s
 
 export function BookPurchase({ book, locale = "es" }: { book: Book; locale?: BookLocale }) {
   const en = locale === "en";
-  const [country, setCountry] = useState<MarketCode | "">("");
-  const otherMarkets = (Object.keys(markets) as MarketCode[]).filter(code => code !== "US" && code !== "ES" && getBookLink(book, code).direct);
-  const selected = country ? getBookLink(book, country) : null;
   return (
     <>
       <div className={styles.buy}>
-        {primaryMarkets.map(code => {
-          const link = getBookLink(book, code);
-          return link.direct && <a key={code} className={`${styles.button} ${code === "US" ? styles.usa : styles.spain}`} href={link.url} target="_blank" rel="noopener noreferrer"><span>{en ? "Buy on Amazon " + marketName(code,locale) : "Comprar en " + link.label}</span><AmazonAvailability light={code === "US"} decorative locale={locale} /></a>;
-        })}
-      </div>
-      <label className={styles.countryLabel} htmlFor="book-country">{en ? "Are you in another country?" : "¿Estás en otro país?"}</label>
-      <div className={styles.countryRow}>
-        <select id="book-country" value={country} onChange={event => setCountry(event.target.value as MarketCode | "")}>
-          <option value="">{en ? "Select your country" : "Selecciona tu país"}</option>
-          {otherMarkets.map(code => <option key={code} value={code}>{marketName(code,locale)}</option>)}
-        </select>
-        {selected?.direct
-          ? <a className={styles.countryGo} href={selected.url} target="_blank" rel="noopener noreferrer">{en ? "Go to Amazon →" : "Ir a Amazon →"}</a>
-          : <button type="button" className={styles.countryGo} disabled>{en ? "Go to Amazon →" : "Ir a Amazon →"}</button>}
+        <GeoPurchase book={book} locale={locale} className={`${styles.button} ${styles.usa}`} helperClassName={styles.geoHelper}>
+          <span>{en ? "Buy on Amazon" : "Comprar en Amazon"}</span><AmazonAvailability light decorative locale={locale} />
+        </GeoPurchase>
       </div>
       <p className={styles.buyNote}>{en ? "Check price and availability on Amazon." : "El precio y la disponibilidad se consultan en Amazon."}</p>
     </>
