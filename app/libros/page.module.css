@@ -208,3 +208,20 @@
  .heroBadgeDesktop{display:none}
  .heroBadgeMobile{display:block}
 }
+
+/* Approved author biography, after the complete catalog. */
+.bioShell{padding:64px 5%;background:#faf7f2;color:#141414;font-family:Arial,sans-serif}
+.bio{margin:auto;max-width:1120px;display:grid;grid-template-columns:minmax(0,410px) minmax(0,1fr);gap:clamp(48px,5.5vw,84px);align-items:center}
+.bioMedia{min-width:0}
+.bioPortrait{display:block;width:100%;height:auto;border-radius:12px}
+.bioCopy{max-width:620px}
+.bioCopy h2{font:600 52px/1.04 BooksPlayfair,Georgia,serif;letter-spacing:-.025em;margin:0 0 26px}
+.bioCopy p{font-size:17px;line-height:1.62;margin:0 0 14px}
+.bioCopy p:first-of-type{font-weight:600}
+.bioCopy p:last-child{margin-bottom:0}
+.bioMarketSelector{width:100%;margin:20px auto 0;padding:16px 0 0;border-top:1px solid #e4d9ce;text-align:center}
+.bioMarketSelector h2{font:600 19px/1.2 BooksPlayfair,Georgia,serif;letter-spacing:0;margin:0 0 12px}
+.bioMarketSelector .storeAuthorLinks{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 24px;margin:0;font:14px/1.4 Arial,sans-serif}
+.bioMarketSelector a,.bioContact a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.bioCopy .bioContact{margin-top:22px;padding-top:20px;border-top:1px solid #e4d9ce}
+@media(max-width:700px){.bioShell{padding:32px 22px 38px}.bio{display:flex;flex-direction:column;gap:25px;align-items:stretch;max-width:440px}.bioPortrait{width:100%;border-radius:10px}.bioCopy h2{font-size:34px;line-height:1.10;margin-bottom:20px}.bioCopy p{font-size:16px;line-height:1.56;margin-bottom:13px}.bioCopy{margin:0 2px}.bioMarketSelector{margin-top:16px;padding-top:14px}.bioMarketSelector h2{font-size:19px;line-height:1.2;margin-bottom:10px}.bioMarketSelector .storeAuthorLinks{font-size:13px}.bioCopy .bioContact{margin-top:19px;padding-top:16px}}

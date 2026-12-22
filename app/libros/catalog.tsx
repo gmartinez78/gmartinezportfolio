@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { books, bookPath, getBookLink, markets, primaryMarkets, type MarketCode, type Book, type BookLocale, marketName } from "./books";
+import { books, bookPath, getBookLink, markets, type MarketCode, type Book, type BookLocale, marketName } from "./books";
 import styles from "./page.module.css";
 import { bookImageProtection, AmazonAvailability } from "./book-detail";
 import { getDetailCover } from "./book-content";
@@ -64,12 +64,6 @@ export function Catalog({ locale = "es" }: { locale?: BookLocale }) {
           </section>
         ))}
       </div>
-      <section className={styles.storeMarketSelector} aria-labelledby="catalog-market-heading">
-        <h2 id="catalog-market-heading">{en ? "All Amazon stores" : "Todas las tiendas de Amazon"}</h2>
-        <nav className={styles.storeAuthorLinks} aria-label={en ? "Complete catalog by country" : "Catálogo completo por país"}>
-          {primaryMarkets.map((country) => <a key={country} href={`https://www.${markets[country].domain}/stores/author/B0HTSQHSCT/allbooks`}>{en ? "Books in" : "Libros en"} {marketName(country,locale)}</a>)}
-        </nav>
-      </section>
     </section>
   );
 }
