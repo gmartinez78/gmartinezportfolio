@@ -36,13 +36,14 @@ for (const route of bookRoutes) {
   if (!html.includes(`<html lang="${expected}"`) && !new RegExp(`<html\\b[^>]*\\blang="${expected}"`).test(html)) throw new Error(`Missing book document language for ${route}`);
   await fs.writeFile(file, html);
 }
+const singleTranslatedBlog = '/blog/custom-software-development-fuengirola';
 const publicSpanish = [];
 for (const file of pages) {
   const rel = path.relative(esRoot, path.dirname(file)).split(path.sep).filter(Boolean).join('/');
   const enRoute = rel ? `/${rel}/` : '/';
   const esRoute = rel ? `/es/${rel}/` : '/es/';
   const key = enRoute.replace(/\/$/, '') || '/';
-  if (!includeBlog && (key === '/blog' || key.startsWith('/blog/'))) throw new Error(`The Spanish blog is out of this release: ${esRoute}`);
+  if (!includeBlog && key !== singleTranslatedBlog && (key === '/blog' || key.startsWith('/blog/'))) throw new Error(`The Spanish blog is out of this release: ${esRoute}`);
   if (!allowedEnglish.has(key)) throw new Error(`Refusing Spanish export for a non-indexable route: ${esRoute}`);
   const english = path.join(out, rel, 'index.html');
   await fs.access(english);
@@ -61,7 +62,8 @@ if (launching) {
   for (const { english, enRoute, esRoute } of publicSpanish) {
     const html = await fs.readFile(english, 'utf8');
     const links = `<link rel="alternate" hreflang="en" href="${url(enRoute)}"/><link rel="alternate" hreflang="es" href="${url(esRoute)}"/><link rel="alternate" hreflang="x-default" href="${url(enRoute)}"/>`;
-    await fs.writeFile(english, html.replace('</head>', links + '</head>'));
+    // The new article generates both hreflangs through its own metadata; do not duplicate them.
+    if (enRoute.replace(/\/$/, '') !== singleTranslatedBlog) await fs.writeFile(english, html.replace('</head>', links + '</head>'));
   }
   const sitemap = path.join(out, 'sitemap.xml');
   const xml = await fs.readFile(sitemap, 'utf8');

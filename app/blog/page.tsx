@@ -4,10 +4,11 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { withBasePath } from "@/lib/site";
 import { BLOG_POSTS_BY_RECENCY } from "@/lib/blog-posts";
+import { softwareArticleSummary } from "@/lib/custom-software-article";
 import { ServicesStrip } from "@/components/blog/services-strip";
 
-const featured = BLOG_POSTS_BY_RECENCY.find((post) => post.published)!;
-const posts = BLOG_POSTS_BY_RECENCY.filter((post) => post.slug !== featured.slug);
+const featured = softwareArticleSummary;
+const posts = BLOG_POSTS_BY_RECENCY;
 
 export default function BlogPage() {
   return (

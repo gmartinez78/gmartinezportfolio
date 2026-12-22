@@ -1,4 +1,6 @@
 import { Fragment } from "react";
+import { CustomSoftwareArticle, softwareArticleMetadata } from "@/components/blog/custom-software-article";
+import { SOFTWARE_ARTICLE_SLUG } from "@/lib/custom-software-article";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -772,7 +774,7 @@ const posts: Record<string, Post> = {
   "design-systems": { type: "Essay", time: "9 min", title: "Design systems are a product, not a paint kit", intro: "A design system succeeds when people can adopt it, contribute to it, and trust it across the product—not just when the components look consistent.", sections: [["Design for adoption", "Make the right path the easy path with clear examples, accessible defaults, and documentation close to the code."], ["Govern the decisions", "Treat contribution, versioning, and deprecation as part of the system’s user experience."], ["Measure usefulness", "Look for reduced rework, faster delivery, stronger accessibility, and better product coherence."]] },
 };
 
-export function generateStaticParams() { return Object.keys(posts).map((slug) => ({ slug })); }
+export function generateStaticParams() { return [...Object.keys(posts), SOFTWARE_ARTICLE_SLUG].map((slug) => ({ slug })); }
 
 function socialImageSrc(src?: string) {
   return src?.endsWith(".gif") ? src.replace(/\.gif$/, ".jpg") : src;
@@ -780,6 +782,7 @@ function socialImageSrc(src?: string) {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
+  if (slug === SOFTWARE_ARTICLE_SLUG) return softwareArticleMetadata("en", process.env.NEXT_PUBLIC_SPANISH_REVIEW === "1");
   const post = posts[slug];
   if (!post) return {};
   const summary = BLOG_POSTS.find((item) => item.slug === slug);
@@ -830,6 +833,7 @@ function pickRelated(slug: string, post: Post) {
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  if (slug === SOFTWARE_ARTICLE_SLUG) return <CustomSoftwareArticle locale="en" />;
   const post = posts[slug];
   if (!post) notFound();
   const summary = BLOG_POSTS.find((item) => item.slug === slug);

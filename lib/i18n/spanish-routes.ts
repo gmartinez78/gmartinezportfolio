@@ -1,3 +1,5 @@
+import { SOFTWARE_ARTICLE_SLUG, SOFTWARE_ARTICLE_PATH } from "@/lib/custom-software-article-route";
+
 export const spanishReview = process.env.NEXT_PUBLIC_SPANISH_REVIEW === "1";
 export const spanishLaunch = process.env.NEXT_PUBLIC_SPANISH_LAUNCH === "1";
 export const spanishEnabled = spanishReview || spanishLaunch;
@@ -12,8 +14,8 @@ export const spanishPortfolioPaths = [
   "/social-media-diagnostic", "/social-growth-agent",
 ] as const;
 
-export const translatedArticleSlugs = new Set<string>();
-export const spanishPaths = new Set<string>(spanishPortfolioPaths);
+export const translatedArticleSlugs = new Set<string>([SOFTWARE_ARTICLE_SLUG]);
+export const spanishPaths = new Set<string>([...spanishPortfolioPaths, SOFTWARE_ARTICLE_PATH]);
 
 export function unlocalizedPath(path: string) {
   const clean = path.replace(/\/$/, "") || "/";
