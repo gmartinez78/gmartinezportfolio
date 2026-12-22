@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import Link from "@/components/locale-link";
-import { OPEN_CONSENT_EVENT, readConsent, saveConsent, type ConsentChoice } from "@/lib/analytics";
+import { OPEN_CONSENT_EVENT, readConsent, saveConsent, isBooksPath, type ConsentChoice } from "@/lib/analytics";
 import { useLanguage, type Language } from "@/lib/i18n/language-context";
 import { withBasePath } from "@/lib/site";
 
@@ -56,13 +57,22 @@ export const consentCopy: Record<Language, {
   },
 };
 
+const englishBooksConsentCopy = {...consentCopy.en, body: "I would like to use Google Analytics to understand which books are viewed and which Amazon links are clicked. Analytics only starts if you accept. No ads or selling data."};
+const booksConsentCopy = {
+  ...consentCopy.es,
+  body: "Me gustaría usar Google Analytics para saber qué libros se visitan y qué enlaces a Amazon se pulsan. Solo se activa si aceptas. Sin anuncios y sin vender datos.",
+};
+
 /**
  * Non-modal consent banner. Shown on first visit until the visitor chooses;
  * reopened from the footer "Cookie settings" button (OPEN_CONSENT_EVENT).
  */
 export function ConsentBanner() {
   const { language } = useLanguage();
-  const copy = consentCopy[language] ?? consentCopy.en;
+  const path = usePathname() ?? "/";
+  const booksScope = isBooksPath(path);
+  const booksEnglish = /^\/libros\/en(?:\/|$)/.test(path);
+  const copy = booksScope ? (booksEnglish ? englishBooksConsentCopy : booksConsentCopy) : (consentCopy[language] ?? consentCopy.en);
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState<ConsentChoice | null>(null);
   const [announcement, setAnnouncement] = useState("");
@@ -127,12 +137,16 @@ export function ConsentBanner() {
           </h2>
           <p id="cookie-banner-body" className="mt-2 text-sm leading-6 text-[#4a6178]">
             {copy.body}{" "}
-            <Link
-              href={withBasePath("/privacy/")}
-              className="font-semibold text-[#0e2951] underline decoration-[#1183D0]/40 underline-offset-4 transition-colors hover:text-[#0E6FB4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1183D0]"
-            >
-              {copy.privacyLink}
-            </Link>
+            {booksScope ? (
+              <a href={withBasePath(booksEnglish ? "/privacy/" : "/es/privacy/")} className="font-semibold text-[#0e2951] underline decoration-[#1183D0]/40 underline-offset-4 transition-colors hover:text-[#0E6FB4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1183D0]">{copy.privacyLink}</a>
+            ) : (
+              <Link
+                href={withBasePath("/privacy/")}
+                className="font-semibold text-[#0e2951] underline decoration-[#1183D0]/40 underline-offset-4 transition-colors hover:text-[#0E6FB4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1183D0]"
+              >
+                {copy.privacyLink}
+              </Link>
+            )}
           </p>
           {current ? (
             <p className="mt-2 text-sm font-medium text-[#0e2951]">{current === "granted" ? copy.currentGranted : copy.currentDenied}</p>
@@ -162,7 +176,10 @@ export function ConsentBanner() {
 /** Footer button that reopens the consent banner. */
 export function CookieSettingsButton({ className }: { className?: string }) {
   const { language } = useLanguage();
-  const copy = consentCopy[language] ?? consentCopy.en;
+  const path = usePathname() ?? "/";
+  const booksScope = isBooksPath(path);
+  const booksEnglish = /^\/libros\/en(?:\/|$)/.test(path);
+  const copy = booksScope ? (booksEnglish ? englishBooksConsentCopy : booksConsentCopy) : (consentCopy[language] ?? consentCopy.en);
   return (
     <button
       type="button"

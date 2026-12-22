@@ -1,3 +1,4 @@
+import { books, bookPath } from "./libros/books";
 import type { MetadataRoute } from "next";
 import caseStudies from "@/content/case-studies.json";
 import type { CaseStudyRecord } from "@/lib/cms/types";
@@ -45,5 +46,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route.priority,
   }));
 
-  return [...staticEntries, ...blogRoutes, ...caseStudyRoutes];
+  const bookEntries = [
+    {es:"/libros/",en:"/libros/en/"},
+    ...books.map(book=>({es:bookPath(book),en:bookPath(book,"en")})),
+  ].flatMap(paths=>[paths.es,paths.en].map(path=>({url:getAbsoluteUrl(path),changeFrequency:"monthly" as const,priority:0.7,alternates:{languages:{es:getAbsoluteUrl(paths.es),en:getAbsoluteUrl(paths.en)}}})));
+  return [...staticEntries, ...bookEntries, ...blogRoutes, ...caseStudyRoutes];
 }

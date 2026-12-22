@@ -30,7 +30,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const path = usePathname() ?? "/";
   const [storedLanguage, setLanguageState] = useState<Language>("en");
   const explicitLocale = spanishEnabled && isSpanishPath(path);
-  const language = explicitLocale ? "es" : spanishEnabled && path !== "/social-media-diagnostic" && path !== "/social-media-diagnostic/" ? "en" : storedLanguage;
+  const booksLocale = /^\/libros(?:\/|$)/.test(path) ? (/^\/libros\/en(?:\/|$)/.test(path) ? "en" : "es") : null;
+  const language = booksLocale ?? (explicitLocale ? "es" : spanishEnabled && path !== "/social-media-diagnostic" && path !== "/social-media-diagnostic/" ? "en" : storedLanguage);
 
   useEffect(() => {
     const stored = readStoredLanguage();

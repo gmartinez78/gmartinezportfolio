@@ -164,3 +164,48 @@
 .storeCard .cardActions { margin-top:auto; padding-top:15px; }
 @media(max-width:700px) { .storeCard .cardActions { padding-top:12px; } }
 .cardAffiliateNote { font-size:11px; line-height:1.45; color:#555; margin:0; }
+
+.cookieSettingsLink { background:none; border:0; color:inherit; font:inherit; cursor:pointer; padding:0; min-height:24px; }
+.cookieSettingsLink:hover { text-decoration:underline; text-underline-offset:4px; }
+.cookieSettingsLink:focus-visible { outline:2px solid #222; outline-offset:4px; }
+
+/* Shared storefront navigation, with a proper inset caret and generous tap targets. */
+.storeHeader{position:relative;z-index:10}
+.storeNav,.storeLinks{gap:clamp(12px,1.8vw,24px)}
+.storeNav>a,.storeLinks>a{display:inline-flex;min-height:44px;align-items:center}
+.languageSwitch{font-weight:600;border-left:1px solid #ddd;padding-left:16px}
+.collectionMenu{position:relative}
+.collectionMenu summary,.mobileMenu summary{position:relative;display:flex;align-items:center;min-height:44px;cursor:pointer;list-style:none;padding-right:36px;white-space:nowrap}
+.collectionMenu summary::-webkit-details-marker,.mobileMenu summary::-webkit-details-marker{display:none}
+.collectionMenu summary::after,.mobileMenu summary::after{content:"";position:absolute;right:16px;top:50%;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-75%) rotate(45deg)}
+.collectionMenu[open]>summary::after,.mobileMenu[open]>summary::after{transform:translateY(-25%) rotate(225deg)}
+.collectionMenuItems{position:absolute;top:100%;left:0;display:grid;min-width:220px;background:#fff;border:1px solid #eee;box-shadow:0 6px 20px #0001;border-radius:4px;padding:8px;z-index:20}
+.collectionMenuItems a{display:flex;align-items:center;min-height:44px;padding:8px 12px}
+.mobileMenu{display:none}
+.cardCountry,.storeMarketSelector select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23141414' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:38px;}
+@media (max-width:980px){
+ .storeHeader{height:74px;padding:0 16px;grid-template-columns:1fr auto 1fr;gap:7px}
+ .storeNav,.storeLinks{display:none}
+ .storeLogo{grid-column:2;grid-row:1}
+ .storeLogo img{width:112px}
+ .mobileMenu{display:block;grid-column:1;grid-row:1;justify-self:start;align-self:center}
+ .mobileMenu summary{font-size:14px;padding-left:8px}
+ .mobileMenu nav{position:absolute;left:0;right:0;top:100%;background:white;box-shadow:0 6px 15px #0002;border-top:1px solid #eee;padding:10px 24px 18px;display:grid;max-height:calc(100vh - 74px);overflow:auto}
+ .mobileMenu nav a{min-height:44px;display:flex;align-items:center;padding:8px 0;font-size:15px}
+ .mobileMenu nav p{font-size:12px;color:#666;margin:12px 0 0;letter-spacing:.04em;text-transform:uppercase}
+ .mobileMenu .languageSwitch{border:0;border-top:1px solid #eee;margin-top:8px;padding-left:0}
+}
+@media(forced-colors:active){.cardCountry,.storeMarketSelector select{appearance:auto;background-image:none}}
+.heroBadgeMobile{display:none}
+@media(max-width:700px){
+ .storeHero{background:#fff}
+ .heroPhoto{aspect-ratio:2.1;object-position:right center;object-fit:cover;height:auto}
+ .storeHeroCopy{background:#fff;color:#141414;text-align:center;padding:25px 20px 29px;display:grid;justify-items:center}
+ .storeHeroCopy h1{max-width:none;font-size:clamp(32px,9vw,38px)}
+ .storeHeroCopy p{max-width:330px;margin-bottom:16px}
+ .storeHeroCopy .storeCta{background:#080808;color:white;min-height:44px}
+ .storeHeroCopy .storeCta:hover{background:#292929}
+ .heroAmazon{background:transparent;padding:0;margin-top:12px}
+ .heroBadgeDesktop{display:none}
+ .heroBadgeMobile{display:block}
+}

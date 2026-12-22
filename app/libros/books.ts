@@ -41,8 +41,13 @@ export const books: readonly Book[] = [
 
 export const primaryMarkets = ["US", "ES"] as const satisfies readonly MarketCode[];
 
-export function bookPath(book: Book) {
-  return `/libros/${book.slug}/`;
+export type BookLocale = "es" | "en";
+export const marketNamesEN: Record<MarketCode,string> = {US:"USA",ES:"Spain",IT:"Italy",DE:"Germany",GB:"United Kingdom",FR:"France",CA:"Canada",AU:"Australia",BE:"Belgium",IE:"Ireland",JP:"Japan",NL:"Netherlands",PL:"Poland",SE:"Sweden"};
+export function marketName(code: MarketCode, locale: BookLocale) {
+  return locale === "en" ? marketNamesEN[code] : markets[code].label.replace(/^Amazon /, "");
+}
+export function bookPath(book: Book, locale: BookLocale = "es") {
+  return `/libros/${locale === "en" ? "en/" : ""}${book.slug}/`;
 }
 
 const verifiedShareLinks: Partial<Record<string, Partial<Record<MarketCode, string>>>> = {

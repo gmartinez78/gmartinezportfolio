@@ -5,7 +5,7 @@ import { defaultDescription, defaultTitle, getPersonSchema, getWebsiteSchema, si
 import { SiteRail } from "../components/site-rail";
 import { AnalyticsTracker } from "../components/analytics-tracker";
 import { ConsentBanner } from "../components/consent-banner";
-import { ANALYTICS_HEAD_SCRIPT, GA_MEASUREMENT_ID } from "../lib/analytics";
+import { ANALYTICS_HEAD_SCRIPT } from "../lib/analytics";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -65,7 +65,6 @@ export default function RootLayout({
         {/* Consent Mode v2 defaults (all denied) must run before gtag.js loads. */}
         {process.env.NEXT_PUBLIC_SPANISH_REVIEW !== "1" && <>
           <script dangerouslySetInnerHTML={{ __html: ANALYTICS_HEAD_SCRIPT }} />
-          <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} />
         </>}
       </head>
       <body className={`${inter.variable} font-inter`} suppressHydrationWarning>

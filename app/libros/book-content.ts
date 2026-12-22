@@ -1,4 +1,4 @@
-import { type Book } from "./books";
+import { type Book, type BookLocale } from "./books";
 import { type Slide } from "./book-detail";
 
 // Facts from the published Spanish A+ "Así se ve por dentro" assets, or the
@@ -38,8 +38,18 @@ const bookContent: Record<string, { description: string; details: string[] }> = 
   },
 };
 
-export function getBookContent(book: Book) {
-  return bookContent[book.cover];
+const englishContent: typeof bookContent = {
+  maracaibo: {description:"15 scenes of Maracaibo to color, with a blank left-hand page and a landscape format.", details:["15 coloring scenes","Blank left-hand page","Landscape format"]},
+  caracas: {description:"20 scenes of Caracas to color, with a blank left-hand page and a landscape format.", details:["20 coloring scenes","Blank left-hand page","Landscape format"]},
+  barquisimeto: {description:"20 scenes of Barquisimeto to color, with a blank left-hand page and a landscape format.", details:["20 coloring scenes","Blank left-hand page","Landscape format"]},
+  merida: {description:"20 scenes of Mérida to color, with a blank left-hand page and a landscape format.", details:["20 coloring scenes","Blank left-hand page","Landscape format"]},
+  abc: {description:"23 states and the Capital District, with landscapes to color in a landscape format.",details:["23 states and the Capital District","Landscapes to color","Landscape format"]},
+  belen: {description:"11 short stories, 11 coloring scenes, and 2 activity pages.",details:["11 short stories","11 coloring scenes","2 activity pages"]},
+  recetas: {description:"9 illustrated Venezuelan Christmas recipes, with steps to color and blank pages.",details:["9 illustrated recipes","Steps to color","Blank pages"]},
+  cozy: {description:"Venezuelan Christmas scenes to color, in a square format.",details:["Venezuelan Christmas","Coloring scenes","Square format"]}
+};
+export function getBookContent(book: Book, locale: BookLocale = "es") {
+  return (locale === "en" ? englishContent : bookContent)[book.cover];
 }
 
 // Full-resolution, approved front-cover artwork for the storefront and product pages.
@@ -47,11 +57,16 @@ export function getDetailCover(book: Book) {
   return `/images/libros/details/covers/${book.cover}.webp`;
 }
 
-export function getBookGallery(book: Book): Slide[] {
+export function getBookGallery(book: Book, locale: BookLocale = "es"): Slide[] {
   const labels = book.cover === "recetas"
     ? [["inside", "Recetas y páginas para colorear"], ["table", "Libro abierto y detalles interiores"], ["coffee", "Portada y una página abierta"], ["stand", "El libro en la cocina"], ["studio", "El libro sobre una mesa navideña"]]
     : book.cover === "belen"
       ? [["inside", "Una historia para leer y una escena para colorear"], ["scenes", "Tres escenas para colorear"], ["coffee", "Portada y contraportada"], ["table", "El libro con sus páginas interiores"]]
       : [["inside", "Así se ve por dentro"], ["scenes", "Tres escenas coloreadas"], ["coffee", "Portada y páginas interiores"], ["table", "Libro abierto y detalles interiores"]];
-  return [{src:getDetailCover(book),label:`Portada de ${book.title}`}, ...labels.map(([key,label]) => ({src:`/images/libros/details/${book.cover}-${key}.webp`,label}))];
+  const englishLabels = book.cover === "recetas"
+    ? ["Recipes and coloring pages","Open book and inside details","Cover and an open page","The book in the kitchen","The book on a Christmas table"]
+    : book.cover === "belen"
+      ? ["A story to read and a scene to color","Three coloring scenes","Front and back cover","The book and its inside pages"]
+      : ["A look inside","Three colored scenes","Cover and inside pages","Open book and inside details"];
+  return [{src:getDetailCover(book),label:`${locale === "en" ? "Cover of" : "Portada de"} ${book.title}`}, ...labels.map(([key,label],i) => ({src:`/images/libros/details/${book.cover}-${key}.webp`,label:locale === "en" ? englishLabels[i] : label}))];
 }

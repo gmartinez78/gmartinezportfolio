@@ -21,6 +21,7 @@ const content: Record<Language, { eyebrow: string; title: string; updated: strin
       { title: "What I measure", body: [
         "I use Google Analytics 4 (Google Ireland Ltd.) to see which pages, articles and projects are visited and which links are clicked, for example the contact page, the resume download or the book links.",
         "Google Analytics only sets cookies (_ga and _ga_<id>) after you click Accept. If you reject, or haven't chosen yet, Google Consent Mode sends basic, cookieless signals without identifiers. Advertising features are turned off.",
+        "The book shop has a separate analytics choice. No Google Analytics requests are made there until you accept. If you accept, I measure book page visits, campaign attribution and clicks on Amazon product links using the book and selected country, not the purchase itself. You can change this choice from the book shop footer.",
       ] },
       { title: "What is stored in your browser", body: [
         "Your cookie choice and your language preference are saved in your browser's local storage. During a visit, the site also remembers which link or campaign brought you here (session storage), so it can be added as a Source line if you write to me through the contact form.",
@@ -48,6 +49,7 @@ const content: Record<Language, { eyebrow: string; title: string; updated: strin
       { title: "Qué mido", body: [
         "Uso Google Analytics 4 (Google Ireland Ltd.) para saber qué páginas, artículos y proyectos se visitan y qué enlaces se pulsan, por ejemplo la página de contacto, la descarga del CV o los enlaces a los libros.",
         "Google Analytics solo instala cookies (_ga y _ga_<id>) cuando pulsas Aceptar. Si rechazas, o aún no has elegido, el modo de consentimiento de Google envía señales básicas sin cookies ni identificadores. Las funciones publicitarias están desactivadas.",
+        "La tienda de libros tiene una elección de analítica independiente. Allí no se envían solicitudes a Google Analytics hasta que aceptas. Si aceptas, mido las visitas a los libros, el origen de las campañas y los clics en productos de Amazon mediante el libro y el país seleccionado, no la compra. Puedes cambiar esta elección desde el pie de la tienda de libros.",
       ] },
       { title: "Qué se guarda en tu navegador", body: [
         "Tu elección sobre cookies y tu idioma se guardan en el almacenamiento local del navegador. Durante la visita, la web también recuerda qué enlace o campaña te trajo (almacenamiento de sesión), para añadirlo como línea \"Origen\" si me escribes desde el formulario de contacto.",
@@ -75,6 +77,7 @@ const content: Record<Language, { eyebrow: string; title: string; updated: strin
       { title: "Was ich messe", body: [
         "Ich nutze Google Analytics 4 (Google Ireland Ltd.), um zu sehen, welche Seiten, Artikel und Projekte besucht und welche Links angeklickt werden, zum Beispiel die Kontaktseite, der Lebenslauf-Download oder die Buchlinks.",
         "Google Analytics setzt Cookies (_ga und _ga_<id>) erst, wenn du auf Akzeptieren klickst. Wenn du ablehnst oder noch nicht gewählt hast, sendet der Google-Einwilligungsmodus nur einfache Signale ohne Cookies und ohne Kennungen. Werbefunktionen sind deaktiviert.",
+        "Der Buchshop hat eine eigene Analyse-Einwilligung. Dort werden vor deiner Zustimmung keine Google-Analytics-Anfragen gesendet. Bei Zustimmung erfasse ich Buchseitenbesuche, Kampagnenherkunft und Klicks auf Amazon-Produktlinks anhand des Buchs und des gewählten Landes, nicht den Kauf selbst. Du kannst diese Auswahl in der Fußzeile des Buchshops ändern.",
       ] },
       { title: "Was in deinem Browser gespeichert wird", body: [
         "Deine Cookie-Auswahl und deine Sprache werden im lokalen Speicher deines Browsers gespeichert. Während eines Besuchs merkt sich die Website außerdem, welcher Link oder welche Kampagne dich hergeführt hat (Sitzungsspeicher), damit dies als \"Source\"-Zeile ergänzt werden kann, wenn du mir über das Kontaktformular schreibst.",
@@ -134,3 +137,4 @@ export default function PrivacyPage() {
     </main>
   );
 }
+
