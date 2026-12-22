@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Catalog } from "./catalog";
+import { BookImage, AmazonAvailability } from "./book-detail";
 import { withBasePath } from "@/lib/site";
 import styles from "./page.module.css";
 
@@ -30,13 +31,13 @@ export default function LibrosPage() {
           <a href="https://pinta.greddys.com/">Pinta</a>
         </nav>
       </header>
-      <div className={styles.storeBar}>Un pedacito de Venezuela, página a página.</div>
       <section className={styles.storeHero} aria-labelledby="book-hero-title">
-        <img className={styles.heroPhoto} src={withBasePath("/images/libros/christmas-home-hero.webp")} alt="Tres niños comparten los libros de Navidad venezolana junto a un pesebre y un árbol iluminado." width={2022} height={778} fetchPriority="high" />
+        <BookImage className={styles.heroPhoto} src={withBasePath("/images/libros/christmas-home-hero.webp")} alt="Tres niños comparten los libros de Navidad venezolana junto a un pesebre y un árbol iluminado." width={2022} height={778} fetchPriority="high" />
         <div className={styles.storeHeroCopy}>
           <h1 id="book-hero-title">Navidad<br />para colorear</h1>
           <p>Que nuestros niños también crezcan con las tradiciones de casa.</p>
           <a className={styles.storeCta} href="#navidad">Ver la colección</a>
+          <div className={styles.heroAmazon}><AmazonAvailability light /></div>
         </div>
       </section>
       <Catalog />
@@ -44,6 +45,8 @@ export default function LibrosPage() {
         <span>© 2026 By Greddys Martinez</span>
         <a href="/">Portafolio</a>
         <a href="https://shop.greddys.com/pages/privacy-policy">Política de privacidad</a>
+        <p className={styles.amazonTrademark}>En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>
+        <p className={styles.amazonTrademark}>Amazon y el logotipo de Amazon son marcas comerciales de Amazon.com, Inc. o de sus filiales.</p>
       </footer>
     </main>
   );

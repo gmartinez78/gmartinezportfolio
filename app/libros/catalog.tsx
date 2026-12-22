@@ -3,8 +3,9 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { books, bookPath, getBookLink, markets, primaryMarkets, type MarketCode } from "./books";
+import { books, bookPath, getBookLink, markets, primaryMarkets, type MarketCode, type Book } from "./books";
 import styles from "./page.module.css";
+import { bookImageProtection, AmazonAvailability } from "./book-detail";
 
 const marketCodes = Object.keys(markets) as MarketCode[];
 const collections = [
@@ -12,8 +13,27 @@ const collections = [
   { title: "Viaja por Venezuela", id: "viaja", books: books.filter((book) => !book.christmas) },
 ];
 
+function BookCardActions({ book }: { book: Book }) {
+  const [country, setCountry] = useState<MarketCode>("US");
+  const directMarkets = marketCodes.filter(code => getBookLink(book, code).direct);
+  const link = getBookLink(book, country);
+  return (
+    <div className={styles.cardActions}>
+      <Link href={bookPath(book)} className={styles.detailButton} aria-label={`Ver detalles de ${book.title}`}>Ver detalles</Link>
+      <label className={styles.cardCountryLabel} htmlFor={`country-${book.slug}`}>País de Amazon<span className={styles.srOnly}> para {book.title}</span></label>
+      <select className={styles.cardCountry} id={`country-${book.slug}`} value={country} onChange={event => setCountry(event.target.value as MarketCode)}>
+        {directMarkets.map(code => <option key={code} value={code}>{markets[code].label.replace(/^Amazon /, "")}</option>)}
+      </select>
+      {link.direct && <a className={styles.amazonBuy} href={link.url} target="_blank" rel={link.affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer"} aria-label={`Comprar en ${link.label}: ${book.title}`}>
+        <AmazonAvailability light decorative />
+        <span>Comprar en Amazon</span>
+      </a>}
+      <p className={styles.cardAffiliateNote}>{link.affiliate ? "Enlace de afiliado: puedo recibir una comisión." : "El precio y la disponibilidad se consultan en Amazon."}</p>
+    </div>
+  );
+}
+
 export function Catalog() {
-  const [selected, setSelected] = useState<MarketCode | null>(null);
   return (
     <section id="colecciones" className={styles.storeCatalog} aria-labelledby="collections-title">
       <h2 id="collections-title" className={styles.storeCatalogTitle}>Explora los libros</h2>
@@ -29,23 +49,12 @@ export function Catalog() {
                 <li key={book.asin} className={styles.storeCard}>
                   <Link href={bookPath(book)} className={styles.storeCardTitle}>
                     <div className={styles.storeCover}>
-                      <Image unoptimized fill sizes="(max-width: 700px) 46vw, (max-width: 1000px) 28vw, 320px" src={`/images/libros/${book.cover}.webp`} alt={`Portada de ${book.title}`} />
+                      <Image {...bookImageProtection} unoptimized fill sizes="(max-width: 700px) 46vw, (max-width: 1000px) 28vw, 320px" src={`/images/libros/${book.cover}.webp`} alt={`Portada de ${book.title}`} />
                     </div>
                     <h3 lang={book.language}>{book.title}</h3>
                   </Link>
                   <p className={styles.storeBookType}>Libro para colorear</p>
-                  {selected && <div className={styles.storeSelectedLinks}>
-                    <a href={getBookLink(book, selected).url} aria-label={`${getBookLink(book, selected).label}: ${book.title}`}>{getBookLink(book, selected).label}</a>
-                  </div>}
-                  <details className={styles.storeMarkets}>
-                    <summary aria-label={`Comprar en Amazon: ver las 14 tiendas para ${book.title}`}>Comprar en Amazon</summary>
-                    <ul aria-label={`Tiendas de Amazon para ${book.title}`}>
-                      {marketCodes.map((country) => {
-                        const { label, url } = getBookLink(book, country);
-                        return <li key={country}><a href={url} aria-label={`${label}: ${book.title}`} target="_blank" rel="noopener noreferrer">{label}</a></li>;
-                      })}
-                    </ul>
-                  </details>
+                  <BookCardActions book={book} />
                 </li>
               ))}
             </ul>
@@ -54,13 +63,6 @@ export function Catalog() {
       </div>
       <section className={styles.storeMarketSelector} aria-labelledby="catalog-market-heading">
         <h2 id="catalog-market-heading">Todas las tiendas de Amazon</h2>
-        <label htmlFor="book-country">Selecciona tu país para mostrar su enlace en cada libro.</label>
-        <select id="book-country" value={selected ?? ""} onChange={(event) => setSelected((event.target.value || null) as MarketCode | null)} aria-controls="catalog-books">
-          <option value="">Todas las tiendas</option>
-          {marketCodes.map((country) => <option key={country} value={country}>{markets[country].label.replace(/^Amazon /, "")}</option>)}
-        </select>
-        <p role="status">{selected ? `Mostrando ${markets[selected].label} en cada libro.` : "Puedes ver las 14 tiendas directamente debajo de cada libro."}</p>
-        {selected && <a href="#catalog-books">Ir a los libros ↑</a>}
         <nav className={styles.storeAuthorLinks} aria-label="Catálogo completo por país">
           {primaryMarkets.map((country) => <a key={country} href={`https://www.${markets[country].domain}/stores/author/B0HTSQHSCT/allbooks`}>Libros en {country === "US" ? "USA" : "España"}</a>)}
         </nav>

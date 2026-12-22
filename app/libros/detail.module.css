@@ -71,3 +71,8 @@
 }
 @media(max-width:350px){.countryRow .countryGo{min-width:0;padding:10px 12px}.navMenu[open] .navItems{left:-45px}}
 @media(prefers-reduced-motion:reduce){.relatedCard img,.thumb{transition:none}}
+
+/* Unmodified official publisher mark at the brand's minimum stacked size. */
+.amazonBadge{width:90px;height:auto;flex:0 0 auto;object-fit:contain;display:block}
+.buy .button{gap:16px;flex-wrap:wrap}
+.affiliateNote{font-size:12px;line-height:1.5;color:#555;margin:-16px 0 24px}

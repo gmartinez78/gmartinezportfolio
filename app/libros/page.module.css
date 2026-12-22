@@ -140,3 +140,27 @@
 @media(max-width:700px) { .storeGrid { gap:12px; } .storeCover img { padding:3%; } }
 .storeNav a, .storeLinks a { white-space:nowrap; }
 @media(max-width:350px) { .storeNav,.storeLinks { font-size:11px; } .storeLogo img { width:90px; } }
+
+/* Per-book marketplace actions: a country selection never navigates by itself. */
+.cardActions { display:grid; gap:9px; margin-top:15px; }
+.cardActions .detailButton,.cardActions .amazonBuy { border-radius:10px; min-height:44px; display:flex; align-items:center; justify-content:center; text-align:center; font-size:14px; font-weight:600; padding:10px 12px; }
+.cardActions .detailButton { border:1px solid #141414; background:#fff; color:#141414; }
+.cardActions .detailButton:hover { background:#f6f3ef; }
+.cardCountryLabel { font-size:12px; margin-top:4px; }
+.cardCountry { width:100%; min-width:0; min-height:44px; border:1px solid #aaa; border-radius:9px; background:#fff; color:#141414; padding:10px 12px; font-size:13px; }
+.cardActions .amazonBuy { background:#080808; color:#fff; gap:12px; flex-wrap:wrap; padding:14px; }
+.cardActions .amazonBuy:hover { opacity:.88; }
+.heroAmazon { margin-top:19px; width:max-content; padding:10px; background:#181818; }
+.amazonTrademark { flex-basis:100%; margin:0; font-size:12px; line-height:1.55; color:#555; }
+.srOnly { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+@media(max-width:700px) {
+  .cardActions { gap:8px; margin-top:12px; }
+  .cardActions .detailButton,.cardActions .amazonBuy { font-size:12px; padding:10px 7px; }
+  .cardActions .amazonBuy { flex-direction:column; gap:10px; }
+  .cardCountry { padding:9px 5px; font-size:12px; }
+}
+/* Keep the purchase controls aligned when neighboring titles wrap differently. */
+.storeCard { display:flex; flex-direction:column; }
+.storeCard .cardActions { margin-top:auto; padding-top:15px; }
+@media(max-width:700px) { .storeCard .cardActions { padding-top:12px; } }
+.cardAffiliateNote { font-size:11px; line-height:1.45; color:#555; margin:0; }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { books, bookPath } from "../books";
-import { BookGallery, BookPurchase } from "../book-detail";
+import { BookGallery, BookPurchase, BookImage } from "../book-detail";
 import { getBookContent, getBookGallery } from "../book-content";
 import { withBasePath } from "@/lib/site";
 import detailStyles from "../detail.module.css";
@@ -93,7 +93,7 @@ export default async function BookPage({ params }: PageProps) {
           <h2 id="related-title">También te pueden gustar</h2>
           <div className={detailStyles.relatedGrid}>
             {related.map(candidate => <Link key={candidate.slug} href={bookPath(candidate)} className={detailStyles.relatedCard}>
-              <div><img src={withBasePath(`/images/libros/${candidate.cover}.webp`)} alt={`Portada de ${candidate.title}`} loading="lazy" /></div>
+              <div><BookImage src={withBasePath(`/images/libros/${candidate.cover}.webp`)} alt={`Portada de ${candidate.title}`} loading="lazy" /></div>
               <h3 lang={candidate.language}>{candidate.title}</h3>
               <span>Libro para colorear</span>
             </Link>)}
@@ -107,6 +107,8 @@ export default async function BookPage({ params }: PageProps) {
           <a href="https://shop.greddys.com/pages/privacy-policy">Política de privacidad</a>
         </nav>
         © 2026 Greddys Martinez
+        <p className={styles.amazonTrademark}>En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>
+        <p className={styles.amazonTrademark}>Amazon y el logotipo de Amazon son marcas comerciales de Amazon.com, Inc. o de sus filiales.</p>
       </footer>
     </main>
   );

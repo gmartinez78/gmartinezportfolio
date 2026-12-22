@@ -57,12 +57,32 @@ const verifiedShareLinks: Partial<Record<string, Partial<Record<MarketCode, stri
   },
 };
 
+// Tracking IDs confirmed through Amazon's own marketplace tools. Keep unverified
+// marketplaces untagged rather than guessing a local Associates ID.
+const affiliateTags: Partial<Record<MarketCode, string>> = {
+  US: "bygreddysmart-20",
+  ES: "bygreddysmart-20",
+  GB: "bygreddysmart-20",
+  DE: "bygreddysmart-20",
+  FR: "bygreddysmart-20",
+  IT: "bygreddysmart-20",
+  CA: "bygreddysmart-20",
+  NL: "bygreddysmart-20",
+};
+
 export function getBookLink(book: Book, country: MarketCode) {
   const market = markets[country];
   const direct = book.markets.includes(country);
   const base = `https://www.${market.domain}`;
-  if (direct) return { direct, label: market.label, url: verifiedShareLinks[book.slug]?.[country] ?? `${base}/dp/${book.asin}` };
-  return { direct, label: `Buscar en ${market.label}`, url: `${base}/s?k=${encodeURIComponent(book.asin)}` };
+  if (direct) {
+    const original = verifiedShareLinks[book.slug]?.[country] ?? `${base}/dp/${book.asin}`;
+    const tag = affiliateTags[country];
+    if (!tag) return { direct, label: market.label, url: original, affiliate: false };
+    const url = new URL(original);
+    url.searchParams.set("tag", tag);
+    return { direct, label: market.label, url: url.toString(), affiliate: true };
+  }
+  return { direct, label: `Buscar en ${market.label}`, url: `${base}/s?k=${encodeURIComponent(book.asin)}`, affiliate: false };
 }
 
 export function getBrowserMarket(locale: string): MarketCode | null {
