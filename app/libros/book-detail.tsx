@@ -51,11 +51,10 @@ export function BookPurchase({ book, locale = "es" }: { book: Book; locale?: Boo
   const selected = country ? getBookLink(book, country) : null;
   return (
     <>
-      {primaryMarkets.some(code => getBookLink(book,code).affiliate) && <p id="primary-affiliate-disclosure" className={styles.paidLinkNote}>{en ? "Paid links" : "Enlaces remunerados"}</p>}
       <div className={styles.buy}>
         {primaryMarkets.map(code => {
           const link = getBookLink(book, code);
-          return link.direct && <a key={code} className={`${styles.button} ${code === "US" ? styles.usa : styles.spain}`} href={link.url} target="_blank" rel={link.affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer"} aria-describedby={link.affiliate ? "primary-affiliate-disclosure" : undefined}><span>{en ? "Buy on Amazon " + marketName(code,locale) : "Comprar en " + link.label}</span><AmazonAvailability light={code === "US"} decorative locale={locale} /></a>;
+          return link.direct && <a key={code} className={`${styles.button} ${code === "US" ? styles.usa : styles.spain}`} href={link.url} target="_blank" rel="noopener noreferrer"><span>{en ? "Buy on Amazon " + marketName(code,locale) : "Comprar en " + link.label}</span><AmazonAvailability light={code === "US"} decorative locale={locale} /></a>;
         })}
       </div>
       <label className={styles.countryLabel} htmlFor="book-country">{en ? "Are you in another country?" : "¿Estás en otro país?"}</label>
@@ -65,10 +64,9 @@ export function BookPurchase({ book, locale = "es" }: { book: Book; locale?: Boo
           {otherMarkets.map(code => <option key={code} value={code}>{marketName(code,locale)}</option>)}
         </select>
         {selected?.direct
-          ? <a className={styles.countryGo} href={selected.url} target="_blank" rel={selected.affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer"} aria-describedby={selected.affiliate ? "selected-affiliate-disclosure" : undefined}>{en ? "Go to Amazon →" : "Ir a Amazon →"}</a>
+          ? <a className={styles.countryGo} href={selected.url} target="_blank" rel="noopener noreferrer">{en ? "Go to Amazon →" : "Ir a Amazon →"}</a>
           : <button type="button" className={styles.countryGo} disabled>{en ? "Go to Amazon →" : "Ir a Amazon →"}</button>}
       </div>
-      {selected?.affiliate && <p id="selected-affiliate-disclosure" className={styles.paidLinkNote}>{en ? "Paid link" : "Enlace remunerado"}</p>}
       <p className={styles.buyNote}>{en ? "Check price and availability on Amazon." : "El precio y la disponibilidad se consultan en Amazon."}</p>
     </>
   );

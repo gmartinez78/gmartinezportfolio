@@ -65,7 +65,6 @@ export function BookProduct({book,locale}:{book:Book;locale:BookLocale}) {
           <CookieSettingsButton className={styles.cookieSettingsLink} />
         </nav>
         © 2026 Greddys Martinez
-        <p className={styles.amazonTrademark}>{en ? "As an Amazon Associate I earn from qualifying purchases." : "En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables."}</p>
         <p className={styles.amazonTrademark}>{en ? "Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates." : "Amazon y el logotipo de Amazon son marcas comerciales de Amazon.com, Inc. o de sus filiales."}</p>
       </footer>
     </main>

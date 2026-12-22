@@ -50,44 +50,144 @@ export function bookPath(book: Book, locale: BookLocale = "es") {
   return `/libros/${locale === "en" ? "en/" : ""}${book.slug}/`;
 }
 
-const verifiedShareLinks: Partial<Record<string, Partial<Record<MarketCode, string>>>> = {
+// Exact original Excel workbook destinations (112 rows), without any affiliate tag.
+// The manual marketplace selection is the sole authority for an outbound link.
+const workbookLinks: Readonly<Record<string, Readonly<Partial<Record<MarketCode, string>>>>> = {
+  "viaja-a-maracaibo": {
+    "US": "https://www.amazon.com/dp/B0HTTW17H2",
+    "ES": "https://www.amazon.es/dp/B0HTTW17H2",
+    "IT": "https://www.amazon.it/dp/B0HTTW17H2",
+    "DE": "https://www.amazon.de/dp/B0HTTW17H2",
+    "GB": "https://www.amazon.co.uk/dp/B0HTTW17H2",
+    "FR": "https://www.amazon.fr/dp/B0HTTW17H2",
+    "CA": "https://www.amazon.ca/dp/B0HTTW17H2",
+    "AU": "https://www.amazon.com.au/dp/B0HTTW17H2",
+    "BE": "https://www.amazon.com.be/dp/B0HTTW17H2",
+    "IE": "https://www.amazon.ie/dp/B0HTTW17H2",
+    "JP": "https://www.amazon.co.jp/dp/B0HTTW17H2",
+    "NL": "https://www.amazon.nl/dp/B0HTTW17H2",
+    "PL": "https://www.amazon.pl/dp/B0HTTW17H2",
+    "SE": "https://www.amazon.se/dp/B0HTTW17H2"
+  },
   "viaja-a-caracas": {
-    GB: "https://www.amazon.co.uk/dp/B0HTCP5FG5/ref=cm_sw_em_r_mt_dp_7Q2EJJV6NY04A0RYTSWN",
+    "US": "https://www.amazon.com/dp/B0HTCP5FG5",
+    "ES": "https://www.amazon.es/dp/B0HTCP5FG5",
+    "IT": "https://www.amazon.it/dp/B0HTCP5FG5",
+    "DE": "https://www.amazon.de/dp/B0HTCP5FG5",
+    "GB": "https://www.amazon.co.uk/dp/B0HTCP5FG5/ref=cm_sw_em_r_mt_dp_7Q2EJJV6NY04A0RYTSWN",
+    "FR": "https://www.amazon.fr/dp/B0HTCP5FG5",
+    "CA": "https://www.amazon.ca/dp/B0HTCP5FG5",
+    "AU": "https://www.amazon.com.au/dp/B0HTCP5FG5",
+    "BE": "https://www.amazon.com.be/dp/B0HTCP5FG5",
+    "IE": "https://www.amazon.ie/dp/B0HTCP5FG5",
+    "JP": "https://www.amazon.co.jp/dp/B0HTCP5FG5",
+    "NL": "https://www.amazon.nl/dp/B0HTCP5FG5",
+    "PL": "https://www.amazon.pl/dp/B0HTCP5FG5",
+    "SE": "https://www.amazon.se/dp/B0HTCP5FG5"
+  },
+  "viaja-a-barquisimeto": {
+    "US": "https://www.amazon.com/dp/B0HTGT4FFP",
+    "ES": "https://www.amazon.es/dp/B0HTGT4FFP",
+    "IT": "https://www.amazon.it/dp/B0HTGT4FFP",
+    "DE": "https://www.amazon.de/dp/B0HTGT4FFP",
+    "GB": "https://www.amazon.co.uk/dp/B0HTGT4FFP",
+    "FR": "https://www.amazon.fr/dp/B0HTGT4FFP",
+    "CA": "https://www.amazon.ca/dp/B0HTGT4FFP",
+    "AU": "https://www.amazon.com.au/dp/B0HTGT4FFP",
+    "BE": "https://www.amazon.com.be/dp/B0HTGT4FFP",
+    "IE": "https://www.amazon.ie/dp/B0HTGT4FFP",
+    "JP": "https://www.amazon.co.jp/dp/B0HTGT4FFP",
+    "NL": "https://www.amazon.nl/dp/B0HTGT4FFP",
+    "PL": "https://www.amazon.pl/dp/B0HTGT4FFP",
+    "SE": "https://www.amazon.se/dp/B0HTGT4FFP"
+  },
+  "viaja-a-merida": {
+    "US": "https://www.amazon.com/dp/B0HVXYCF7H",
+    "ES": "https://www.amazon.es/dp/B0HVXYCF7H",
+    "IT": "https://www.amazon.it/dp/B0HVXYCF7H",
+    "DE": "https://www.amazon.de/dp/B0HVXYCF7H",
+    "GB": "https://www.amazon.co.uk/dp/B0HVXYCF7H",
+    "FR": "https://www.amazon.fr/dp/B0HVXYCF7H",
+    "CA": "https://www.amazon.ca/dp/B0HVXYCF7H",
+    "AU": "https://www.amazon.com.au/dp/B0HVXYCF7H",
+    "BE": "https://www.amazon.com.be/dp/B0HVXYCF7H",
+    "IE": "https://www.amazon.ie/dp/B0HVXYCF7H",
+    "JP": "https://www.amazon.co.jp/dp/B0HVXYCF7H",
+    "NL": "https://www.amazon.nl/dp/B0HVXYCF7H",
+    "PL": "https://www.amazon.pl/dp/B0HVXYCF7H",
+    "SE": "https://www.amazon.se/dp/B0HVXYCF7H"
+  },
+  "abc-de-los-estados-de-venezuela": {
+    "US": "https://www.amazon.com/dp/B0HV2G4XBR",
+    "ES": "https://www.amazon.es/dp/B0HV2G4XBR",
+    "IT": "https://www.amazon.it/dp/B0HV2G4XBR",
+    "DE": "https://www.amazon.de/dp/B0HV2G4XBR",
+    "GB": "https://www.amazon.co.uk/dp/B0HV2G4XBR",
+    "FR": "https://www.amazon.fr/dp/B0HV2G4XBR",
+    "CA": "https://www.amazon.ca/dp/B0HV2G4XBR",
+    "AU": "https://www.amazon.com.au/dp/B0HV2G4XBR",
+    "BE": "https://www.amazon.com.be/dp/B0HV2G4XBR",
+    "IE": "https://www.amazon.ie/dp/B0HV2G4XBR",
+    "JP": "https://www.amazon.co.jp/dp/B0HV2G4XBR",
+    "NL": "https://www.amazon.nl/dp/B0HV2G4XBR",
+    "PL": "https://www.amazon.pl/dp/B0HV2G4XBR",
+    "SE": "https://www.amazon.se/dp/B0HV2G4XBR"
   },
   "camino-a-belen": {
-    ES: "https://www.amazon.es/dp/B0HTQGBRM6/ref=cm_sw_em_r_mt_dp_A58NPKAAJD7DCGR2JC7M",
-    CA: "https://www.amazon.ca/dp/B0HTQGBRM6/ref=cm_sw_em_r_mt_dp_S8DSGMT6P6MGZC8HQRN2",
-    IE: "https://www.amazon.ie/dp/B0HTQGBRM6/ref=cm_sw_em_r_mt_dp_P7VCX0JVP8D0G289YED0",
-    SE: "https://www.amazon.se/dp/B0HTQGBRM6/ref=cm_sw_em_r_mt_dp_KRSVA1P13GJF3FAS9X81",
+    "US": "https://www.amazon.com/dp/B0HTQGBRM6",
+    "ES": "https://www.amazon.es/dp/B0HTQGBRM6/ref=cm_sw_em_r_mt_dp_A58NPKAAJD7DCGR2JC7M",
+    "IT": "https://www.amazon.it/dp/B0HTQGBRM6",
+    "DE": "https://www.amazon.de/dp/B0HTQGBRM6",
+    "GB": "https://www.amazon.co.uk/dp/B0HTQGBRM6",
+    "FR": "https://www.amazon.fr/dp/B0HTQGBRM6",
+    "CA": "https://www.amazon.ca/dp/B0HTQGBRM6/ref=cm_sw_em_r_mt_dp_S8DSGMT6P6MGZC8HQRN2",
+    "AU": "https://www.amazon.com.au/dp/B0HTQGBRM6",
+    "BE": "https://www.amazon.com.be/dp/B0HTQGBRM6",
+    "IE": "https://www.amazon.ie/dp/B0HTQGBRM6/ref=cm_sw_em_r_mt_dp_P7VCX0JVP8D0G289YED0",
+    "JP": "https://www.amazon.co.jp/dp/B0HTQGBRM6",
+    "NL": "https://www.amazon.nl/dp/B0HTQGBRM6",
+    "PL": "https://www.amazon.pl/dp/B0HTQGBRM6",
+    "SE": "https://www.amazon.se/dp/B0HTQGBRM6/ref=cm_sw_em_r_mt_dp_KRSVA1P13GJF3FAS9X81"
   },
-};
-
-// Tracking IDs confirmed through Amazon's own marketplace tools. Keep unverified
-// marketplaces untagged rather than guessing a local Associates ID.
-const affiliateTags: Partial<Record<MarketCode, string>> = {
-  US: "bygreddysmart-20",
-  ES: "bygreddysmart-20",
-  GB: "bygreddysmart-20",
-  DE: "bygreddysmart-20",
-  FR: "bygreddysmart-20",
-  IT: "bygreddysmart-20",
-  CA: "bygreddysmart-20",
-  NL: "bygreddysmart-20",
+  "navidad-venezolana-recetas-para-colorear": {
+    "US": "https://www.amazon.com/dp/B0HV2KG4CT",
+    "ES": "https://www.amazon.es/dp/B0HV2KG4CT",
+    "IT": "https://www.amazon.it/dp/B0HV2KG4CT",
+    "DE": "https://www.amazon.de/dp/B0HV2KG4CT",
+    "GB": "https://www.amazon.co.uk/dp/B0HV2KG4CT",
+    "FR": "https://www.amazon.fr/dp/B0HV2KG4CT",
+    "CA": "https://www.amazon.ca/dp/B0HV2KG4CT",
+    "AU": "https://www.amazon.com.au/dp/B0HV2KG4CT",
+    "BE": "https://www.amazon.com.be/dp/B0HV2KG4CT",
+    "IE": "https://www.amazon.ie/dp/B0HV2KG4CT",
+    "JP": "https://www.amazon.co.jp/dp/B0HV2KG4CT",
+    "NL": "https://www.amazon.nl/dp/B0HV2KG4CT",
+    "PL": "https://www.amazon.pl/dp/B0HV2KG4CT",
+    "SE": "https://www.amazon.se/dp/B0HV2KG4CT"
+  },
+  "cozy-venezuelan-christmas": {
+    "US": "https://www.amazon.com/dp/B0HVY1GDF1",
+    "ES": "https://www.amazon.es/dp/B0HVY1GDF1",
+    "IT": "https://www.amazon.it/dp/B0HVY1GDF1",
+    "DE": "https://www.amazon.de/dp/B0HVY1GDF1",
+    "GB": "https://www.amazon.co.uk/dp/B0HVY1GDF1",
+    "FR": "https://www.amazon.fr/dp/B0HVY1GDF1",
+    "CA": "https://www.amazon.ca/dp/B0HVY1GDF1",
+    "AU": "https://www.amazon.com.au/dp/B0HVY1GDF1",
+    "BE": "https://www.amazon.com.be/dp/B0HVY1GDF1",
+    "IE": "https://www.amazon.ie/dp/B0HVY1GDF1",
+    "JP": "https://www.amazon.co.jp/dp/B0HVY1GDF1",
+    "NL": "https://www.amazon.nl/dp/B0HVY1GDF1",
+    "PL": "https://www.amazon.pl/dp/B0HVY1GDF1",
+    "SE": "https://www.amazon.se/dp/B0HVY1GDF1"
+  }
 };
 
 export function getBookLink(book: Book, country: MarketCode) {
   const market = markets[country];
-  const direct = book.markets.includes(country);
-  const base = `https://www.${market.domain}`;
-  if (direct) {
-    const original = verifiedShareLinks[book.slug]?.[country] ?? `${base}/dp/${book.asin}`;
-    const tag = affiliateTags[country];
-    if (!tag) return { direct, label: market.label, url: original, affiliate: false };
-    const url = new URL(original);
-    url.searchParams.set("tag", tag);
-    return { direct, label: market.label, url: url.toString(), affiliate: true };
-  }
-  return { direct, label: `Buscar en ${market.label}`, url: `${base}/s?k=${encodeURIComponent(book.asin)}`, affiliate: false };
+  const url = workbookLinks[book.slug]?.[country] ?? "";
+  const direct = book.markets.includes(country) && Boolean(url);
+  return { direct, label: market.label, url: direct ? url : "", affiliate: false };
 }
 
 export function getBrowserMarket(locale: string): MarketCode | null {

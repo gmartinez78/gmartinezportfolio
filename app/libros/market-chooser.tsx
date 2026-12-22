@@ -43,17 +43,6 @@ export function MarketChooser({ book }: { book: Book }) {
           </ul>
         </details>
       )}
-      {otherMarkets.some((country) => !book.markets.includes(country)) && (
-        <details className={styles.marketGroup}>
-          <summary>Buscar este libro en otros países</summary>
-          <p>Estos enlaces buscan la edición por su código de Amazon. No confirman una ficha ni disponibilidad en ese país.</p>
-          <ul className={styles.marketList}>
-            {otherMarkets.filter((country) => !book.markets.includes(country)).map(
-              (country) => <li key={country}>{marketLink(country)}</li>,
-            )}
-          </ul>
-        </details>
-      )}
     </section>
   );
 }
