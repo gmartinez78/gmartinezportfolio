@@ -80,3 +80,5 @@
 .accordions summary{min-height:44px;padding-right:16px}
 @media(forced-colors:active){.countryRow select{appearance:auto;background-image:none}}
 .amazonText{font-size:13px;font-weight:600;line-height:1.35}
+
+.paidLinkNote{font-size:12px;line-height:1.5;color:#555;margin:8px 0 0}

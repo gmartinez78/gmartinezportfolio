@@ -26,11 +26,11 @@ function BookCardActions({ book, locale }: { book: Book; locale: BookLocale }) {
       <select className={styles.cardCountry} id={`country-${book.slug}`} value={country} onChange={event => setCountry(event.target.value as MarketCode)}>
         {directMarkets.map(code => <option key={code} value={code}>{marketName(code,locale)}</option>)}
       </select>
-      {link.direct && <a className={styles.amazonBuy} href={link.url} target="_blank" rel={link.affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer"} aria-label={`${en ? "Buy on Amazon " + marketName(country,locale) : "Comprar en " + link.label}: ${book.title}`}>
+      {link.direct && <a className={styles.amazonBuy} href={link.url} target="_blank" rel={link.affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer"} aria-label={`${en ? "Buy on Amazon " + marketName(country,locale) : "Comprar en " + link.label}: ${book.title}`} aria-describedby={link.affiliate ? `paid-link-${book.slug}` : undefined}>
         <span>{en ? "Buy on Amazon" : "Comprar en Amazon"}</span>
         <AmazonAvailability light decorative locale={locale} />
       </a>}
-      <p className={styles.cardAffiliateNote}>{link.affiliate ? (en ? "Affiliate link: I may earn a commission." : "Enlace de afiliado: puedo recibir una comisión.") : (en ? "Check price and availability on Amazon." : "El precio y la disponibilidad se consultan en Amazon.")}</p>
+      {link.affiliate && <p id={`paid-link-${book.slug}`} className={styles.cardAffiliateNote}>{en ? "Paid link" : "Enlace remunerado"}</p>}
     </div>
   );
 }
