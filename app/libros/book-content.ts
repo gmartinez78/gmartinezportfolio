@@ -42,7 +42,7 @@ export function getBookContent(book: Book) {
   return bookContent[book.cover];
 }
 
-// Full-resolution, approved front-cover artwork for the product pages only.
+// Full-resolution, approved front-cover artwork for the storefront and product pages.
 export function getDetailCover(book: Book) {
   return `/images/libros/details/covers/${book.cover}.webp`;
 }

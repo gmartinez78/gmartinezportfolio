@@ -6,6 +6,7 @@ import Link from "next/link";
 import { books, bookPath, getBookLink, markets, primaryMarkets, type MarketCode, type Book } from "./books";
 import styles from "./page.module.css";
 import { bookImageProtection, AmazonAvailability } from "./book-detail";
+import { getDetailCover } from "./book-content";
 
 const marketCodes = Object.keys(markets) as MarketCode[];
 const collections = [
@@ -25,8 +26,8 @@ function BookCardActions({ book }: { book: Book }) {
         {directMarkets.map(code => <option key={code} value={code}>{markets[code].label.replace(/^Amazon /, "")}</option>)}
       </select>
       {link.direct && <a className={styles.amazonBuy} href={link.url} target="_blank" rel={link.affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer"} aria-label={`Comprar en ${link.label}: ${book.title}`}>
-        <AmazonAvailability light decorative />
         <span>Comprar en Amazon</span>
+        <AmazonAvailability light decorative />
       </a>}
       <p className={styles.cardAffiliateNote}>{link.affiliate ? "Enlace de afiliado: puedo recibir una comisión." : "El precio y la disponibilidad se consultan en Amazon."}</p>
     </div>
@@ -49,7 +50,7 @@ export function Catalog() {
                 <li key={book.asin} className={styles.storeCard}>
                   <Link href={bookPath(book)} className={styles.storeCardTitle}>
                     <div className={styles.storeCover}>
-                      <Image {...bookImageProtection} unoptimized fill sizes="(max-width: 700px) 46vw, (max-width: 1000px) 28vw, 320px" src={`/images/libros/${book.cover}.webp`} alt={`Portada de ${book.title}`} />
+                      <Image {...bookImageProtection} unoptimized fill sizes="(max-width: 700px) 46vw, (max-width: 1000px) 28vw, 320px" src={getDetailCover(book)} alt={`Portada de ${book.title}`} />
                     </div>
                     <h3 lang={book.language}>{book.title}</h3>
                   </Link>

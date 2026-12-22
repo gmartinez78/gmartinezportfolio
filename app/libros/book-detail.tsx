@@ -52,7 +52,7 @@ export function BookPurchase({ book }: { book: Book }) {
       <div className={styles.buy}>
         {primaryMarkets.map(code => {
           const link = getBookLink(book, code);
-          return link.direct && <a key={code} className={`${styles.button} ${code === "US" ? styles.usa : styles.spain}`} href={link.url} target="_blank" rel={link.affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer"}><AmazonAvailability light={code === "US"} decorative /><span>Comprar en {link.label}</span></a>;
+          return link.direct && <a key={code} className={`${styles.button} ${code === "US" ? styles.usa : styles.spain}`} href={link.url} target="_blank" rel={link.affiliate ? "sponsored noopener noreferrer" : "noopener noreferrer"}><span>Comprar en {link.label}</span><AmazonAvailability light={code === "US"} decorative /></a>;
         })}
       </div>
       <label className={styles.countryLabel} htmlFor="book-country">¿Estás en otro país?</label>
