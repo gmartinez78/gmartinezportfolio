@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CustomSoftwareArticle, softwareArticleMetadata } from "@/components/blog/custom-software-article";
-import { SOFTWARE_ARTICLE_PATH } from "@/lib/custom-software-article";
+import { SOFTWARE_ARTICLE_PATHS } from "@/lib/custom-software-article-route";
 import { notFound } from "next/navigation";
 import PortfolioPage from "@/portfolio-page";
 import ProjectsPage from "@/app/projects/page";
@@ -64,7 +64,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { segments = [] } = await params;
   const path = `/${segments.join("/")}`;
   if (!spanishEnabled || !spanishPaths.has(path)) return { robots: { index: false, follow: false } };
-  if (path === SOFTWARE_ARTICLE_PATH) return softwareArticleMetadata("es", !spanishLaunch);
+  if (SOFTWARE_ARTICLE_PATHS.includes(path)) return softwareArticleMetadata("es", !spanishLaunch, segments[1]);
   const study = studies.find((item) => item.slug === segments.at(-1));
   const esPath = localizedPath(path, "es");
   const meta = buildMetadata({
@@ -84,7 +84,7 @@ export default async function SpanishPage({ params }: Props) {
   const { segments = [] } = await params;
   const path = `/${segments.join("/")}`;
   if (!spanishEnabled || !spanishPaths.has(path)) notFound();
-  if (path === SOFTWARE_ARTICLE_PATH) return <CustomSoftwareArticle locale="es" />;
+  if (SOFTWARE_ARTICLE_PATHS.includes(path)) return <CustomSoftwareArticle locale="es" slug={segments[1]} />;
   const View = pages[path as keyof typeof pages];
   if (View) return <View />;
   if (segments[0] === "projects" && segments[1]) return <ProjectCaseStudyPageClient slug={segments[1]} />;

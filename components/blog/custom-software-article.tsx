@@ -5,24 +5,26 @@ import { SiteFooter } from "@/components/site-footer";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { withBasePath } from "@/lib/site";
 import { buildMetadata, getAbsoluteUrl, getArticleSchema, getBreadcrumbSchema } from "@/lib/seo";
-import { softwareArticle, SOFTWARE_ARTICLE_DATE, SOFTWARE_ARTICLE_IMAGE, SOFTWARE_ARTICLE_PATH, type ArticleLocale } from "@/lib/custom-software-article";
+import { SOFTWARE_ARTICLE_DATE, SOFTWARE_ARTICLE_SLUG, type ArticleLocale } from "@/lib/custom-software-article";
+import { getSoftwareArticle } from "@/lib/software-articles";
 
-export function softwareArticlePath(locale: ArticleLocale) {
-  return (locale === "es" ? "/es" : "") + SOFTWARE_ARTICLE_PATH + "/";
+export function softwareArticlePath(locale: ArticleLocale, slug = SOFTWARE_ARTICLE_SLUG) {
+  return (locale === "es" ? "/es" : "") + "/blog/" + slug + "/";
 }
 
-export function softwareArticleMetadata(locale: ArticleLocale, noIndex = false): Metadata {
-  const copy = softwareArticle[locale];
-  const path = softwareArticlePath(locale);
+export function softwareArticleMetadata(locale: ArticleLocale, noIndex = false, slug = SOFTWARE_ARTICLE_SLUG): Metadata {
+  const article = getSoftwareArticle(slug);
+  const copy = article.copy[locale];
+  const path = softwareArticlePath(locale, slug);
   const metadata = buildMetadata({
     title: copy.title + " | Greddys Martinez",
     description: copy.description,
     path,
-    image: SOFTWARE_ARTICLE_IMAGE,
+    image: article.image,
     imageAlt: copy.coverAlt,
     type: "article",
     publishedTime: SOFTWARE_ARTICLE_DATE + "T12:00:00.000Z",
-    keywords: locale === "es" ? ["desarrollo de software a medida en Fuengirola","diseño de producto","desarrollo web en Málaga"] : ["custom software development in Fuengirola","product design","web development in Málaga"],
+    keywords: article.keywords[locale],
     noIndex,
   });
   return {
@@ -30,24 +32,25 @@ export function softwareArticleMetadata(locale: ArticleLocale, noIndex = false):
     alternates: {
       canonical: getAbsoluteUrl(path),
       languages: noIndex ? undefined : {
-        en: getAbsoluteUrl(softwareArticlePath("en")),
-        es: getAbsoluteUrl(softwareArticlePath("es")),
-        "x-default": getAbsoluteUrl(softwareArticlePath("en")),
+        en: getAbsoluteUrl(softwareArticlePath("en", slug)),
+        es: getAbsoluteUrl(softwareArticlePath("es", slug)),
+        "x-default": getAbsoluteUrl(softwareArticlePath("en", slug)),
       },
     },
     openGraph: { ...metadata.openGraph, locale: locale === "es" ? "es_ES" : "en_US" },
   };
 }
 
-export function CustomSoftwareArticle({locale}: {locale: ArticleLocale}) {
-  const copy = softwareArticle[locale];
+export function CustomSoftwareArticle({locale, slug = SOFTWARE_ARTICLE_SLUG}: {locale: ArticleLocale; slug?: string}) {
+  const article = getSoftwareArticle(slug);
+  const copy = article.copy[locale];
   const en = locale === "en";
   const home = en ? "/" : "/es/";
   const contact = en ? "/contact/" : "/es/contact/";
   const projects = en ? "/projects/" : "/es/projects/";
-  const path = softwareArticlePath(locale);
+  const path = softwareArticlePath(locale, slug);
   const articleSchema = {
-    ...getArticleSchema({ title: copy.title, description: copy.description, path, image: SOFTWARE_ARTICLE_IMAGE, datePublished: SOFTWARE_ARTICLE_DATE + "T12:00:00.000Z" }),
+    ...getArticleSchema({ title: copy.title, description: copy.description, path, image: article.image, datePublished: SOFTWARE_ARTICLE_DATE + "T12:00:00.000Z" }),
     inLanguage: locale,
   };
   const breadcrumbs = getBreadcrumbSchema([{name: copy.home, path:home},{name:copy.blog,path:"/blog/"},{name:copy.title,path}]);
@@ -78,8 +81,8 @@ export function CustomSoftwareArticle({locale}: {locale: ArticleLocale}) {
             <p className="mt-8 max-w-[760px] text-xl leading-8 text-[#5c5960]">{copy.intro}</p>
           </div>
           <figure className="mx-auto mt-12 max-w-[848px]">
-            <img src={withBasePath(SOFTWARE_ARTICLE_IMAGE)} alt={copy.coverAlt} width={1752} height={898} fetchPriority="high" className="h-auto w-full rounded-[18px]" />
-            <figcaption className="mt-2 text-sm leading-6 text-[#5c5960]">{en ? "Protecta: a bilingual brand and website I researched, designed and developed." : "Protecta: una marca y una web bilingüe que investigué, diseñé y desarrollé."}</figcaption>
+            <img src={withBasePath(article.image)} alt={copy.coverAlt} width={article.width} height={article.height} fetchPriority="high" className="h-auto w-full rounded-[18px]" />
+            <figcaption className="mt-2 text-sm leading-6 text-[#5c5960]">{article.caption[locale]}</figcaption>
           </figure>
           <div className="mx-auto mt-14 max-w-[720px] space-y-12">
             {copy.sections.map(section=>(

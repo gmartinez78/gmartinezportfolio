@@ -1,0 +1,314 @@
+[
+  {
+    "slug": "independent-design-engineer-vs-software-agency",
+    "image": "/images/projects/protecta/hero-banner.png",
+    "en": {
+      "title": "Independent Design Engineer or Software Agency: Which Is Right for Your Project?",
+      "description": "Compare an independent design engineer and a software development agency through project ownership, collaboration, delivery, and long-term maintenance.",
+      "intro": "When a business needs a new digital product, the first decision is often who should build it. Do you need an entire software company, or someone who can take your idea from research and design to working software? As a senior product designer and design engineer, I believe the answer depends less on the size of the provider and more on the work you actually need.",
+      "coverAlt": "Protecta website showcasing its bilingual digital experience and visual identity.",
+      "caption": "Protecta is an example of my end-to-end work connecting research, product design, code and delivery.",
+      "sections": [
+        {
+          "heading": "Start with the scope, not the team size",
+          "paragraphs": [
+            "A software agency can be the right fit if the project requires multiple specialists working simultaneously, complex infrastructure, or ongoing operational coverage. An independent design engineer can be a good option for a focused product, a website, an MVP, or improvements to an existing experience.",
+            "I would start by defining what success looks like, which technical dependencies already exist and who will support the product once it is live. That gives us a clearer picture of what skills are actually necessary."
+          ]
+        },
+        {
+          "heading": "Reduce the gaps between design and development",
+          "paragraphs": [
+            "My approach brings design decisions and implementation closer together. Instead of handing every decision through separate teams, I consider usability, accessibility, responsive behaviour, reusable components and technical feasibility while designing. I can then build, test and refine the experience within the agreed scope.",
+            "This is not about replacing every engineering discipline. It is about keeping the product's intent visible as it moves from an initial idea into software."
+          ],
+          "examples": [{"title":"Protecta","url":"/projects/protecta/","body":"A bilingual brand and website that I researched, designed, developed and deployed, with reusable components and accessibility checks."}]
+        },
+        {
+          "heading": "Compare proposals on the same terms",
+          "paragraphs": [
+            "Ask each provider to explain what is included, what is excluded and what they need from you. Look at how they plan to validate important decisions, how they handle changes and what documentation you will receive.",
+            "A smaller team is not automatically cheaper, just as a larger team is not automatically better. A proposal that explains the work clearly gives you a more useful basis for comparison than the hourly rate alone."
+          ]
+        },
+        {
+          "heading": "Think beyond launch",
+          "paragraphs": [
+            "A good product should remain understandable and maintainable after it ships. I value reusable components, straightforward documentation and decisions that another person can follow. If you are considering an independent partner, I would be happy to discuss what your project requires and where additional expertise might be useful."
+          ]
+        }
+      ]
+    },
+    "es": {
+      "title": "Profesional independiente de diseño e ingeniería o agencia de software: ¿qué conviene a tu proyecto?",
+      "description": "Compara una profesional independiente de diseño e ingeniería y una agencia de desarrollo según la responsabilidad, la colaboración, la entrega y el mantenimiento del proyecto.",
+      "intro": "Cuando una empresa necesita un nuevo producto digital, la primera decisión suele ser quién lo va a construir. ¿Necesitas una empresa de software completa o una persona que pueda llevar tu idea desde la investigación y el diseño hasta un producto funcional? Como diseñadora sénior de producto con experiencia en desarrollo, creo que la respuesta depende menos del tamaño del proveedor y más del trabajo que realmente necesitas.",
+      "coverAlt": "Sitio web de Protecta con su experiencia digital bilingüe e identidad visual.",
+      "caption": "Protecta es un ejemplo de mi trabajo integral, que conecta la investigación, el diseño de producto, el código y la puesta en producción.",
+      "sections": [
+        {
+          "heading": "Empieza por el alcance, no por el tamaño del equipo",
+          "paragraphs": [
+            "Una agencia de software puede ser la opción adecuada si el proyecto requiere varios especialistas trabajando en paralelo, una infraestructura compleja o un servicio operativo continuo. Una profesional independiente que combine diseño y desarrollo puede ser una buena opción para un producto acotado, una web, un producto mínimo viable o mejoras de una experiencia existente.",
+            "Yo empezaría por definir qué significa tener éxito, qué dependencias técnicas existen y quién dará soporte al producto una vez publicado. Así podemos entender mejor qué conocimientos son realmente necesarios."
+          ]
+        },
+        {
+          "heading": "Reduce la distancia entre diseño y desarrollo",
+          "paragraphs": [
+            "Mi enfoque acerca las decisiones de diseño a su implementación. En lugar de trasladar cada decisión a equipos separados, considero la usabilidad, la accesibilidad, el comportamiento en distintos dispositivos, los componentes reutilizables y la viabilidad técnica mientras diseño. Después puedo desarrollar, probar y mejorar la experiencia dentro del alcance acordado.",
+            "No se trata de sustituir todas las especialidades de ingeniería. Se trata de conservar la intención del producto mientras una idea se convierte en software."
+          ],
+          "examples": [{"title":"Protecta","url":"/es/projects/protecta/","body":"Una marca y web bilingüe que investigué, diseñé, desarrollé y publiqué, con componentes reutilizables y revisiones de accesibilidad."}]
+        },
+        {
+          "heading": "Compara propuestas en igualdad de condiciones",
+          "paragraphs": [
+            "Pide a cada proveedor que explique qué incluye, qué queda fuera y qué necesita de ti. Fíjate en cómo piensa validar las decisiones importantes, gestionar los cambios y documentar el resultado.",
+            "Un equipo pequeño no es necesariamente más económico, del mismo modo que uno grande no es necesariamente mejor. Una propuesta que explica el trabajo con claridad te permite comparar mucho mejor que una tarifa por hora aislada."
+          ]
+        },
+        {
+          "heading": "Piensa más allá del lanzamiento",
+          "paragraphs": [
+            "Un buen producto debe seguir siendo comprensible y fácil de mantener después de publicarse. Valoro los componentes reutilizables, la documentación clara y las decisiones que otra persona pueda entender. Si estás considerando trabajar con una profesional independiente, podemos hablar de lo que requiere tu proyecto y de dónde podría hacer falta experiencia adicional."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "how-to-choose-a-software-developer-costa-del-sol",
+    "image": "/images/projects/flock-accessibility-system/hero/flock-hero.png",
+    "en": {
+      "title": "How to Choose a Software Developer on the Costa del Sol",
+      "description": "A practical checklist for choosing a software development partner in Fuengirola, Málaga and the Costa del Sol, from defining requirements to evaluating accessibility and delivery.",
+      "intro": "Whether you run a local business in Fuengirola or a company serving customers across the Costa del Sol, choosing a software developer can feel difficult if you do not have a technical background. I am based in Fuengirola and have worked on digital products for international teams. These are the questions I would ask before choosing someone to build a website or application.",
+      "coverAlt": "Flock digital product and reusable accessibility design system components.",
+      "caption": "My work on Flock connects accessible interaction patterns, reusable components and documentation.",
+      "sections": [
+        {
+          "heading": "Can they understand the business problem?",
+          "paragraphs": [
+            "Before discussing technologies, explain what you want to improve. Are customers abandoning a form? Is your team managing repetitive tasks manually? Are you trying to launch a new service online? A good development conversation starts by understanding those problems and the people affected by them.",
+            "I use research and product thinking to clarify requirements before implementation. This helps separate the essential features from ideas that can wait."
+          ]
+        },
+        {
+          "heading": "Can they demonstrate how they make decisions?",
+          "paragraphs": [
+            "Look for a portfolio that explains the process as well as the final screens. Ask how the person handled constraints, tested ideas, and adapted a product when the initial solution did not work. A portfolio should give you an opportunity to discuss those choices, not just admire a polished image."
+          ],
+          "examples": [{"title":"Flock accessibility and design system","url":"/projects/flock-accessibility-system/","body":"I worked on accessibility auditing, reusable interaction patterns, components and documentation, connecting the design system to practical implementation."}]
+        },
+        {
+          "heading": "Will the experience work for your audience?",
+          "paragraphs": [
+            "Businesses on the Costa del Sol can serve people in different languages, on different devices and with different accessibility needs. Ask how navigation, forms, mobile layouts and language versions will be tested. If you need an English and Spanish website, both versions should feel like complete experiences rather than one being an afterthought.",
+            "For me, accessibility is part of product quality, not a cosmetic improvement made at the end."
+          ]
+        },
+        {
+          "heading": "What happens during and after development?",
+          "paragraphs": [
+            "Agree on milestones, decision-making responsibilities, access to the code and the support expected after launch. Ask how you will review progress and how changes in scope will be handled. This can help avoid surprises and keep each conversation focused on the outcome.",
+            "You do not need to know which framework to choose before you get in touch with a developer. Start with your goal, budget, constraints and any existing product. I can help translate those needs into a realistic technical and design scope."
+          ]
+        }
+      ]
+    },
+    "es": {
+      "title": "Cómo elegir una empresa o profesional de desarrollo de software en la Costa del Sol",
+      "description": "Una guía práctica para elegir quién desarrolla tu software en Fuengirola, Málaga y la Costa del Sol, desde los requisitos hasta la accesibilidad y la entrega.",
+      "intro": "Ya sea que tengas un negocio local en Fuengirola o una empresa que atiende a clientes de toda la Costa del Sol, elegir quién desarrollará tu software puede resultar difícil si no tienes formación técnica. Vivo en Fuengirola y he trabajado en productos digitales para equipos internacionales. Estas son las preguntas que yo haría antes de contratar a alguien para construir una web o aplicación.",
+      "coverAlt": "Producto digital Flock y componentes reutilizables de su sistema de diseño accesible.",
+      "caption": "Mi trabajo en Flock conecta patrones de interacción accesibles, componentes reutilizables y documentación.",
+      "sections": [
+        {
+          "heading": "¿Comprende el problema de tu negocio?",
+          "paragraphs": [
+            "Antes de hablar de tecnologías, explica qué quieres mejorar. ¿Tus clientes abandonan un formulario? ¿Tu equipo realiza tareas repetitivas de forma manual? ¿Quieres lanzar un nuevo servicio en internet? Una buena conversación sobre desarrollo empieza por comprender esos problemas y a las personas a las que afectan.",
+            "Utilizo la investigación y el enfoque de producto para aclarar los requisitos antes de implementar. Esto ayuda a separar las funciones esenciales de las ideas que pueden esperar."
+          ]
+        },
+        {
+          "heading": "¿Puede demostrar cómo toma decisiones?",
+          "paragraphs": [
+            "Busca un portafolio que explique el proceso además de mostrar las pantallas finales. Pregunta cómo la persona abordó las limitaciones, probó sus ideas y adaptó un producto cuando la solución inicial no funcionó. El portafolio debería permitirte conversar sobre esas decisiones, no solo admirar una imagen bien diseñada."
+          ],
+          "examples": [{"title":"Accesibilidad y sistema de diseño de Flock","url":"/es/projects/flock-accessibility-system/","body":"Trabajé en auditorías de accesibilidad, patrones de interacción reutilizables, componentes y documentación, conectando el sistema de diseño con su implementación."}]
+        },
+        {
+          "heading": "¿La experiencia funcionará para tu público?",
+          "paragraphs": [
+            "Los negocios de la Costa del Sol pueden atender a personas de distintos idiomas, con diferentes dispositivos y necesidades de accesibilidad. Pregunta cómo se probarán la navegación, los formularios, las versiones móviles y los idiomas. Si necesitas una web en inglés y español, ambas versiones deben ofrecer una experiencia completa y bien cuidada.",
+            "Para mí, la accesibilidad forma parte de la calidad del producto, no es un cambio estético que se añade al final."
+          ]
+        },
+        {
+          "heading": "¿Qué sucede durante y después del desarrollo?",
+          "paragraphs": [
+            "Acuerda los hitos, quién tomará las decisiones, el acceso al código y el soporte previsto después del lanzamiento. Pregunta cómo vas a revisar los avances y cómo se gestionarán los cambios de alcance. Esto puede evitar sorpresas y mantener cada conversación enfocada en el resultado.",
+            "No necesitas saber qué framework debes elegir antes de contactar con una profesional de desarrollo. Empieza por tu objetivo, presupuesto, limitaciones y cualquier producto que ya tengas. Puedo ayudarte a convertir esas necesidades en un alcance técnico y de diseño realista."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "choosing-an-ai-software-development-partner-spain",
+    "image": "/images/projects/nayya-ai-benefits/hero/nayya-hero.png",
+    "en": {
+      "title": "Choosing an AI Software Development Partner in Spain",
+      "description": "What to look for in an AI product development partner: meaningful use cases, understandable recommendations, human control and measurable validation.",
+      "intro": "Adding artificial intelligence to a product is relatively easy to describe in a brief. Designing an experience in which people understand when to use AI, how to interpret its output and when not to rely on it is a different challenge. If you are looking for someone in Spain to help build an AI-powered product, I would encourage you to begin with a few questions about its purpose.",
+      "coverAlt": "Nayya AI benefits recommendation experience connected to Paychex Flex.",
+      "caption": "My Nayya integration work focused on creating a clearer, more trustworthy bridge to AI-powered benefits recommendations.",
+      "sections": [
+        {
+          "heading": "Where does AI actually add value?",
+          "paragraphs": [
+            "I start by identifying the decision or task that could become easier with AI. Sometimes the best solution is still a simpler interface, better information or predictable automation. AI can be useful when it helps someone navigate complexity, interpret information or explore options, but its value should be assessed in the context of the actual user journey."
+          ]
+        },
+        {
+          "heading": "Design for understanding, not just impressive outputs",
+          "paragraphs": [
+            "People need enough context to understand why AI is involved and what to do with the result. In a six-month project connecting Paychex Flex to Nayya Choose, one challenge was that employees needed to leave the familiar Paychex experience to reach an external benefits recommendation tool. I designed and tested a guided transition that explained where they were going and why."
+          ],
+          "examples": [{"title":"Nayya AI Benefits Integration","url":"/projects/nayya-ai-benefits/","body":"After launch, 67% of users who received recommendations that matched their needs enrolled in a plan. The case study explains the particular integration and the trust problem behind it."}]
+        },
+        {
+          "heading": "Make uncertainty and human control part of the design",
+          "paragraphs": [
+            "An AI system can produce incomplete or incorrect output. I consider the moments when a person needs to review information, recover from an error, ask for clarification or choose a different path. The more consequential the decision, the more carefully those interactions need to be designed.",
+            "I would also discuss data handling, evaluation criteria and technical limitations with the appropriate engineering and domain specialists. Product design alone is not a substitute for security, privacy or model evaluation."
+          ]
+        },
+        {
+          "heading": "Validate the problem before scaling the technology",
+          "paragraphs": [
+            "I use prototypes and testing to learn whether an AI feature genuinely makes a task easier. Choose a small set of outcomes to observe, such as task completion, confidence or the accuracy of a decision against a defined benchmark. The right measure will depend on the problem.",
+            "My approach combines AI product design experience with hands-on development. If you have an AI idea, we can explore where it fits, what should remain under human control and how to test the first version."
+          ]
+        }
+      ]
+    },
+    "es": {
+      "title": "Cómo elegir un colaborador para desarrollar software con inteligencia artificial en España",
+      "description": "Qué buscar en un colaborador de desarrollo de productos con IA: casos de uso relevantes, recomendaciones comprensibles, control humano y validación de resultados.",
+      "intro": "Añadir inteligencia artificial a un producto es relativamente fácil de describir en un documento de requisitos. Diseñar una experiencia en la que las personas comprendan cuándo utilizar la IA, cómo interpretar sus resultados y cuándo no depender de ella es otro desafío. Si buscas a alguien en España que te ayude a desarrollar un producto con IA, te recomiendo empezar con algunas preguntas sobre su propósito.",
+      "coverAlt": "Experiencia de recomendaciones de beneficios con IA de Nayya conectada a Paychex Flex.",
+      "caption": "Mi trabajo en la integración de Nayya se centró en crear una transición más clara y fiable hacia las recomendaciones de beneficios con IA.",
+      "sections": [
+        {
+          "heading": "¿Dónde aporta realmente valor la IA?",
+          "paragraphs": [
+            "Empiezo por identificar la decisión o tarea que podría resultar más fácil con inteligencia artificial. A veces, la mejor solución sigue siendo una interfaz más sencilla, una información más clara o una automatización predecible. La IA puede ser útil para comprender información compleja o explorar opciones, pero su valor debe evaluarse en el contexto del recorrido real del usuario."
+          ]
+        },
+        {
+          "heading": "Diseña para la comprensión, no solo para obtener resultados llamativos",
+          "paragraphs": [
+            "Las personas necesitan contexto suficiente para entender por qué interviene la IA y qué hacer con el resultado. En un proyecto de seis meses que conectaba Paychex Flex con Nayya Choose, uno de los desafíos era que los empleados debían salir del entorno familiar de Paychex y acceder a una herramienta externa de recomendaciones de beneficios. Diseñé y probé una transición guiada que explicaba adónde iban y por qué."
+          ],
+          "examples": [{"title":"Integración de beneficios con IA de Nayya","url":"/es/projects/nayya-ai-benefits/","body":"Después del lanzamiento, el 67 % de los usuarios que recibieron recomendaciones ajustadas a sus necesidades se inscribieron en un plan. El caso de estudio explica esa integración concreta y el problema de confianza que abordamos."}]
+        },
+        {
+          "heading": "Incorpora la incertidumbre y el control humano al diseño",
+          "paragraphs": [
+            "Un sistema de IA puede generar resultados incompletos o erróneos. Considero los momentos en los que una persona necesita revisar la información, recuperarse de un error, pedir una aclaración o elegir otro camino. Cuanto más importante es una decisión, más cuidado requieren esas interacciones.",
+            "También hablaría del tratamiento de datos, los criterios de evaluación y las limitaciones técnicas con los especialistas en ingeniería y en la materia. El diseño de producto por sí solo no sustituye la seguridad, la privacidad ni la evaluación del modelo."
+          ]
+        },
+        {
+          "heading": "Valida el problema antes de ampliar la tecnología",
+          "paragraphs": [
+            "Utilizo prototipos y pruebas para descubrir si una función de IA realmente facilita una tarea. Elige un pequeño conjunto de resultados que observar, como la finalización de tareas, la confianza o la precisión de una decisión con respecto a un criterio definido. La medida adecuada depende del problema.",
+            "Mi enfoque combina experiencia en diseño de productos con IA y desarrollo práctico. Si tienes una idea que incorpora inteligencia artificial, podemos explorar dónde encaja, qué debe permanecer bajo control humano y cómo probar una primera versión."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "how-to-evaluate-software-development-client-feedback",
+    "image": "/images/projects/benefits-enrollment/hero/benefits-hero.png",
+    "en": {
+      "title": "Beyond Five Stars: How to Evaluate a Software Developer's Work and Client Feedback",
+      "description": "Learn to assess software development providers through client feedback, case studies, measurable outcomes and evidence of collaboration rather than relying on ratings alone.",
+      "intro": "When choosing a development partner, a positive review is reassuring, but it rarely tells the whole story. What was the original problem? What changed? Was the work easy to maintain? How did the person collaborate with others? I have spent more than ten years designing digital products, and I believe the strongest evidence of good work combines clear outcomes with the people and decisions behind them.",
+      "coverAlt": "Paychex benefits and permissions product experience illustrating enterprise software design.",
+      "caption": "My work on Paychex included simplifying complex employee-benefits and administration workflows.",
+      "sections": [
+        {
+          "heading": "Read feedback for specific evidence",
+          "paragraphs": [
+            "A useful recommendation describes how someone works. Look for details about communication, problem-solving, adapting to changes, technical collaboration or delivering within constraints. Those details can help you decide whether a person's working style fits your team and the needs of your project.",
+            "A review is one person's experience, not a guarantee. I encourage potential clients to consider recommendations alongside actual work and a conversation about their own requirements."
+          ],
+          "evidence": {"prefix":"You can read recommendations from people I have worked with on","label":"my LinkedIn profile","url":"https://www.linkedin.com/in/greddysmartinez/"}
+        },
+        {
+          "heading": "Ask what the product improved",
+          "paragraphs": [
+            "A good case study explains what was happening before the work, what the team changed and what was observed afterwards. The metric should make sense for the problem. A workflow intended to save time, for example, should be evaluated differently from an experience intended to help someone understand a complex decision."
+          ],
+          "examples": [{"title":"Paychex role and permissions management","url":"/benefits/","body":"I helped turn a manual permissions workflow into centralized self-service, reducing processing time by 72%."}]
+        },
+        {
+          "heading": "Do not treat a past result as a promise",
+          "paragraphs": [
+            "A percentage without context can be misleading. I want people to understand the constraints, the scope of the change and how results were measured. Product outcomes also depend on more than design or development alone, including business decisions, engineering, operational processes and user behaviour.",
+            "A successful project is useful evidence of how a person approaches problems. It does not mean that your project will achieve the same numerical result."
+          ]
+        },
+        {
+          "heading": "Look for an ongoing way to evaluate quality",
+          "paragraphs": [
+            "Before starting, agree on what you want to learn or improve and what evidence will count as progress. For an early-stage product, that might be usability testing; for an existing tool, it might be task completion or reduced manual work. Accessibility checks, documentation and a reviewable implementation are also useful indicators.",
+            "When potential clients and I discuss a new project, I want us to define useful outcomes together. You can explore my case studies to see how I approach those decisions in practice."
+          ]
+        }
+      ]
+    },
+    "es": {
+      "title": "Más allá de las cinco estrellas: cómo evaluar el trabajo y las opiniones de clientes de un desarrollador de software",
+      "description": "Aprende a evaluar proveedores de desarrollo de software mediante opiniones de clientes, casos de estudio, resultados medibles y colaboración, sin depender solo de las valoraciones.",
+      "intro": "Al elegir con quién desarrollar software, una buena reseña da tranquilidad, pero rara vez cuenta toda la historia. ¿Cuál era el problema original? ¿Qué cambió? ¿Era fácil mantener el producto? ¿Cómo colaboró esa persona con los demás? Llevo más de diez años diseñando productos digitales y creo que la mejor evidencia de un buen trabajo combina resultados claros con las personas y decisiones que los hicieron posibles.",
+      "coverAlt": "Experiencia de gestión de beneficios y permisos de Paychex como ejemplo de diseño de software empresarial.",
+      "caption": "Mi trabajo en Paychex incluyó simplificar procesos complejos de beneficios para empleados y administración.",
+      "sections": [
+        {
+          "heading": "Busca información concreta en las opiniones",
+          "paragraphs": [
+            "Una recomendación útil describe cómo trabaja una persona. Busca detalles sobre la comunicación, la resolución de problemas, la adaptación a los cambios, la colaboración técnica o la capacidad de trabajar dentro de ciertas limitaciones. Eso puede ayudarte a valorar si su forma de trabajar encaja con tu equipo y con las necesidades de tu proyecto.",
+            "Una reseña refleja la experiencia de una persona, no es una garantía. Recomiendo a los posibles clientes considerar las opiniones junto con ejemplos de trabajo y una conversación sobre sus propias necesidades."
+          ],
+          "evidence": {"prefix":"Puedes leer recomendaciones de personas con las que he trabajado en","label":"mi perfil de LinkedIn","url":"https://www.linkedin.com/in/greddysmartinez/"}
+        },
+        {
+          "heading": "Pregunta qué mejoró con el producto",
+          "paragraphs": [
+            "Un buen caso de estudio explica qué ocurría antes, qué cambió el equipo y qué se observó después. La métrica debe tener sentido para el problema. Por ejemplo, un proceso diseñado para ahorrar tiempo necesita una evaluación distinta de una experiencia pensada para ayudar a comprender una decisión compleja."
+          ],
+          "examples": [{"title":"Gestión de roles y permisos de Paychex","url":"/es/benefits/","body":"Contribuí a transformar un proceso manual de permisos en un sistema centralizado de autoservicio, reduciendo el tiempo de gestión en un 72 %."}]
+        },
+        {
+          "heading": "No conviertas un resultado anterior en una promesa",
+          "paragraphs": [
+            "Un porcentaje sin contexto puede llevar a conclusiones erróneas. Quiero que las personas entiendan las limitaciones, el alcance del cambio y cómo se midieron los resultados. Los resultados de un producto también dependen de factores que van más allá del diseño o desarrollo, como las decisiones de negocio, la ingeniería, los procesos operativos y el comportamiento de los usuarios.",
+            "Un proyecto exitoso es una evidencia útil de cómo una persona aborda los problemas. No significa que tu proyecto vaya a obtener el mismo resultado numérico."
+          ]
+        },
+        {
+          "heading": "Define cómo evaluarás la calidad durante el proyecto",
+          "paragraphs": [
+            "Antes de empezar, acuerda qué quieres aprender o mejorar y qué evidencia considerarás un avance. En un producto nuevo, podrían ser pruebas de usabilidad; en una herramienta existente, podría ser la finalización de tareas o la reducción del trabajo manual. Las revisiones de accesibilidad, la documentación y una implementación que pueda revisarse también son indicadores útiles.",
+            "Cuando hablo de un nuevo proyecto con posibles clientes, quiero que definamos juntos qué resultados serían útiles. Puedes explorar mis casos de estudio para ver cómo abordo estas decisiones en la práctica."
+          ]
+        }
+      ]
+    }
+  }
+]

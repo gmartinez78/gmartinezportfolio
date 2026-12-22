@@ -4,8 +4,8 @@ export { SOFTWARE_ARTICLE_SLUG, SOFTWARE_ARTICLE_PATH } from "./custom-software-
 export const SOFTWARE_ARTICLE_DATE = "2026-12-22";
 export const SOFTWARE_ARTICLE_IMAGE = "/images/projects/protecta/hero-banner.png";
 export type ArticleLocale = "en" | "es";
-type Section = { heading: string; paragraphs: string[]; list?: string[]; examples?: { title: string; url: string; body: string }[]; evidence?: { prefix: string; label: string; url: string } };
-type ArticleCopy = {
+export type Section = { heading: string; paragraphs: string[]; list?: string[]; examples?: { title: string; url: string; body: string }[]; evidence?: { prefix: string; label: string; url: string } };
+export type ArticleCopy = {
   title: string; description: string; type: string; date: string; time: string; intro: string;
   sections: Section[]; ctaTitle: string; ctaBody: string; ctaButton: string; portfolioButton: string;
   home: string; blog: string; breadcrumb: string; byline: string; coverAlt: string;

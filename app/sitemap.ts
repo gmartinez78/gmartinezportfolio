@@ -2,7 +2,8 @@ import { books, bookPath } from "./libros/books";
 import type { MetadataRoute } from "next";
 import caseStudies from "@/content/case-studies.json";
 import type { CaseStudyRecord } from "@/lib/cms/types";
-import { SOFTWARE_ARTICLE_PATH, SOFTWARE_ARTICLE_DATE } from "@/lib/custom-software-article";
+import { SOFTWARE_ARTICLE_DATE } from "@/lib/custom-software-article";
+import { SOFTWARE_ARTICLE_PATHS } from "@/lib/custom-software-article-route";
 import { BLOG_POSTS } from "@/lib/blog-posts";
 import { getAbsoluteUrl, getCaseStudyPath, shouldIndexCaseStudy } from "@/lib/seo";
 
@@ -51,6 +52,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {es:"/libros/",en:"/libros/en/"},
     ...books.map(book=>({es:bookPath(book),en:bookPath(book,"en")})),
   ].flatMap(paths=>[paths.es,paths.en].map(path=>({url:getAbsoluteUrl(path),changeFrequency:"monthly" as const,priority:0.7,alternates:{languages:{es:getAbsoluteUrl(paths.es),en:getAbsoluteUrl(paths.en)}}})));
-  const softwareArticleEntry = {url:getAbsoluteUrl(SOFTWARE_ARTICLE_PATH+"/"),lastModified:new Date(SOFTWARE_ARTICLE_DATE+"T12:00:00.000Z"),changeFrequency:"monthly" as const,priority:0.7,alternates:{languages:{en:getAbsoluteUrl(SOFTWARE_ARTICLE_PATH+"/"),es:getAbsoluteUrl("/es"+SOFTWARE_ARTICLE_PATH+"/")}}};
-  return [...staticEntries, ...bookEntries, softwareArticleEntry, ...blogRoutes, ...caseStudyRoutes];
+  const softwareArticleEntries = SOFTWARE_ARTICLE_PATHS.map(path => ({url:getAbsoluteUrl(path+"/"),lastModified:new Date(SOFTWARE_ARTICLE_DATE+"T12:00:00.000Z"),changeFrequency:"monthly" as const,priority:0.7,alternates:{languages:{en:getAbsoluteUrl(path+"/"),es:getAbsoluteUrl("/es"+path+"/")}}}));
+  return [...staticEntries, ...bookEntries, ...softwareArticleEntries, ...blogRoutes, ...caseStudyRoutes];
 }

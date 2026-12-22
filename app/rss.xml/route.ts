@@ -1,4 +1,4 @@
-import { softwareArticleSummary } from "@/lib/custom-software-article";
+import { allSoftwareArticleSummaries } from "@/lib/software-articles";
 import { BLOG_POSTS } from "@/lib/blog-posts";
 import { getAbsoluteUrl, siteName } from "@/lib/seo";
 
@@ -14,7 +14,7 @@ function escapeXml(value: string) {
 }
 
 export function GET() {
-  const posts = [softwareArticleSummary, ...BLOG_POSTS.filter((post) => post.published)];
+  const posts = [...allSoftwareArticleSummaries, ...BLOG_POSTS.filter((post) => post.published)];
   const items = posts
     .map((post) => {
       const url = getAbsoluteUrl(`/blog/${post.slug}/`);
