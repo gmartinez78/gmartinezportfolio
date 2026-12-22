@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { books, bookPath } from "../books";
 import { BookGallery, BookPurchase, BookImage } from "../book-detail";
-import { getBookContent, getBookGallery } from "../book-content";
+import { getBookContent, getBookGallery, getDetailCover } from "../book-content";
 import { withBasePath } from "@/lib/site";
 import detailStyles from "../detail.module.css";
 import styles from "../page.module.css";
@@ -93,7 +93,7 @@ export default async function BookPage({ params }: PageProps) {
           <h2 id="related-title">También te pueden gustar</h2>
           <div className={detailStyles.relatedGrid}>
             {related.map(candidate => <Link key={candidate.slug} href={bookPath(candidate)} className={detailStyles.relatedCard}>
-              <div><BookImage src={withBasePath(`/images/libros/${candidate.cover}.webp`)} alt={`Portada de ${candidate.title}`} loading="lazy" /></div>
+              <div><BookImage src={withBasePath(getDetailCover(candidate))} alt={`Portada de ${candidate.title}`} loading="lazy" /></div>
               <h3 lang={candidate.language}>{candidate.title}</h3>
               <span>Libro para colorear</span>
             </Link>)}

@@ -42,11 +42,16 @@ export function getBookContent(book: Book) {
   return bookContent[book.cover];
 }
 
+// Full-resolution, approved front-cover artwork for the product pages only.
+export function getDetailCover(book: Book) {
+  return `/images/libros/details/covers/${book.cover}.webp`;
+}
+
 export function getBookGallery(book: Book): Slide[] {
   const labels = book.cover === "recetas"
     ? [["inside", "Recetas y páginas para colorear"], ["table", "Libro abierto y detalles interiores"], ["coffee", "Portada y una página abierta"], ["stand", "El libro en la cocina"], ["studio", "El libro sobre una mesa navideña"]]
     : book.cover === "belen"
       ? [["inside", "Una historia para leer y una escena para colorear"], ["scenes", "Tres escenas para colorear"], ["coffee", "Portada y contraportada"], ["table", "El libro con sus páginas interiores"]]
       : [["inside", "Así se ve por dentro"], ["scenes", "Tres escenas coloreadas"], ["coffee", "Portada y páginas interiores"], ["table", "Libro abierto y detalles interiores"]];
-  return [{src:`/images/libros/${book.cover}.webp`,label:`Portada de ${book.title}`}, ...labels.map(([key,label]) => ({src:`/images/libros/details/${book.cover}-${key}.webp`,label}))];
+  return [{src:getDetailCover(book),label:`Portada de ${book.title}`}, ...labels.map(([key,label]) => ({src:`/images/libros/details/${book.cover}-${key}.webp`,label}))];
 }
