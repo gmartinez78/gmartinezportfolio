@@ -81,7 +81,7 @@ export function BooksCollectionSchema({ locale }: {locale: BookLocale}) {
     mainEntity: {
       "@type": "ItemList",
       numberOfItems: books.length,
-      itemListElement: books.map((book, index) => ({
+      itemListElement: [...books.filter((book) => book.christmas), ...books.filter((book) => !book.christmas)].map((book, index) => ({
         "@type": "ListItem",
         position: index + 1,
         name: book.title,
