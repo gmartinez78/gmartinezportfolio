@@ -1,12 +1,11 @@
 "use client";
-import { useId, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { getBookLink, type Book, type BookLocale } from './books';
 import { requestMarket } from './market-location';
 import { trackBookAmazonClick } from '@/lib/analytics';
 
 export function GeoPurchase({book,locale,className,helperClassName,children}:{book:Book;locale:BookLocale;className:string;helperClassName:string;children:ReactNode}) {
   const en=locale==='en';
-  const descriptionId=useId();
   const pendingRef=useRef(false);
   const [pending,setPending]=useState(false);
   const initial=getBookLink(book,'US');
@@ -33,7 +32,7 @@ export function GeoPurchase({book,locale,className,helperClassName,children}:{bo
     pendingRef.current=false;setPending(false);
   }
   return <>
-    <a className={className} href={initial.url} target="_blank" rel="noopener noreferrer" aria-describedby={descriptionId} aria-busy={pending} aria-label={`${en?'Buy on Amazon':'Comprar en Amazon'}: ${book.title}`} onClick={activate} onAuxClick={event=>{if(event.button===1) void activate(event);}}>{children}</a>
-    <p id={descriptionId} className={helperClassName} aria-live="polite">{pending ? (en?'Choosing your Amazon store…':'Seleccionando tu tienda de Amazon…') : (en?'Allow location to find your Amazon store. Otherwise, Amazon USA.':'Permite la ubicación para elegir tu Amazon. Si no, Amazon EE. UU.')}</p>
+    <a className={className} href={initial.url} target="_blank" rel="noopener noreferrer" aria-busy={pending} aria-label={`${en?'Buy on Amazon':'Comprar en Amazon'}: ${book.title}`} onClick={activate} onAuxClick={event=>{if(event.button===1) void activate(event);}}>{children}</a>
+    {pending && <p className={helperClassName} role="status">{en?'Choosing your Amazon store…':'Seleccionando tu tienda de Amazon…'}</p>}
   </>;
 }
