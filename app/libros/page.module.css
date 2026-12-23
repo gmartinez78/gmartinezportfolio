@@ -267,3 +267,182 @@
 @media(min-width:701px) and (hover:hover) and (pointer:fine){.crossStoreCaption{opacity:0;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease}.crossStoreBadge{display:inline-flex;transition:opacity .2s ease}.crossStorePromo:hover .crossStoreCaption,.crossStorePromo:focus-visible .crossStoreCaption{opacity:1;transform:none}.crossStorePromo:hover .crossStoreBadge,.crossStorePromo:focus-visible .crossStoreBadge{opacity:0}}
 @media(max-width:700px){.crossStoreRow{width:calc(100% - 24px);grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:24px}.crossStorePromo{height:auto;aspect-ratio:358/424;border-radius:10px}.crossStoreCaption{padding:42px 10px 12px}.crossStoreCaption h2{font-size:clamp(15px,4.2vw,24px);margin:0 0 7px}.crossStoreCaption p{display:none}.crossStoreButton{padding:6px 9px;font-size:clamp(10px,2.7vw,13px)}.crossStoreNewsletter{height:auto;aspect-ratio:728/758;min-height:345px;grid-column:1/-1}.crossStoreNewsletterBody{padding:12px 19px 16px}.crossStoreMugs>img{object-position:13% center}}
 @media(prefers-reduced-motion:reduce){.crossStoreCaption,.crossStoreBadge{transition:none}}
+
+/* Store navigation: same classic centered logo / left menu / right socials
+   layout as the mugs storefront, localized and shared by every books page. */
+.storeHeader {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  height: 105px;
+  padding: 0 32px;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 12px;
+  background: transparent;
+  isolation: isolate;
+}
+.storeHeader::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,.94);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  z-index: -1;
+  pointer-events: none;
+}
+.storeNav {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  gap: clamp(10px, 1.65vw, 24px);
+  align-items: center;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.storeNavDivider {
+  display: block;
+  width: 1px;
+  height: 18px;
+  background: #d7d7d7;
+  flex: none;
+  margin-inline: -1px;
+}
+.storeLogo {
+  display: block;
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+}
+.storeLogo img { width: 138px; height: auto; display: block; }
+.headerSocials {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.headerSocials a {
+  display: grid;
+  place-items: center;
+  color: #141414;
+  width: 40px;
+  height: 44px;
+}
+.headerSocials svg { width: 18px; height: 18px; display: block; }
+.collectionMenu summary {
+  gap: 8px;
+  padding-right: 17px;
+}
+.collectionMenu summary::after { right: 2px; }
+.collectionMenuItems {
+  padding: 8px 0;
+  min-width: 214px;
+  top: calc(100% + 1px);
+}
+.collectionMenuItems a { font-size: 13px; padding: 8px 18px; }
+.mobileMenuToggle, .mobileCloseButton {
+  align-items: center;
+  justify-content: center;
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  border: 0;
+  background: transparent;
+  color: #141414;
+  cursor: pointer;
+  min-width: 44px;
+  height: 44px;
+  margin-left: -10px;
+}
+.mobileMenuToggle { display: none; }
+.mobileStoreDialog {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: white;
+  color: #141414;
+  overflow: hidden;
+}
+.mobileStoreDialog[open] { display: flex; flex-direction: column; }
+.mobileStoreDialog::backdrop { background: white; }
+.mobileDialogHeader {
+  height: 64px;
+  flex: 0 0 64px;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  gap: 6px;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+}
+.mobileCloseButton { display: inline-flex; }
+.mobileStoreNav {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  width: 100%;
+  padding: 20px 24px max(24px,env(safe-area-inset-bottom));
+}
+.mobileStoreNav > a, .mobileCollectionMenu summary, .mobileCollectionItems a {
+  min-height: 48px;
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  color: #141414;
+}
+.mobileCollectionMenu summary {
+  cursor: pointer;
+  position: relative;
+  list-style: none;
+  padding-right: 24px;
+}
+.mobileCollectionMenu summary::-webkit-details-marker { display:none; }
+.mobileCollectionMenu summary::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+}
+.mobileCollectionMenu[open]>summary::after { transform: translateY(-25%) rotate(225deg); }
+.mobileCollectionItems { padding: 0 0 6px 16px; }
+.mobileCollectionItems a { font-size: 15px; min-height: 44px; }
+.mobileStoreDivider { border: 0; border-top: 1px solid #ddd; margin: 10px 0; }
+:global(html):has(.mobileStoreDialog[open]), :global(body):has(.mobileStoreDialog[open]) { overflow: hidden; }
+.storeHeader button:focus-visible, .mobileStoreDialog button:focus-visible,
+.mobileStoreDialog a:focus-visible, .mobileStoreDialog summary:focus-visible {
+  outline: 2px solid #222;
+  outline-offset: 3px;
+}
+.storeCollection, .storeCatalog, .bioCopy h2, .storeHome :global(#product) { scroll-margin-top: 121px; }
+@media (max-width:1000px) {
+  .storeHeader {
+    height: 64px;
+    padding: 0 16px;
+    gap: 6px;
+  }
+  .storeHeader .storeNav { display: none; }
+  .storeLogo img { width: clamp(82px, 28vw, 112px); }
+  .mobileMenuToggle { display: inline-flex; }
+  .headerSocials { gap: 0; }
+  .headerSocials a { width: clamp(24px, 7.3vw, 36px); height: 44px; }
+  .headerSocials svg { width: 17px; height: 17px; }
+  .storeCollection, .storeCatalog, .bioCopy h2, .storeHome :global(#product) { scroll-margin-top: 80px; }
+}
+@media (max-width:350px) {
+  .storeHeader, .mobileDialogHeader { padding-inline: 12px; }
+  .storeLogo img { width: 82px; }
+}
