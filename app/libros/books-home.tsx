@@ -1,5 +1,5 @@
 import { StoreHeader } from "./store-header";
-import { type BookLocale, markets, primaryMarkets, marketName } from "./books";
+import type { BookLocale } from "./books";
 import { StoreFooter } from "./store-footer";
 import { Catalog } from "./catalog";
 import { StoreCrossLinks } from "./store-cross-links";
@@ -37,12 +37,6 @@ export function BooksHome({locale}:{locale:BookLocale}) {
             <p>{en ? "Because carrying Venezuela with you is being a little closer to home." : "Porque llevar a Venezuela contigo es estar más cerquita de casa."}</p>
             <p className={styles.bioContact}><strong>{en ? "Would you like to get in touch?" : "¿Te gustaría contactar conmigo?"}</strong><br />{en ? "Write to me at" : "Escríbeme a"} <a href="mailto:greddysmartinez5@gmail.com">greddysmartinez5@gmail.com</a>.</p>
           </div>
-          <section className={styles.bioMarketSelector} aria-labelledby="catalog-market-heading">
-            <h2 id="catalog-market-heading">{en ? "All Amazon stores" : "Todas las tiendas de Amazon"}</h2>
-            <nav className={styles.storeAuthorLinks} aria-label={en ? "Complete catalog by country" : "Catálogo completo por país"}>
-              {primaryMarkets.map(country => <a key={country} href={`https://www.${markets[country].domain}/stores/author/B0HTSQHSCT/allbooks`}>{en ? "Books in" : "Libros en"} {marketName(country,locale)}</a>)}
-            </nav>
-          </section>
         </article>
       </section>
       <StoreFooter locale={locale} />
