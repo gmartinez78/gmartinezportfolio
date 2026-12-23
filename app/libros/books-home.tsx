@@ -1,6 +1,6 @@
 import { StoreHeader } from "./store-header";
 import { type BookLocale, markets, primaryMarkets, marketName } from "./books";
-import { CookieSettingsButton } from "@/components/consent-banner";
+import { StoreFooter } from "./store-footer";
 import { Catalog } from "./catalog";
 import { BookImage, AmazonAvailability } from "./book-detail";
 import { withBasePath } from "@/lib/site";
@@ -26,12 +26,6 @@ export function BooksHome({locale}:{locale:BookLocale}) {
         <article className={styles.bio}>
           <div className={styles.bioMedia}>
             <BookImage className={styles.bioPortrait} src={withBasePath("/images/libros/greddys-author.webp")} alt={en ? "Greddys Martinez, Venezuelan designer, with her Maracaibo mug and capybara" : "Greddys Martinez, diseñadora venezolana, con su taza de Maracaibo y el chigüire"} width={1122} height={1402} loading="lazy" />
-            <section className={styles.bioMarketSelector} aria-labelledby="catalog-market-heading">
-              <h2 id="catalog-market-heading">{en ? "All Amazon stores" : "Todas las tiendas de Amazon"}</h2>
-              <nav className={styles.storeAuthorLinks} aria-label={en ? "Complete catalog by country" : "Catálogo completo por país"}>
-                {primaryMarkets.map(country => <a key={country} href={`https://www.${markets[country].domain}/stores/author/B0HTSQHSCT/allbooks`}>{en ? "Books in" : "Libros en"} {marketName(country,locale)}</a>)}
-              </nav>
-            </section>
           </div>
           <div className={styles.bioCopy}>
             <h2 id="author-heading">{en ? <>Venezuela always<br />travels with you</> : <>Venezuela siempre<br />viaja contigo</>}</h2>
@@ -41,15 +35,15 @@ export function BooksHome({locale}:{locale:BookLocale}) {
             <p>{en ? "Because carrying Venezuela with you is being a little closer to home." : "Porque llevar a Venezuela contigo es estar más cerquita de casa."}</p>
             <p className={styles.bioContact}><strong>{en ? "Would you like to get in touch?" : "¿Te gustaría contactar conmigo?"}</strong><br />{en ? "Write to me at" : "Escríbeme a"} <a href="mailto:greddysmartinez5@gmail.com">greddysmartinez5@gmail.com</a>.</p>
           </div>
+          <section className={styles.bioMarketSelector} aria-labelledby="catalog-market-heading">
+            <h2 id="catalog-market-heading">{en ? "All Amazon stores" : "Todas las tiendas de Amazon"}</h2>
+            <nav className={styles.storeAuthorLinks} aria-label={en ? "Complete catalog by country" : "Catálogo completo por país"}>
+              {primaryMarkets.map(country => <a key={country} href={`https://www.${markets[country].domain}/stores/author/B0HTSQHSCT/allbooks`}>{en ? "Books in" : "Libros en"} {marketName(country,locale)}</a>)}
+            </nav>
+          </section>
         </article>
       </section>
-      <footer className={styles.storeFooter}>
-        <span>© 2026 By Greddys Martinez</span>
-        <a href="/">{en ? "Portfolio" : "Portafolio"}</a>
-        <a href="https://shop.greddys.com/pages/privacy-policy">{en ? "Privacy policy" : "Política de privacidad"}</a>
-          <CookieSettingsButton className={styles.cookieSettingsLink} />
-        <p className={styles.amazonTrademark}>{en ? "Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates." : "Amazon y el logotipo de Amazon son marcas comerciales de Amazon.com, Inc. o de sus filiales."}</p>
-      </footer>
+      <StoreFooter locale={locale} />
     </main>
   );
 }

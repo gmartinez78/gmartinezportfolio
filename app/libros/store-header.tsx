@@ -1,3 +1,5 @@
+"use client";
+
 import { withBasePath } from "@/lib/site";
 import type { BookLocale } from "./books";
 import styles from "./page.module.css";
@@ -15,6 +17,6 @@ export function StoreHeader({ locale, slug }: { locale: BookLocale; slug?: strin
     </nav>
     <a href={home} className={styles.storeLogo} aria-label={en ? "By Greddys Martinez, books" : "By Greddys Martinez, libros"}><img src={withBasePath("/images/libros/shop-logo.webp")} alt="Greddys Martinez" width={320} height={107} /></a>
     <nav className={styles.storeLinks} aria-label={en ? "Other shops and language" : "Otras tiendas e idioma"}>{otherStores}</nav>
-    <details className={styles.mobileMenu}><summary>{en ? "Menu" : "Menú"}</summary><nav aria-label={en ? "Book shop navigation" : "Navegación de libros"}><a href={home}>Home</a><p>{en ? "Collections" : "Colecciones"}</p>{collections}{otherStores}</nav></details>
+    <details className={styles.mobileMenu} onKeyDown={event=>{if(event.key==="Escape" && event.currentTarget.open){event.currentTarget.open=false;event.currentTarget.querySelector("summary")?.focus();}}}><summary>{en ? "Menu" : "Menú"}</summary><nav aria-label={en ? "Book shop navigation" : "Navegación de libros"} onClick={event=>{if((event.target as Element).closest("a")){const menu=event.currentTarget.closest("details");if(menu) menu.open=false;}}}><a href={home}>Home</a><p>{en ? "Collections" : "Colecciones"}</p>{collections}{otherStores}</nav></details>
   </header>;
 }

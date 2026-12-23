@@ -1,5 +1,5 @@
 import { StoreHeader } from "./store-header";
-import { CookieSettingsButton } from "@/components/consent-banner";
+import { StoreFooter } from "./store-footer";
 import Link from "next/link";
 import { books, bookPath, type BookLocale, type Book } from "./books";
 import { BookGallery, BookPurchase, BookImage } from "./book-detail";
@@ -57,16 +57,7 @@ export function BookProduct({book,locale}:{book:Book;locale:BookLocale}) {
           </div>
         </section>
       </div>
-      <footer className={detailStyles.footer}>
-        <nav aria-label={en ? "Information" : "Información"}>
-          <a href={en ? "/libros/en/" : "/libros/"}>{en ? "Books" : "Libros"}</a>
-          <a href="https://shop.greddys.com/contact">{en ? "Contact" : "Contacto"}</a>
-          <a href="https://shop.greddys.com/pages/privacy-policy">{en ? "Privacy policy" : "Política de privacidad"}</a>
-          <CookieSettingsButton className={styles.cookieSettingsLink} />
-        </nav>
-        © 2026 Greddys Martinez
-        <p className={styles.amazonTrademark}>{en ? "Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates." : "Amazon y el logotipo de Amazon son marcas comerciales de Amazon.com, Inc. o de sus filiales."}</p>
-      </footer>
+      <StoreFooter locale={locale} />
     </main>
   );
 }

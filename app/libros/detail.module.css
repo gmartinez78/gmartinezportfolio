@@ -81,4 +81,4 @@
 .amazonText{font-size:13px;font-weight:600;line-height:1.35}
 
 
-.geoHelper{font-size:11px;line-height:1.45;color:#575757;text-align:center;margin:0;max-width:100%;overflow-wrap:anywhere}
+.geoHelper{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%);border:0}
