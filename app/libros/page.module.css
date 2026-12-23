@@ -314,7 +314,7 @@
   grid-row: 1;
   justify-self: center;
 }
-.storeLogo img { width: 138px; height: auto; display: block; }
+.storeLogo img { width: 173px; height: auto; display: block; }
 .headerSocials {
   grid-column: 3;
   grid-row: 1;
@@ -435,7 +435,7 @@
     gap: 6px;
   }
   .storeHeader .storeNav { display: none; }
-  .storeLogo img { width: clamp(82px, 28vw, 112px); }
+  .storeLogo img { width: clamp(82px, 28vw, 143px); height: auto; max-height: 48px; object-fit: contain; }
   .mobileMenuToggle { display: inline-flex; }
   .headerSocials { gap: 0; }
   .headerSocials a { width: clamp(24px, 7.3vw, 36px); height: 44px; }
