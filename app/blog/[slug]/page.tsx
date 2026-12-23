@@ -7,7 +7,9 @@ import type { Metadata } from "next";
 import { withBasePath } from "@/lib/site";
 import { SiteFooter } from "@/components/site-footer";
 import { BLOG_POSTS } from "@/lib/blog-posts";
-import { buildMetadata, getArticleSchema, getBreadcrumbSchema } from "@/lib/seo";
+import { buildMetadata, getAbsoluteUrl, getArticleSchema, getBreadcrumbSchema } from "@/lib/seo";
+import { DREAM_ARTICLE, DREAM_ARTICLE_SLUG, DREAM_STILL, DREAM_STILL_ALT, DREAM_VIDEO, DREAM_TITLE, DREAM_DESCRIPTION } from "@/lib/dream-article";
+import { DreamCover } from "@/components/blog/dream-cover";
 import { BOOK_PROMOS, contactHref, getPostPromo } from "@/lib/blog-promo";
 import { RelatedArticleCards } from "@/components/blog/related-article-cards";
 import { InlineContactLine, RelatedProjectCard, TalkAboutThisBox } from "@/components/blog/post-promo";
@@ -17,7 +19,7 @@ import { MUG_ARTICLE, MUG_ARTICLE_SLUG } from "@/lib/venezuelan-mug-article";
 import { MugCollectionCards, MugCollectionHero } from "@/components/blog/mug-collection-cards";
 
 type GalleryImage = { src: string; alt: string; caption: string };
-type Block = { gallery: GalleryImage[] } | string | { list: string[] } | { image: { src: string; alt: string; caption?: string; width?: number; height?: number; maxWidth?: number } };
+type Block = { video: { src: string; label: string; caption: string } } | { gallery: GalleryImage[] } | string | { list: string[] } | { image: { src: string; alt: string; caption?: string; width?: number; height?: number; maxWidth?: number } };
 type Post = { type: string; time: string; title: string; intro: string; sections: Array<[string, string | Block[]]>; cover?: { src: string; alt: string }; hideCover?: boolean; visuallyHideTitle?: boolean; date?: string; keywords?: string[]; seoTitle?: string };
 
 function renderInline(text: string) {
@@ -46,6 +48,14 @@ function renderBody(body: string | Block[]) {
             </figure>
           ))}
         </div>
+    : "video" in block
+      ? <figure key={i} className="my-8">
+          <video className="mx-auto block h-auto w-full max-w-[390px] rounded-[18px] bg-black" width={704} height={1280} controls playsInline preload="metadata" aria-label={block.video.label}>
+            <source src={withBasePath(block.video.src)} type="video/mp4" />
+            <a href={withBasePath(block.video.src)}>Open the original video</a>
+          </video>
+          <figcaption className="mt-3 text-center text-sm leading-6 text-[#5c5960]">{block.video.caption}</figcaption>
+        </figure>
     : "image" in block
       ? <figure key={i} className="mt-8">
           <img src={withBasePath(block.image.src)} alt={block.image.alt} width={block.image.width} height={block.image.height} loading="lazy" decoding="async" className="mx-auto h-auto w-full max-w-[480px] rounded-[18px]" style={block.image.maxWidth ? { maxWidth: block.image.maxWidth } : undefined} />
@@ -55,6 +65,7 @@ function renderBody(body: string | Block[]) {
 }
 
 const posts: Record<string, Post> = {
+  [DREAM_ARTICLE_SLUG]: DREAM_ARTICLE,
   "grateful-to-spend-christmas-with-myself": {
     hideCover: true,
     date: "December 21, 2026",
@@ -790,7 +801,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const description = summary?.description ?? post.intro;
   const cover = summary?.cover ?? post.cover;
   const publishedAt = summary?.publishedAt;
-  return buildMetadata({
+  const metadata = buildMetadata({
     title: `${post.seoTitle ?? post.title} | Greddys Martinez`,
     description,
     path: `/blog/${slug}/`,
@@ -801,6 +812,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     noIndex: !published,
     keywords: post.keywords ?? [post.title, post.type, "AI product design", "UX design", "accessibility"],
   });
+  if (slug === DREAM_ARTICLE_SLUG) {
+    metadata.openGraph = { ...metadata.openGraph, images: [{ url: getAbsoluteUrl(DREAM_STILL), alt: DREAM_STILL_ALT, width: 704, height: 396 }] };
+  }
+  return metadata;
 }
 
 const STOPWORDS = new Set(["about", "after", "again", "being", "could", "design", "every", "from", "have", "into", "just", "more", "only", "other", "same", "that", "their", "them", "there", "these", "they", "this", "what", "when", "where", "which", "while", "with", "without", "would", "your", "yours"]);
@@ -866,6 +881,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     <main className="min-h-screen bg-white text-[var(--ui-color-text-body)] lg:my-2 lg:mr-2 lg:overflow-clip lg:rounded-[28px] lg:border lg:border-[#e5eef7] lg:shadow-[0_10px_34px_rgba(14,41,81,0.06)]">
       {articleSchema ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} /> : null}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      {slug === DREAM_ARTICLE_SLUG ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "VideoObject", name: DREAM_TITLE, description: DREAM_DESCRIPTION, thumbnailUrl: getAbsoluteUrl(DREAM_STILL), uploadDate: "2026-12-23T12:00:00.000Z", duration: "PT15S", contentUrl: getAbsoluteUrl(DREAM_VIDEO) }) }} /> : null}
       <div className="mx-auto max-w-[1280px] px-6 pt-6 pb-10">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-3 text-sm text-[#5c5960]">
           <Link href={withBasePath("/")} className="hover:text-[var(--ui-color-brand-primary)]">Home</Link>
@@ -884,7 +900,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <p className="mt-8 max-w-[760px] text-xl leading-8 text-[#5c5960]">{post.intro}</p>
           </div>
           {slug === MUG_ARTICLE_SLUG ? <div className="mx-auto mt-8 max-w-[848px]"><MugCollectionHero /></div> : null}
-          {post.hideCover ? null : post.cover ? (
+          {slug === DREAM_ARTICLE_SLUG ? <DreamCover /> : post.hideCover ? null : post.cover ? (
             <div className="relative mt-12 aspect-video overflow-hidden rounded-[18px] bg-[#aeb8c4]">
               <img src={withBasePath(post.cover.src)} alt={post.cover.alt} className="h-full w-full object-cover" />
             </div>
