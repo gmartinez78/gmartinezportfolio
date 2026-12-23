@@ -2,6 +2,7 @@ import { StoreHeader } from "./store-header";
 import { type BookLocale, markets, primaryMarkets, marketName } from "./books";
 import { StoreFooter } from "./store-footer";
 import { Catalog } from "./catalog";
+import { StoreCrossLinks } from "./store-cross-links";
 import { BookImage, AmazonAvailability } from "./book-detail";
 import { withBasePath } from "@/lib/site";
 import styles from "./page.module.css";
@@ -22,6 +23,7 @@ export function BooksHome({locale}:{locale:BookLocale}) {
         </div>
       </section>
       <Catalog locale={locale} />
+      <StoreCrossLinks locale={locale} />
       <section className={styles.bioShell} aria-labelledby="author-heading">
         <article className={styles.bio}>
           <div className={styles.bioMedia}>
