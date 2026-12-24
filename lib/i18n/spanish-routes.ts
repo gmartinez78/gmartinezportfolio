@@ -1,4 +1,5 @@
 import { SOFTWARE_ARTICLE_SLUGS, SOFTWARE_ARTICLE_PATHS } from "@/lib/custom-software-article-route";
+import { englishSoftwareArticleSlug, spanishSoftwareArticleSlug } from "@/lib/additional-software-article-routes";
 
 export const spanishReview = process.env.NEXT_PUBLIC_SPANISH_REVIEW === "1";
 export const spanishLaunch = process.env.NEXT_PUBLIC_SPANISH_LAUNCH === "1";
@@ -19,7 +20,8 @@ export const spanishPaths = new Set<string>([...spanishPortfolioPaths, ...SOFTWA
 
 export function unlocalizedPath(path: string) {
   const clean = path.replace(/\/$/, "") || "/";
-  return (clean === "/es" ? "/" : clean.startsWith("/es/") ? clean.slice(3) : clean);
+  const source = clean === "/es" ? "/" : clean.startsWith("/es/") ? clean.slice(3) : clean;
+  return source.startsWith("/blog/") ? "/blog/" + englishSoftwareArticleSlug(source.slice(6)) : source;
 }
 
 export function isSpanishPath(path: string) {
@@ -34,5 +36,6 @@ export function localizedPath(path: string, locale: "en" | "es") {
   const clean = locale === "es" && source === "/protecta" ? "/projects/protecta" : source;
   if (!spanishPaths.has(clean)) return path;
   const suffixText = rest;
-  return (locale === "es" ? (clean === "/" ? "/es/" : `/es${clean}/`) : (clean === "/" ? "/" : `${clean}/`)) + suffixText;
+  const translated = locale === "es" && clean.startsWith("/blog/") ? "/blog/" + spanishSoftwareArticleSlug(clean.slice(6)) : clean;
+  return (locale === "es" ? (translated === "/" ? "/es/" : `/es${translated}/`) : (clean === "/" ? "/" : `${clean}/`)) + suffixText;
 }

@@ -16,7 +16,7 @@ import PersonalPortfolio from "@/app/projects/personal-portfolio/page";
 import ColoringBooks from "@/app/projects/venezuelan-coloring-books/page";
 import MugShop from "@/app/projects/venezuelan-mug-shop/page";
 import { ProjectCaseStudyPageClient } from "@/app/projects/[slug]/page-client";
-import { spanishEnabled, spanishPaths, spanishLaunch, localizedPath } from "@/lib/i18n/spanish-routes";
+import { spanishEnabled, spanishPaths, spanishLaunch, localizedPath, unlocalizedPath } from "@/lib/i18n/spanish-routes";
 import { buildMetadata, getAbsoluteUrl } from "@/lib/seo";
 import studies from "@/content/case-studies.es.json";
 
@@ -57,14 +57,14 @@ type Props = { params: Promise<{ segments?: string[] }> };
 
 export function generateStaticParams() {
   if (!spanishEnabled) return [{ segments: [] }];
-  return [...spanishPaths].map((path) => ({ segments: path === "/" ? [] : path.slice(1).split("/") }));
+  return [...spanishPaths].map((path) => ({ segments: localizedPath(path, "es").replace(/^\/es\/?/, "").split("/").filter(Boolean) }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { segments = [] } = await params;
-  const path = `/${segments.join("/")}`;
+  const path = unlocalizedPath(`/es/${segments.join("/")}`);
   if (!spanishEnabled || !spanishPaths.has(path)) return { robots: { index: false, follow: false } };
-  if (SOFTWARE_ARTICLE_PATHS.includes(path)) return softwareArticleMetadata("es", !spanishLaunch, segments[1]);
+  if (SOFTWARE_ARTICLE_PATHS.includes(path)) return softwareArticleMetadata("es", !spanishLaunch, path.slice(6));
   const study = studies.find((item) => item.slug === segments.at(-1));
   const esPath = localizedPath(path, "es");
   const meta = buildMetadata({
@@ -82,9 +82,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function SpanishPage({ params }: Props) {
   const { segments = [] } = await params;
-  const path = `/${segments.join("/")}`;
+  const path = unlocalizedPath(`/es/${segments.join("/")}`);
   if (!spanishEnabled || !spanishPaths.has(path)) notFound();
-  if (SOFTWARE_ARTICLE_PATHS.includes(path)) return <CustomSoftwareArticle locale="es" slug={segments[1]} />;
+  if (SOFTWARE_ARTICLE_PATHS.includes(path)) return <CustomSoftwareArticle locale="es" slug={path.slice(6)} />;
   const View = pages[path as keyof typeof pages];
   if (View) return <View />;
   if (segments[0] === "projects" && segments[1]) return <ProjectCaseStudyPageClient slug={segments[1]} />;

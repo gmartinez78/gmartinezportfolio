@@ -36,16 +36,19 @@ for (const route of bookRoutes) {
   if (!html.includes(`<html lang="${expected}"`) && !new RegExp(`<html\\b[^>]*\\blang="${expected}"`).test(html)) throw new Error(`Missing book document language for ${route}`);
   await fs.writeFile(file, html);
 }
-const translatedBlogPaths = new Set(['custom-software-development-fuengirola', ...JSON.parse(await fs.readFile(path.resolve('content/additional-software-articles.json'), 'utf8')).map(article => article.slug)].map(slug => '/blog/' + slug));
+const localizedArticles = JSON.parse(await fs.readFile(path.resolve('content/additional-software-articles.json'), 'utf8'));
+const translatedBlogPaths = new Set(['custom-software-development-fuengirola', ...localizedArticles.map(article => article.slug)].map(slug => '/blog/' + slug));
+const englishArticleRoutes = new Map(localizedArticles.filter(article => article.spanishSlug).map(article => ['blog/'+article.spanishSlug,'blog/'+article.slug]));
 const publicSpanish = [];
 for (const file of pages) {
   const rel = path.relative(esRoot, path.dirname(file)).split(path.sep).filter(Boolean).join('/');
-  const enRoute = rel ? `/${rel}/` : '/';
+  const englishRel = englishArticleRoutes.get(rel) ?? rel;
+  const enRoute = englishRel ? `/${englishRel}/` : '/';
   const esRoute = rel ? `/es/${rel}/` : '/es/';
   const key = enRoute.replace(/\/$/, '') || '/';
   if (!includeBlog && !translatedBlogPaths.has(key) && (key === '/blog' || key.startsWith('/blog/'))) throw new Error(`The Spanish blog is out of this release: ${esRoute}`);
   if (!allowedEnglish.has(key)) throw new Error(`Refusing Spanish export for a non-indexable route: ${esRoute}`);
-  const english = path.join(out, rel, 'index.html');
+  const english = path.join(out, englishRel, 'index.html');
   await fs.access(english);
   let html = await fs.readFile(file, 'utf8');
   html = html.replace(/(<html\b[^>]*\blang=")en(")/, '$1es$2');

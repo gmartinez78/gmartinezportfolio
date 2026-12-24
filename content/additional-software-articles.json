@@ -311,4 +311,378 @@
       ]
     }
   }
+,
+  {
+    "slug": "ai-opportunity-audit-business",
+    "spanishSlug": "auditoria-oportunidades-ia-empresas",
+    "image": "/images/projects/nayya-ai-benefits/banners/nayya-guided-decision-modal.jpg",
+    "publishedAt": "2026-12-24",
+    "time": "5 min",
+    "en": {
+      "title": "AI opportunity audits: where should your business actually use AI?",
+      "description": "Before buying another AI tool, identify the work worth changing. A practical guide to opportunity audits, safe implementation and measuring real business outcomes.",
+      "metaDescription": "Find where AI can create value, where human judgment matters, and what to implement first. A practical AI audit guide for businesses in Spain and beyond.",
+      "metaTitle": "AI Opportunity Audit for Businesses | Greddys Martinez",
+      "intro": "If a business asks me to automate a process, my first question is not which AI model we should use. It is what someone is trying to accomplish today, and what is getting in their way.",
+      "coverAlt": "Nayya integration dialog showing the guided transition to AI-supported benefits selection, with options to skip the survey or get a recommendation.",
+      "caption": "Nayya: the guided transition to AI-supported benefits selection.",
+      "sections": [],
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "A team might be spending hours sorting customer inquiries, rebuilding reports or looking for information across several systems. AI could help. But fixing an unclear process, connecting existing tools, or improving the interface could deliver a better result without introducing another subscription or an unreliable decision."
+        },
+        {
+          "kind": "paragraph",
+          "text": "An AI opportunity audit is a structured review of a business's workflows, products, data and goals to identify where AI can add measurable value, where simpler solutions are better, and what should remain under human control."
+        },
+        {
+          "kind": "heading",
+          "text": "What does an AI opportunity audit look at?"
+        },
+        {
+          "kind": "paragraph",
+          "text": "I start with the actual work, rather than a list of tools. I look at five areas:"
+        },
+        {
+          "kind": "list",
+          "items": [
+            "**Business impact:** Where are delays, errors, unnecessary costs or missed opportunities?",
+            "**People and workflows:** Who does the work, who reviews it and what happens when something goes wrong?",
+            "**Data and systems:** Is the information accurate, accessible and appropriate to use? Can existing systems connect?",
+            "**Risk and control:** Could a wrong output harm a customer, expose information or trigger an irreversible action?",
+            "**Feasibility:** What would it take to build, test, operate and maintain the solution?"
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "This gives the business a clearer view of where to invest, including where not to invest."
+        },
+        {
+          "kind": "heading",
+          "text": "Where AI helps, and where it does not"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Consider three approaches to the same problem:"
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "Workflow",
+            "AI-assisted option",
+            "Control to retain"
+          ],
+          "rows": [
+            [
+              "Customer support",
+              "Summarize cases or draft replies using approved information.",
+              "Agents verify unusual claims, sensitive requests and external replies."
+            ],
+            [
+              "Operations and reporting",
+              "Extract information from documents, group issues or suggest next steps.",
+              "People validate exceptions and approve consequential changes."
+            ],
+            [
+              "Digital products",
+              "Recommend relevant options or help users compare them.",
+              "Users understand the recommendation, can decline it and make their own decision."
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "Some work does not need AI at all. If the task follows a predictable rule, a conventional integration or deterministic automation may be faster, cheaper and easier to verify. If there are insufficient reliable data or unacceptable consequences from mistakes, postponing AI may be the right decision."
+        },
+        {
+          "kind": "paragraph",
+          "text": "For decisions involving people's health, finances, employment or access to essential services, accountability should be designed from the beginning. An AI system may support a qualified person, but its output should not automatically substitute for their judgment. Access controls, review steps, audit records, error recovery and a clear way to escalate are part of the design, not afterthoughts."
+        },
+        {
+          "kind": "heading",
+          "text": "How I approach an AI audit"
+        },
+        {
+          "kind": "paragraph",
+          "text": "**1. Understand and map.** I interview the people doing the work, map the current workflow and establish a baseline: time, volume, rework, quality and customer experience."
+        },
+        {
+          "kind": "paragraph",
+          "text": "**2. Identify and prioritize.** I compare opportunities by expected value, implementation effort, data readiness and risk. The result should distinguish quick improvements from larger projects, and identify what should not be automated."
+        },
+        {
+          "kind": "paragraph",
+          "text": "**3. Design and validate.** For the most promising opportunities, I define the human and AI roles, prototype the workflow and test typical cases, exceptions and failure states. We agree on success criteria before building."
+        },
+        {
+          "kind": "paragraph",
+          "text": "**4. Implement and measure.** Start with a limited pilot, compare against the original baseline and decide whether the evidence supports expanding it. Measure the complete workflow, including human review, maintenance and mistakes, rather than how quickly AI produces an answer."
+        },
+        {
+          "kind": "paragraph",
+          "text": "For example, if a team processes 200 cases per month and spends six fewer minutes per case, the theoretical saving is 20 staff hours. That is not yet a financial return: review time, tooling, integration and maintenance have to be included. Incorrect outputs or added rework can erase the time saved. The pilot tells us whether the opportunity holds up."
+        },
+        {
+          "kind": "heading",
+          "text": "What my experience has taught me"
+        },
+        {
+          "kind": "paragraph",
+          "text": "In the [Nayya AI Benefits Integration at Paychex](https://greddys.com/projects/nayya-ai-benefits/), the challenge was bringing an existing AI-powered recommendation tool into a sensitive benefits-selection journey. A fully embedded integration was not feasible. I explored alternatives, helped test the transition and designed a guided handoff so employees understood where they were going and why. After matching recommendations, 67% of those users enrolled in a plan. The work was about making AI-supported decisions understandable and usable, not building the underlying recommendation model."
+        },
+        {
+          "kind": "paragraph",
+          "text": "[Protecta Advisory](https://greddys.com/protecta/) is a different example. I used AI across research synthesis, design exploration and software development while owning the bilingual website's structure, design system, implementation and accessibility review. AI helped me explore and build. The client advisors supplied domain expertise and final approvals, and I made the design and engineering decisions. The site was not intended to replace the advisors."
+        },
+        {
+          "kind": "image",
+          "src": "/images/projects/protecta/thumbnails/protectabanner.png",
+          "alt": "Protecta Advisory bilingual website project.",
+          "width": 1448,
+          "height": 1086
+        },
+        {
+          "kind": "paragraph",
+          "text": "These two projects illustrate an important distinction: AI can improve the way a business delivers work, or it can help people inside a digital product. Each requires a different approach and a human accountable for its results."
+        },
+        {
+          "kind": "paragraph",
+          "text": "For risk assessment and monitoring, a useful reference is the [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework), which organizes risk work across governance, understanding context, evaluation and ongoing management."
+        },
+        {
+          "kind": "heading",
+          "text": "What should you receive from the audit?"
+        },
+        {
+          "kind": "paragraph",
+          "text": "A useful audit should leave you with:"
+        },
+        {
+          "kind": "list",
+          "items": [
+            "A workflow map and the problems worth solving.",
+            "A prioritized set of AI, conventional automation and non-AI opportunities.",
+            "A clear recommendation for the first pilot, including estimated effort, risks, responsibilities and measurable outcomes.",
+            "An implementation roadmap with checkpoints for review, testing and monitoring."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "**Do I need AI already?** No. An audit can help before buying tools, or make sense of tools your team already uses."
+        },
+        {
+          "kind": "paragraph",
+          "text": "**Do I need custom software?** Not necessarily. Existing software, better integrations, or improved processes may be enough."
+        },
+        {
+          "kind": "paragraph",
+          "text": "**Who is an AI opportunity audit for?** Small and medium-sized businesses, startups and established product teams that want to improve operations or build useful AI experiences without committing to technology prematurely."
+        },
+        {
+          "kind": "heading",
+          "text": "Work with me"
+        },
+        {
+          "kind": "paragraph",
+          "text": "I'm Greddys Martinez, an independent senior product designer and design engineer based in Spain, with over ten years of product-design experience. I work directly with businesses and teams to evaluate opportunities, design workflows and, where appropriate, build and test software."
+        },
+        {
+          "kind": "paragraph",
+          "text": "If you have a repetitive process, a digital product that could work better, or AI tools that haven't produced the results you expected, [let's talk about your workflow](https://greddys.com/contact/). We can start by identifying the problem and the evidence we would need to decide what to do next."
+        }
+      ],
+      "keywords": [
+        "AI opportunity audit",
+        "AI audit for businesses",
+        "AI implementation",
+        "workflow optimization",
+        "AI human oversight",
+        "design engineer Spain"
+      ]
+    },
+    "es": {
+      "title": "Auditoría de oportunidades de IA: ¿dónde debería aplicar la inteligencia artificial tu empresa?",
+      "description": "Antes de contratar otra herramienta de IA, identifica qué procesos merece la pena mejorar. Una guía de auditoría, implementación y medición de resultados.",
+      "metaDescription": "Descubre dónde aplicar la IA, qué decisiones deben seguir en manos de las personas y qué implementar primero. Una guía práctica para empresas en España.",
+      "metaTitle": "Auditoría de oportunidades de IA para empresas | Greddys Martinez",
+      "intro": "Cuando una empresa me pide automatizar un proceso, mi primera pregunta no es qué modelo de inteligencia artificial deberíamos utilizar. Es qué intenta conseguir hoy una persona y qué dificultades encuentra para hacerlo.",
+      "coverAlt": "Cuadro de diálogo de la integración de Nayya que muestra la transición guiada hacia la selección de beneficios con ayuda de IA, con opciones para omitir la encuesta o solicitar una recomendación.",
+      "caption": "Nayya: la transición guiada hacia la selección de beneficios con ayuda de IA.",
+      "sections": [],
+      "bodyBlocks": [
+        {
+          "kind": "paragraph",
+          "text": "Un equipo puede estar dedicando horas a clasificar consultas, rehacer informes o buscar información en varios sistemas. La IA podría ayudar. Pero mejorar un proceso poco claro, conectar las herramientas existentes o rediseñar una interfaz podría ofrecer mejores resultados sin añadir otra suscripción ni una decisión poco fiable."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Una auditoría de oportunidades de IA es una revisión estructurada de los procesos, productos, datos y objetivos de una empresa para determinar dónde la inteligencia artificial puede aportar valor medible, dónde convienen soluciones más sencillas y qué debe permanecer bajo control humano."
+        },
+        {
+          "kind": "heading",
+          "text": "¿Qué analiza una auditoría de IA?"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Empiezo por entender el trabajo real, no por una lista de herramientas. Analizo cinco aspectos:"
+        },
+        {
+          "kind": "list",
+          "items": [
+            "**Impacto en el negocio:** ¿Dónde se producen retrasos, errores, costes innecesarios o pérdidas de oportunidades?",
+            "**Personas y procesos:** ¿Quién realiza el trabajo, quién lo revisa y qué ocurre cuando algo falla?",
+            "**Datos y sistemas:** ¿La información es fiable, accesible y adecuada para ese uso? ¿Se pueden conectar los sistemas actuales?",
+            "**Riesgo y control:** ¿Una respuesta incorrecta podría perjudicar a un cliente, exponer información o provocar una acción irreversible?",
+            "**Viabilidad:** ¿Qué esfuerzo implica desarrollar, probar, operar y mantener la solución?"
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "Así podemos decidir dónde invertir y también dónde no hacerlo."
+        },
+        {
+          "kind": "heading",
+          "text": "Dónde resulta útil la IA y dónde no"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Veamos tres ejemplos:"
+        },
+        {
+          "kind": "table",
+          "headers": [
+            "Proceso",
+            "Posible aplicación de IA",
+            "Control humano"
+          ],
+          "rows": [
+            [
+              "Atención al cliente",
+              "Resumir incidencias o preparar respuestas con información autorizada.",
+              "El equipo verifica afirmaciones poco habituales, peticiones sensibles y comunicaciones externas."
+            ],
+            [
+              "Operaciones e informes",
+              "Extraer datos de documentos, agrupar incidencias o proponer próximos pasos.",
+              "Las personas validan las excepciones y aprueban cambios con consecuencias importantes."
+            ],
+            [
+              "Productos digitales",
+              "Recomendar opciones relevantes o ayudar a compararlas.",
+              "El usuario entiende la recomendación, puede rechazarla y toma su propia decisión."
+            ]
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "Algunos procesos no necesitan IA. Si una tarea sigue reglas predecibles, una integración convencional o una automatización basada en reglas puede ser más rápida, económica y fácil de verificar. Si faltan datos fiables o los errores tendrían consecuencias inaceptables, lo adecuado puede ser aplazar el uso de IA."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Cuando están en juego la salud, las finanzas, el empleo o el acceso a servicios esenciales, la responsabilidad debe formar parte del diseño desde el principio. La IA puede asistir a una persona cualificada, pero no sustituir automáticamente su criterio. Los controles de acceso, la revisión humana, los registros de actividad, la recuperación ante errores y la posibilidad de escalar un caso deben contemplarse desde el inicio."
+        },
+        {
+          "kind": "heading",
+          "text": "Cómo realizo una auditoría de oportunidades de IA"
+        },
+        {
+          "kind": "paragraph",
+          "text": "**1. Comprender y mapear.** Hablo con las personas que realizan el trabajo, represento el proceso actual y establezco una línea de base: tiempo, volumen, retrabajo, calidad y experiencia del cliente."
+        },
+        {
+          "kind": "paragraph",
+          "text": "**2. Identificar y priorizar.** Comparo las oportunidades según el valor esperado, el esfuerzo de implementación, la disponibilidad de datos y el riesgo. Distingo las mejoras rápidas de los proyectos más amplios y señalo qué no conviene automatizar."
+        },
+        {
+          "kind": "paragraph",
+          "text": "**3. Diseñar y validar.** Para las oportunidades más prometedoras, defino qué debe hacer la IA y qué deben hacer las personas, creo un prototipo y pruebo los casos habituales, las excepciones y los errores. Acordamos los criterios de éxito antes de desarrollar la solución."
+        },
+        {
+          "kind": "paragraph",
+          "text": "**4. Implementar y medir.** Empezamos con una prueba piloto de alcance limitado, comparamos los resultados con la situación inicial y decidimos si merece la pena ampliar la solución. Medimos el proceso completo, incluida la revisión humana, el mantenimiento y los errores, no solo cuánto tarda la IA en generar una respuesta."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Por ejemplo, si un equipo procesa 200 casos al mes y reduce en seis minutos el tiempo dedicado a cada caso, el ahorro teórico es de 20 horas de trabajo. Esto aún no representa una rentabilidad económica: hay que considerar la revisión, el coste de las herramientas, la integración y el mantenimiento. Los errores y el retrabajo podrían eliminar ese ahorro. El piloto nos permite comprobar si la oportunidad es real."
+        },
+        {
+          "kind": "heading",
+          "text": "Qué he aprendido de mi experiencia"
+        },
+        {
+          "kind": "paragraph",
+          "text": "En la [integración de Nayya AI Benefits en Paychex](https://greddys.com/projects/nayya-ai-benefits/), el reto consistía en incorporar una herramienta de recomendaciones basada en IA a un proceso delicado de selección de beneficios laborales. No era viable integrarla completamente dentro de la plataforma. Exploré distintas alternativas, ayudé a validar la transición y diseñé un paso guiado para que los empleados entendieran adónde iban y por qué. El 67 % de quienes recibieron recomendaciones ajustadas a sus necesidades se inscribió en un plan. Mi trabajo consistió en facilitar decisiones apoyadas por IA, no en desarrollar su modelo de recomendaciones."
+        },
+        {
+          "kind": "paragraph",
+          "text": "[Protecta Advisory](https://greddys.com/protecta/) es un ejemplo diferente. Utilicé IA para sintetizar la investigación, explorar diseños y desarrollar software, mientras asumía la responsabilidad de la estructura de la web bilingüe, el sistema de diseño, la implementación y la revisión de accesibilidad. La IA me ayudó a explorar y construir; los asesores aportaron conocimiento especializado y las aprobaciones finales, y yo tomé las decisiones de diseño y desarrollo. La web no pretendía sustituir a los asesores."
+        },
+        {
+          "kind": "image",
+          "src": "/images/projects/protecta/thumbnails/protectabanner.png",
+          "alt": "Proyecto de la web bilingüe de Protecta Advisory.",
+          "width": 1448,
+          "height": 1086
+        },
+        {
+          "kind": "paragraph",
+          "text": "Ambos proyectos ilustran una diferencia importante: la IA puede mejorar la forma de trabajar de una empresa o puede apoyar a los usuarios dentro de un producto digital. Cada caso exige un enfoque distinto y una persona responsable de los resultados."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Para evaluar y supervisar los riesgos, una referencia útil es el [marco de gestión de riesgos de IA del NIST](https://www.nist.gov/itl/ai-risk-management-framework), que organiza el trabajo en torno a la gobernanza, el contexto, la evaluación y la gestión continua de los riesgos."
+        },
+        {
+          "kind": "heading",
+          "text": "¿Qué debería recibir tu empresa tras la auditoría?"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Una auditoría útil debería darte:"
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Un mapa de tus procesos y de los problemas que merece la pena resolver.",
+            "Una lista priorizada de oportunidades con IA, automatización convencional y mejoras sin IA.",
+            "Una recomendación para la primera prueba piloto, con esfuerzo estimado, riesgos, responsabilidades y resultados medibles.",
+            "Una hoja de ruta de implementación con puntos de revisión, pruebas y seguimiento."
+          ]
+        },
+        {
+          "kind": "paragraph",
+          "text": "**¿Necesito utilizar IA actualmente?** No. Una auditoría puede ayudarte antes de contratar herramientas o a entender mejor las que ya utilizas."
+        },
+        {
+          "kind": "paragraph",
+          "text": "**¿Necesito desarrollar software a medida?** No necesariamente. Puede ser suficiente conectar mejor los sistemas existentes o simplificar un proceso."
+        },
+        {
+          "kind": "paragraph",
+          "text": "**¿A quién va dirigida una auditoría de oportunidades de IA?** A pymes, startups y equipos de producto que buscan mejorar sus operaciones o crear experiencias digitales útiles sin comprometerse prematuramente con una tecnología."
+        },
+        {
+          "kind": "heading",
+          "text": "Trabaja conmigo"
+        },
+        {
+          "kind": "paragraph",
+          "text": "Soy Greddys Martinez, diseñadora de producto sénior e ingeniera de diseño independiente, afincada en España y con más de diez años de experiencia en diseño de producto. Trabajo directamente con empresas y equipos para evaluar oportunidades, diseñar procesos y, cuando resulta adecuado, desarrollar y probar software."
+        },
+        {
+          "kind": "paragraph",
+          "text": "Si tienes un proceso repetitivo, un producto digital que podría funcionar mejor o herramientas de IA que no han dado los resultados esperados, [hablemos de tu proceso](https://greddys.com/contact/). Podemos empezar por entender qué problema necesitas resolver y qué evidencia nos permitirá decidir el siguiente paso."
+        }
+      ],
+      "keywords": [
+        "auditoría de oportunidades de IA",
+        "auditoría de IA para empresas",
+        "implementación de inteligencia artificial",
+        "optimización de procesos",
+        "supervisión humana",
+        "ingeniería de diseño España"
+      ]
+    }
+  }
 ]
