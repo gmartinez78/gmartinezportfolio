@@ -33,6 +33,7 @@ export const books: readonly Book[] = [
   { slug: "viaja-a-caracas", cover: "caracas", title: "Viaja a Caracas", asin: "B0HTCP5FG5", markets: originalMarkets },
   { slug: "viaja-a-barquisimeto", cover: "barquisimeto", title: "Viaja a Barquisimeto", asin: "B0HTGT4FFP", markets: originalMarkets },
   { slug: "viaja-a-merida", cover: "merida", title: "Viaja a Mérida", asin: "B0HVXYCF7H", markets: originalMarkets },
+  { slug: "viaja-a-cumana", cover: "cumana", title: "Viaja a Cumaná", asin: "", markets: [] },
   { slug: "abc-de-los-estados-de-venezuela", cover: "abc", title: "ABC de los estados de Venezuela", asin: "B0HV2G4XBR", markets: originalMarkets },
   { slug: "camino-a-belen", cover: "belen", title: "Camino a Belén", asin: "B0HTQGBRM6", markets: originalMarkets, christmas: true },
   { slug: "navidad-venezolana-recetas-para-colorear", cover: "recetas", title: "Navidad venezolana: Recetas para colorear", asin: "B0HV2KG4CT", markets: originalMarkets, christmas: true },

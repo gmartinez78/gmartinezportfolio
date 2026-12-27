@@ -47,6 +47,7 @@ export function BookGallery({ title, slides, locale = "es" }: { title: string; s
 
 export function BookPurchase({ book, locale = "es" }: { book: Book; locale?: BookLocale }) {
   const en = locale === "en";
+  if (!book.asin) return <p className={styles.comingSoon}>{en ? "Coming soon" : "Próximamente"}</p>;
   return (
     <>
       <div className={styles.buy}>

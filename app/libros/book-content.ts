@@ -20,6 +20,10 @@ const bookContent: Record<string, { description: string; details: string[] }> = 
     description: "20 escenas para colorear de Mérida, con hoja izquierda en blanco y formato horizontal.",
     details: ["20 escenas para colorear", "Hoja izquierda en blanco", "Formato horizontal"],
   },
+  cumana: {
+    description: "Descubre Cumaná y sus lugares más icónicos a través de un libro para colorear. Próximamente disponible.",
+    details: ["Lugares icónicos de Cumaná", "Libro para colorear"],
+  },
   abc: {
     description: "23 estados y el Distrito Capital, con paisajes para colorear en formato horizontal.",
     details: ["23 estados y el Distrito Capital", "Paisajes para colorear", "Formato horizontal"],
@@ -43,6 +47,7 @@ const englishContent: typeof bookContent = {
   caracas: {description:"20 scenes of Caracas to color, with a blank left-hand page and a landscape format.", details:["20 coloring scenes","Blank left-hand page","Landscape format"]},
   barquisimeto: {description:"20 scenes of Barquisimeto to color, with a blank left-hand page and a landscape format.", details:["20 coloring scenes","Blank left-hand page","Landscape format"]},
   merida: {description:"20 scenes of Mérida to color, with a blank left-hand page and a landscape format.", details:["20 coloring scenes","Blank left-hand page","Landscape format"]},
+  cumana: {description:"Discover Cumaná and its most iconic places through a coloring book. Coming soon.",details:["Iconic places in Cumaná","Coloring book"]},
   abc: {description:"23 states and the Capital District, with landscapes to color in a landscape format.",details:["23 states and the Capital District","Landscapes to color","Landscape format"]},
   belen: {description:"11 short stories, 11 coloring scenes, and 2 activity pages.",details:["11 short stories","11 coloring scenes","2 activity pages"]},
   recetas: {description:"9 illustrated Venezuelan Christmas recipes, with steps to color and blank pages.",details:["9 illustrated recipes","Steps to color","Blank pages"]},
@@ -58,6 +63,7 @@ export function getDetailCover(book: Book) {
 }
 
 export function getBookGallery(book: Book, locale: BookLocale = "es"): Slide[] {
+  if (book.cover === "cumana") return [{src:getDetailCover(book),label:`${locale === "en" ? "Cover of" : "Portada de"} ${book.title}`}];
   const labels = book.cover === "recetas"
     ? [["inside", "Recetas y páginas para colorear"], ["table", "Libro abierto y detalles interiores"], ["coffee", "Portada y una página abierta"], ["stand", "El libro en la cocina"], ["studio", "El libro sobre una mesa navideña"]]
     : book.cover === "belen"

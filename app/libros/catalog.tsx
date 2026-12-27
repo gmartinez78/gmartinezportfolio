@@ -18,10 +18,10 @@ function BookCardActions({ book, locale }: { book: Book; locale: BookLocale }) {
   return (
     <div className={styles.cardActions}>
       <Link href={bookPath(book, locale)} className={styles.detailButton} aria-label={`${en ? "View details of" : "Ver detalles de"} ${book.title}`}>{en ? "View details" : "Ver detalles"}</Link>
-      <GeoPurchase book={book} locale={locale} className={styles.amazonBuy} helperClassName={styles.geoHelper}>
+      {book.asin ? <GeoPurchase book={book} locale={locale} className={styles.amazonBuy} helperClassName={styles.geoHelper}>
         <span>{en ? "Buy on Amazon" : "Comprar en Amazon"}</span>
         <AmazonAvailability light decorative locale={locale} />
-      </GeoPurchase>
+      </GeoPurchase> : <p className={styles.comingSoon}>{en ? "Coming soon" : "Próximamente"}</p>}
     </div>
   );
 }
@@ -41,7 +41,7 @@ export function Catalog({ locale = "es" }: { locale?: BookLocale }) {
             <h2 id={`${collection.id}-heading`}>{collectionTitle(collection)}</h2>
             <ul className={`${styles.storeGrid} ${collection.id === "navidad" ? styles.christmasGrid : ""}`}>
               {collection.books.map((book) => (
-                <li key={book.asin} className={styles.storeCard}>
+                <li key={book.slug} className={styles.storeCard}>
                   <Link href={bookPath(book, locale)} className={styles.storeCardTitle}>
                     <div className={styles.storeCover}>
                       <Image {...bookImageProtection} unoptimized fill sizes="(max-width: 700px) 46vw, (max-width: 1000px) 28vw, 320px" src={getDetailCover(book)} alt={`${en ? "Cover of" : "Portada de"} ${book.title}`} />

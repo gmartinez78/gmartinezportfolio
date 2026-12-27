@@ -40,7 +40,7 @@ export function BookProduct({book,locale}:{book:Book;locale:BookLocale}) {
                   <dt>{en ? "Author" : "Autora"}</dt><dd>Greddys Martinez</dd>
                   <dt>{en ? "Format" : "Formato"}</dt><dd>{en ? "Paperback" : "Tapa blanda"}</dd>
                   <dt>{en ? "Language" : "Idioma"}</dt><dd>{book.language==="en" ? (en ? "English" : "Inglés") : (en ? "Spanish" : "Español")}</dd>
-                  <dt>ASIN</dt><dd>{book.asin}</dd>
+                  {book.asin && <><dt>ASIN</dt><dd>{book.asin}</dd></>}
                 </dl>
               </details>
             </div>

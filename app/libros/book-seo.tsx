@@ -106,7 +106,7 @@ export function BookPageSchema({book, locale}: {book: Book; locale: BookLocale})
       image: coverUrl(book),
       inLanguage: book.language ?? "es",
       bookFormat: "https://schema.org/Paperback",
-      identifier: { "@type": "PropertyValue", propertyID: "ASIN", value: book.asin },
+      ...(book.asin ? { identifier: { "@type": "PropertyValue", propertyID: "ASIN", value: book.asin } } : {}),
     }} />
     <JsonLd value={{
       "@context": "https://schema.org",
