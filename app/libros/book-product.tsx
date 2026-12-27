@@ -26,6 +26,7 @@ export function BookProduct({book,locale}:{book:Book;locale:BookLocale}) {
           <BookGallery title={book.title} slides={getBookGallery(book,locale)} locale={locale} />
           <div className={detailStyles.details}>
             <h1 id="book-title" lang={book.language ?? "es"}>{book.title}</h1>
+            {book.subtitle && <p className={detailStyles.copy} lang="en">{book.subtitle}</p>}
             <p className={detailStyles.byline}>{en ? "By Greddys Martinez" : "Por Greddys Martinez"}</p>
             <p className={detailStyles.copy}>{content.description}</p>
             <BookPurchase book={book} locale={locale} />
@@ -39,7 +40,8 @@ export function BookProduct({book,locale}:{book:Book;locale:BookLocale}) {
                 <dl>
                   <dt>{en ? "Author" : "Autora"}</dt><dd>Greddys Martinez</dd>
                   <dt>{en ? "Format" : "Formato"}</dt><dd>{en ? "Paperback" : "Tapa blanda"}</dd>
-                  <dt>{en ? "Language" : "Idioma"}</dt><dd>{book.language==="en" ? (en ? "English" : "Inglés") : (en ? "Spanish" : "Español")}</dd>
+                  <dt>{en ? "Language" : "Idioma"}</dt><dd>{(book.interiorLanguage ?? book.language)==="en" ? (en ? "English" : "Inglés") : (en ? "Spanish" : "Español")}</dd>
+                  {book.pages && <><dt>{en ? "Pages" : "Páginas"}</dt><dd>{book.pages}</dd></>}
                   {book.asin && <><dt>ASIN</dt><dd>{book.asin}</dd></>}
                 </dl>
               </details>

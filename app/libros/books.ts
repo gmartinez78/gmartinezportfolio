@@ -26,6 +26,9 @@ export type Book = {
   markets: readonly MarketCode[];
   christmas?: boolean;
   language?: string;
+  interiorLanguage?: string;
+  subtitle?: string;
+  pages?: number;
 };
 
 export const books: readonly Book[] = [
@@ -35,6 +38,7 @@ export const books: readonly Book[] = [
   { slug: "viaja-a-merida", cover: "merida", title: "Viaja a Mérida", asin: "B0HVXYCF7H", markets: originalMarkets },
   { slug: "viaja-a-cumana", cover: "cumana", title: "Viaja a Cumaná", asin: "", markets: [] },
   { slug: "abc-de-los-estados-de-venezuela", cover: "abc", title: "ABC de los estados de Venezuela", asin: "B0HV2G4XBR", markets: originalMarkets },
+  { slug: "venezuela-in-color", cover: "venezuela-in-color", title: "Venezuela in Color", subtitle: "A Relaxing Coloring Book with 150 Landscapes & Landmarks", asin: "", markets: [], language: "en", interiorLanguage: "es", pages: 302 },
   { slug: "camino-a-belen", cover: "belen", title: "Camino a Belén", asin: "B0HTQGBRM6", markets: originalMarkets, christmas: true },
   { slug: "navidad-venezolana-recetas-para-colorear", cover: "recetas", title: "Navidad venezolana: Recetas para colorear", asin: "B0HV2KG4CT", markets: originalMarkets, christmas: true },
   { slug: "cozy-venezuelan-christmas", cover: "cozy", title: "Cozy Venezuelan Christmas", asin: "B0HVY1GDF1", markets: originalMarkets, christmas: true, language: "en" },

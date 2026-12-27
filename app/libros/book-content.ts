@@ -24,6 +24,10 @@ const bookContent: Record<string, { description: string; details: string[] }> = 
     description: "Descubre Cumaná y sus lugares más icónicos a través de un libro para colorear. Próximamente disponible.",
     details: ["Lugares icónicos de Cumaná", "Libro para colorear"],
   },
+  "venezuela-in-color": {
+    description: "Recorre Venezuela a través de 150 paisajes y lugares emblemáticos diferentes para colorear, con una breve ficha en español sobre el lugar al reverso de cada ilustración.",
+    details: ["150 ilustraciones de paisajes y lugares emblemáticos reales de Venezuela", "Información breve sobre cada lugar en español al reverso", "302 páginas", "Formato horizontal de 8,25 × 6 pulgadas", "Portada en inglés"],
+  },
   abc: {
     description: "23 estados y el Distrito Capital, con paisajes para colorear en formato horizontal.",
     details: ["23 estados y el Distrito Capital", "Paisajes para colorear", "Formato horizontal"],
@@ -48,6 +52,7 @@ const englishContent: typeof bookContent = {
   barquisimeto: {description:"20 scenes of Barquisimeto to color, with a blank left-hand page and a landscape format.", details:["20 coloring scenes","Blank left-hand page","Landscape format"]},
   merida: {description:"20 scenes of Mérida to color, with a blank left-hand page and a landscape format.", details:["20 coloring scenes","Blank left-hand page","Landscape format"]},
   cumana: {description:"Discover Cumaná and its most iconic places through a coloring book. Coming soon.",details:["Iconic places in Cumaná","Coloring book"]},
+  "venezuela-in-color": {description:"Travel through Venezuela with 150 distinct landscapes and landmarks to color, each with a brief Spanish-language note about the location on the reverse.",details:["150 illustrations of real Venezuelan landscapes and landmarks","Brief Spanish location information on the reverse","302 pages","8.25 × 6 inch landscape format","English-language cover"]},
   abc: {description:"23 states and the Capital District, with landscapes to color in a landscape format.",details:["23 states and the Capital District","Landscapes to color","Landscape format"]},
   belen: {description:"11 short stories, 11 coloring scenes, and 2 activity pages.",details:["11 short stories","11 coloring scenes","2 activity pages"]},
   recetas: {description:"9 illustrated Venezuelan Christmas recipes, with steps to color and blank pages.",details:["9 illustrated recipes","Steps to color","Blank pages"]},
@@ -63,7 +68,7 @@ export function getDetailCover(book: Book) {
 }
 
 export function getBookGallery(book: Book, locale: BookLocale = "es"): Slide[] {
-  if (book.cover === "cumana") return [{src:getDetailCover(book),label:`${locale === "en" ? "Cover of" : "Portada de"} ${book.title}`}];
+  if (book.cover === "cumana" || book.cover === "venezuela-in-color") return [{src:getDetailCover(book),label:`${locale === "en" ? "Cover of" : "Portada de"} ${book.title}`}];
   const labels = book.cover === "recetas"
     ? [["inside", "Recetas y páginas para colorear"], ["table", "Libro abierto y detalles interiores"], ["coffee", "Portada y una página abierta"], ["stand", "El libro en la cocina"], ["studio", "El libro sobre una mesa navideña"]]
     : book.cover === "belen"

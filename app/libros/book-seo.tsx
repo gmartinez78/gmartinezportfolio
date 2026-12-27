@@ -104,7 +104,9 @@ export function BookPageSchema({book, locale}: {book: Book; locale: BookLocale})
       mainEntityOfPage: { "@type": "WebPage", "@id": url },
       author,
       image: coverUrl(book),
-      inLanguage: book.language ?? "es",
+      inLanguage: book.interiorLanguage ?? book.language ?? "es",
+      ...(book.subtitle ? { alternateName: book.subtitle } : {}),
+      ...(book.pages ? { numberOfPages: book.pages } : {}),
       bookFormat: "https://schema.org/Paperback",
       ...(book.asin ? { identifier: { "@type": "PropertyValue", propertyID: "ASIN", value: book.asin } } : {}),
     }} />
