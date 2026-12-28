@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { withBasePath } from "@/lib/site";
-import type { BookLocale } from "./books";
+import { bookCollections, type BookLocale } from "./books";
 import { storeDestinations } from "./store-destinations";
 import { storeSocials } from "./store-socials";
 import styles from "./page.module.css";
@@ -39,8 +39,7 @@ export function StoreHeader({ locale, slug }: { locale: BookLocale; slug?: strin
   const localeName = en ? "Ver en español" : "View in English";
   const navigationName = en ? "Book shop navigation" : "Navegación de la tienda de libros";
   const collections = [
-    { href: `${home}#navidad`, name: en ? "Venezuelan Christmas" : "Navidad venezolana" },
-    { href: `${home}#viaja`, name: en ? "Travel through Venezuela" : "Viaja por Venezuela" },
+    ...bookCollections.map(collection => ({ href: `${home}#${collection.id}`, name: collection[locale] })),
     { href: `${home}#colecciones`, name: en ? "All books" : "Todos los libros" },
   ];
   const otherStores = [

@@ -2,16 +2,16 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { books, bookPath, type Book, type BookLocale } from "./books";
+import { books, bookCollections, bookPath, type Book, type BookLocale } from "./books";
 import styles from "./page.module.css";
 import { bookImageProtection, AmazonAvailability } from "./book-detail";
 import { getDetailCover } from "./book-content";
 
 import { GeoPurchase } from "./geo-purchase";
-const collections = [
-  { title: "Navidad venezolana", id: "navidad", books: books.filter((book) => book.christmas) },
-  { title: "Viaja por Venezuela", id: "viaja", books: books.filter((book) => !book.christmas) },
-];
+const collections = bookCollections.map(collection => ({
+  ...collection,
+  books: books.filter(book => book.collection === collection.id),
+}));
 
 function BookCardActions({ book, locale }: { book: Book; locale: BookLocale }) {
   const en = locale === "en";
@@ -28,13 +28,10 @@ function BookCardActions({ book, locale }: { book: Book; locale: BookLocale }) {
 
 export function Catalog({ locale = "es" }: { locale?: BookLocale }) {
   const en = locale === "en";
-  const collectionTitle = (collection: typeof collections[number]) => en ? (collection.id === "navidad" ? "Venezuelan Christmas" : "Travel through Venezuela") : collection.title;
+  const collectionTitle = (collection: typeof collections[number]) => collection[locale];
   return (
     <section id="colecciones" className={styles.storeCatalog} aria-labelledby="collections-title">
       <h2 id="collections-title" className={styles.storeCatalogTitle}>{en ? "Explore the books" : "Explora los libros"}</h2>
-      <nav className={styles.collectionNav} aria-label={en ? "Book collections" : "Colecciones de libros"}>
-        {collections.map((collection) => <a key={collection.id} href={`#${collection.id}`}>{collectionTitle(collection)}</a>)}
-      </nav>
       <div id="catalog-books">
         {collections.map((collection) => (
           <section id={collection.id} key={collection.id} className={styles.storeCollection} aria-labelledby={`${collection.id}-heading`}>

@@ -18,12 +18,24 @@ export const markets = {
 export type MarketCode = keyof typeof markets;
 const originalMarkets = ["US", "ES", "IT", "DE", "GB", "FR", "CA", "AU", "BE", "IE", "JP", "NL", "PL", "SE"] as const satisfies readonly MarketCode[];
 
+// Single source of truth for the catalog sections and both navigation menus.
+// Keep existing section anchors stable for bookmarked and shared links.
+export const bookCollections = [
+  { id: "navidad", es: "Navidad venezolana", en: "Venezuelan Christmas" },
+  { id: "viaja", es: "Viaja por Venezuela", en: "Travel through Venezuela" },
+  { id: "abc", es: "ABC de Venezuela", en: "ABC of Venezuela" },
+  { id: "historias", es: "Historias de Venezuela", en: "Stories of Venezuela" },
+  { id: "relajate", es: "Colorea y relájate", en: "Color & unwind" },
+] as const;
+export type BookCollection = typeof bookCollections[number]["id"];
+
 export type Book = {
   slug: string;
   cover: string;
   title: string;
   asin: string;
   markets: readonly MarketCode[];
+  collection: BookCollection;
   christmas?: boolean;
   language?: string;
   interiorLanguage?: string;
@@ -32,18 +44,18 @@ export type Book = {
 };
 
 export const books: readonly Book[] = [
-  { slug: "viaja-a-maracaibo", cover: "maracaibo", title: "Viaja a Maracaibo", asin: "B0HTTW17H2", markets: originalMarkets },
-  { slug: "viaja-a-caracas", cover: "caracas", title: "Viaja a Caracas", asin: "B0HTCP5FG5", markets: originalMarkets },
-  { slug: "viaja-a-barquisimeto", cover: "barquisimeto", title: "Viaja a Barquisimeto", asin: "B0HTGT4FFP", markets: originalMarkets },
-  { slug: "viaja-a-merida", cover: "merida", title: "Viaja a Mérida", asin: "B0HVXYCF7H", markets: originalMarkets },
-  { slug: "viaja-a-cumana", cover: "cumana", title: "Viaja a Cumaná", asin: "", markets: [] },
-  { slug: "abc-de-los-estados-de-venezuela", cover: "abc", title: "ABC de los estados de Venezuela", asin: "B0HV2G4XBR", markets: originalMarkets },
-  { slug: "abc-de-animales-de-venezuela", cover: "abc-animales", title: "ABC de animales de Venezuela", asin: "", markets: [] },
-  { slug: "la-chinita-tesoro-del-lago-de-maracaibo", cover: "chinita", title: "La Chinita: Tesoro del Lago de Maracaibo", asin: "", markets: [], pages: 36 },
-  { slug: "venezuela-in-color", cover: "venezuela-in-color", title: "Venezuela in Color", subtitle: "A Relaxing Coloring Book with 150 Landscapes & Landmarks", asin: "", markets: [], language: "en", interiorLanguage: "es", pages: 302 },
-  { slug: "camino-a-belen", cover: "belen", title: "Camino a Belén", asin: "B0HTQGBRM6", markets: originalMarkets, christmas: true },
-  { slug: "navidad-venezolana-recetas-para-colorear", cover: "recetas", title: "Navidad venezolana: Recetas para colorear", asin: "B0HV2KG4CT", markets: originalMarkets, christmas: true },
-  { slug: "cozy-venezuelan-christmas", cover: "cozy", title: "Cozy Venezuelan Christmas", asin: "B0HVY1GDF1", markets: originalMarkets, christmas: true, language: "en" },
+  { slug: "viaja-a-maracaibo", collection: "viaja", cover: "maracaibo", title: "Viaja a Maracaibo", asin: "B0HTTW17H2", markets: originalMarkets },
+  { slug: "viaja-a-caracas", collection: "viaja", cover: "caracas", title: "Viaja a Caracas", asin: "B0HTCP5FG5", markets: originalMarkets },
+  { slug: "viaja-a-barquisimeto", collection: "viaja", cover: "barquisimeto", title: "Viaja a Barquisimeto", asin: "B0HTGT4FFP", markets: originalMarkets },
+  { slug: "viaja-a-merida", collection: "viaja", cover: "merida", title: "Viaja a Mérida", asin: "B0HVXYCF7H", markets: originalMarkets },
+  { slug: "viaja-a-cumana", collection: "viaja", cover: "cumana", title: "Viaja a Cumaná", asin: "", markets: [] },
+  { slug: "abc-de-los-estados-de-venezuela", collection: "abc", cover: "abc", title: "ABC de los estados de Venezuela", asin: "B0HV2G4XBR", markets: originalMarkets },
+  { slug: "abc-de-animales-de-venezuela", collection: "abc", cover: "abc-animales", title: "ABC de animales de Venezuela", asin: "", markets: [] },
+  { slug: "la-chinita-tesoro-del-lago-de-maracaibo", collection: "historias", cover: "chinita", title: "La Chinita: Tesoro del Lago de Maracaibo", asin: "", markets: [], pages: 36 },
+  { slug: "venezuela-in-color", collection: "relajate", cover: "venezuela-in-color", title: "Venezuela in Color", subtitle: "A Relaxing Coloring Book with 150 Landscapes & Landmarks", asin: "", markets: [], language: "en", interiorLanguage: "es", pages: 302 },
+  { slug: "camino-a-belen", collection: "navidad", cover: "belen", title: "Camino a Belén", asin: "B0HTQGBRM6", markets: originalMarkets, christmas: true },
+  { slug: "navidad-venezolana-recetas-para-colorear", collection: "navidad", cover: "recetas", title: "Navidad venezolana: Recetas para colorear", asin: "B0HV2KG4CT", markets: originalMarkets, christmas: true },
+  { slug: "cozy-venezuelan-christmas", collection: "navidad", cover: "cozy", title: "Cozy Venezuelan Christmas", asin: "B0HVY1GDF1", markets: originalMarkets, christmas: true, language: "en" },
 ];
 
 export const primaryMarkets = ["US", "ES"] as const satisfies readonly MarketCode[];
