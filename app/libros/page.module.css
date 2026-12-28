@@ -157,7 +157,7 @@
 .cardCountry { width:100%; min-width:0; min-height:44px; border:1px solid #aaa; border-radius:9px; background:#fff; color:#141414; padding:10px 12px; font-size:13px; }
 .cardActions .amazonBuy { background:#080808; color:#fff; gap:12px; flex-wrap:wrap; padding:14px; }
 .cardActions .amazonBuy:hover { opacity:.88; }
-.heroAmazon { margin-top:19px; width:max-content; padding:10px; background:#181818; }
+.heroAmazon { margin-top:19px; width:max-content; padding:10px; background:transparent; }
 .amazonTrademark { flex-basis:100%; margin:0; font-size:12px; line-height:1.55; color:#555; }
 .srOnly { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
 @media(max-width:700px) {
