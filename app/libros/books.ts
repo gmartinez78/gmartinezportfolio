@@ -38,6 +38,8 @@ export const books: readonly Book[] = [
   { slug: "viaja-a-merida", cover: "merida", title: "Viaja a Mérida", asin: "B0HVXYCF7H", markets: originalMarkets },
   { slug: "viaja-a-cumana", cover: "cumana", title: "Viaja a Cumaná", asin: "", markets: [] },
   { slug: "abc-de-los-estados-de-venezuela", cover: "abc", title: "ABC de los estados de Venezuela", asin: "B0HV2G4XBR", markets: originalMarkets },
+  { slug: "abc-de-animales-de-venezuela", cover: "abc-animales", title: "ABC de animales de Venezuela", asin: "", markets: [] },
+  { slug: "la-chinita-tesoro-del-lago-de-maracaibo", cover: "chinita", title: "La Chinita: Tesoro del Lago de Maracaibo", asin: "", markets: [], pages: 36 },
   { slug: "venezuela-in-color", cover: "venezuela-in-color", title: "Venezuela in Color", subtitle: "A Relaxing Coloring Book with 150 Landscapes & Landmarks", asin: "", markets: [], language: "en", interiorLanguage: "es", pages: 302 },
   { slug: "camino-a-belen", cover: "belen", title: "Camino a Belén", asin: "B0HTQGBRM6", markets: originalMarkets, christmas: true },
   { slug: "navidad-venezolana-recetas-para-colorear", cover: "recetas", title: "Navidad venezolana: Recetas para colorear", asin: "B0HV2KG4CT", markets: originalMarkets, christmas: true },

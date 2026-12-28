@@ -32,6 +32,14 @@ const bookContent: Record<string, { description: string; details: string[] }> = 
     description: "23 estados y el Distrito Capital, con paisajes para colorear en formato horizontal.",
     details: ["23 estados y el Distrito Capital", "Paisajes para colorear", "Formato horizontal"],
   },
+  "abc-animales": {
+    description: "Descubre la fauna de Venezuela a través del abecedario, con animales ilustrados para leer y colorear.",
+    details: ["Animales de Venezuela", "Abecedario ilustrado", "Lectura y coloreado"],
+  },
+  chinita: {
+    description: "Descubre la historia de La Chinita y la tablita encontrada en el Lago de Maracaibo, una tradición zuliana para leer y colorear en familia.",
+    details: ["Historia y tradición zuliana", "Escenas para colorear", "Actividades infantiles"],
+  },
   belen: {
     description: "11 relatos breves, 11 escenas para colorear y 2 páginas de actividades.",
     details: ["11 relatos breves", "11 escenas para colorear", "2 páginas de actividades"],
@@ -54,6 +62,8 @@ const englishContent: typeof bookContent = {
   cumana: {description:"Discover Cumaná and its most iconic places through a coloring book. Coming soon.",details:["Iconic places in Cumaná","Coloring book"]},
   "venezuela-in-color": {description:"Travel through Venezuela with 150 distinct landscapes and landmarks to color, each with a brief Spanish-language note about the location on the reverse.",details:["150 illustrations of real Venezuelan landscapes and landmarks","Brief Spanish location information on the reverse","302 pages","8.25 × 6 inch landscape format","English-language cover"]},
   abc: {description:"23 states and the Capital District, with landscapes to color in a landscape format.",details:["23 states and the Capital District","Landscapes to color","Landscape format"]},
+  "abc-animales": {description:"Discover Venezuela's wildlife through the alphabet, with illustrated animals to read about and color.",details:["Venezuelan wildlife","Illustrated alphabet","Reading and coloring"]},
+  chinita: {description:"Discover the story of La Chinita and the little wooden tablet found in Lake Maracaibo, a Zulia tradition for families to read about and color together.",details:["Zulia's history and traditions","Coloring scenes","Children's activities"]},
   belen: {description:"11 short stories, 11 coloring scenes, and 2 activity pages.",details:["11 short stories","11 coloring scenes","2 activity pages"]},
   recetas: {description:"9 illustrated Venezuelan Christmas recipes, with steps to color and blank pages.",details:["9 illustrated recipes","Steps to color","Blank pages"]},
   cozy: {description:"Venezuelan Christmas scenes to color, in a square format.",details:["Venezuelan Christmas","Coloring scenes","Square format"]}
@@ -68,7 +78,7 @@ export function getDetailCover(book: Book) {
 }
 
 export function getBookGallery(book: Book, locale: BookLocale = "es"): Slide[] {
-  if (book.cover === "cumana" || book.cover === "venezuela-in-color") return [{src:getDetailCover(book),label:`${locale === "en" ? "Cover of" : "Portada de"} ${book.title}`}];
+  if (book.cover === "cumana" || book.cover === "venezuela-in-color" || book.cover === "abc-animales" || book.cover === "chinita") return [{src:getDetailCover(book),label:`${locale === "en" ? "Cover of" : "Portada de"} ${book.title}`}];
   const labels = book.cover === "recetas"
     ? [["inside", "Recetas y páginas para colorear"], ["table", "Libro abierto y detalles interiores"], ["coffee", "Portada y una página abierta"], ["stand", "El libro en la cocina"], ["studio", "El libro sobre una mesa navideña"]]
     : book.cover === "belen"
