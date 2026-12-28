@@ -18,7 +18,7 @@ function BookCardActions({ book, locale }: { book: Book; locale: BookLocale }) {
   return (
     <div className={styles.cardActions}>
       <Link href={bookPath(book, locale)} className={styles.detailButton} aria-label={`${en ? "View details of" : "Ver detalles de"} ${book.title}`}>{en ? "View details" : "Ver detalles"}</Link>
-      {book.asin ? <GeoPurchase book={book} locale={locale} className={styles.amazonBuy} helperClassName={styles.geoHelper}>
+      {book.asin && book.markets.length > 0 ? <GeoPurchase book={book} locale={locale} className={styles.amazonBuy} helperClassName={styles.geoHelper}>
         <span>{en ? "Buy on Amazon" : "Comprar en Amazon"}</span>
         <AmazonAvailability light decorative locale={locale} />
       </GeoPurchase> : <><p className={styles.comingSoon}>{en ? "Coming soon" : "Próximamente"}</p><BookReleaseUpdates locale={locale} /></>}

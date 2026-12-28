@@ -20,6 +20,10 @@ const bookContent: Record<string, { description: string; details: string[] }> = 
     description: "20 escenas para colorear de Mérida, con hoja izquierda en blanco y formato horizontal.",
     details: ["20 escenas para colorear", "Hoja izquierda en blanco", "Formato horizontal"],
   },
+  valencia: {
+    description: "Descubre Valencia, Carabobo, a través de 20 ilustraciones para colorear de sus lugares más icónicos.",
+    details: ["20 ilustraciones para colorear", "Lugares icónicos de Valencia, Venezuela", "Formato horizontal"],
+  },
   cumana: {
     description: "Descubre Cumaná y sus lugares más icónicos a través de un libro para colorear. Próximamente disponible.",
     details: ["Lugares icónicos de Cumaná", "Libro para colorear"],
@@ -71,6 +75,7 @@ const englishContent: typeof bookContent = {
   caracas: {description:"20 scenes of Caracas to color, with a blank left-hand page and a landscape format.", details:["20 coloring scenes","Blank left-hand page","Landscape format"]},
   barquisimeto: {description:"20 scenes of Barquisimeto to color, with a blank left-hand page and a landscape format.", details:["20 coloring scenes","Blank left-hand page","Landscape format"]},
   merida: {description:"20 scenes of Mérida to color, with a blank left-hand page and a landscape format.", details:["20 coloring scenes","Blank left-hand page","Landscape format"]},
+  valencia: {description:"Discover Valencia, Carabobo, through 20 coloring illustrations of its most iconic places.",details:["20 coloring illustrations","Iconic places in Valencia, Venezuela","Landscape format"]},
   cumana: {description:"Discover Cumaná and its most iconic places through a coloring book. Coming soon.",details:["Iconic places in Cumaná","Coloring book"]},
   "venezuela-in-color": {description:"Travel through Venezuela with 150 distinct landscapes and landmarks to color, each with a brief Spanish-language note about the location on the reverse.",details:["150 illustrations of real Venezuelan landscapes and landmarks","Brief Spanish location information on the reverse","302 pages","8.25 × 6 inch landscape format","English-language cover"]},
   abc: {description:"23 states and the Capital District, with landscapes to color in a landscape format.",details:["23 states and the Capital District","Landscapes to color","Landscape format"]},
@@ -93,7 +98,7 @@ export function getDetailCover(book: Book) {
 }
 
 export function getBookGallery(book: Book, locale: BookLocale = "es"): Slide[] {
-  if (book.cover === "cumana" || book.cover === "venezuela-in-color" || book.cover === "abc-animales" || book.cover === "chinita" || book.cover === "abc-dulces" || book.cover === "bolivar" || book.cover === "gregorio") return [{src:getDetailCover(book),label:`${locale === "en" ? "Cover of" : "Portada de"} ${book.title}`}];
+  if (book.cover === "valencia" || book.cover === "cumana" || book.cover === "venezuela-in-color" || book.cover === "abc-animales" || book.cover === "chinita" || book.cover === "abc-dulces" || book.cover === "bolivar" || book.cover === "gregorio") return [{src:getDetailCover(book),label:`${locale === "en" ? "Cover of" : "Portada de"} ${book.title}`}];
   const labels = book.cover === "recetas"
     ? [["inside", "Recetas y páginas para colorear"], ["table", "Libro abierto y detalles interiores"], ["coffee", "Portada y una página abierta"], ["stand", "El libro en la cocina"], ["studio", "El libro sobre una mesa navideña"]]
     : book.cover === "belen"

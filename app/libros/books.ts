@@ -48,6 +48,7 @@ export const books: readonly Book[] = [
   { slug: "viaja-a-caracas", collection: "viaja", cover: "caracas", title: "Viaja a Caracas", asin: "B0HTCP5FG5", markets: originalMarkets },
   { slug: "viaja-a-barquisimeto", collection: "viaja", cover: "barquisimeto", title: "Viaja a Barquisimeto", asin: "B0HTGT4FFP", markets: originalMarkets },
   { slug: "viaja-a-merida", collection: "viaja", cover: "merida", title: "Viaja a Mérida", asin: "B0HVXYCF7H", markets: originalMarkets },
+  { slug: "viaja-a-valencia", collection: "viaja", cover: "valencia", title: "Viaja a Valencia", subtitle: "Colorea sus lugares más icónicos", asin: "B0HXDXNMH8", markets: [] },
   { slug: "viaja-a-cumana", collection: "viaja", cover: "cumana", title: "Viaja a Cumaná", asin: "", markets: [] },
   { slug: "abc-de-los-estados-de-venezuela", collection: "abc", cover: "abc", title: "ABC de los estados de Venezuela", asin: "B0HV2G4XBR", markets: originalMarkets },
   { slug: "abc-de-animales-de-venezuela", collection: "abc", cover: "abc-animales", title: "ABC de animales de Venezuela", asin: "", markets: [] },

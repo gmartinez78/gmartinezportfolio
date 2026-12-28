@@ -62,7 +62,7 @@ export function BookReleaseUpdates({ locale }: { locale: BookLocale }) {
 
 export function BookPurchase({ book, locale = "es" }: { book: Book; locale?: BookLocale }) {
   const en = locale === "en";
-  if (!book.asin) return <><p className={styles.comingSoon}>{en ? "Coming soon" : "Próximamente"}</p><BookReleaseUpdates locale={locale} /></>;
+  if (!book.asin || book.markets.length === 0) return <><p className={styles.comingSoon}>{en ? "Coming soon" : "Próximamente"}</p><BookReleaseUpdates locale={locale} /></>;
   return (
     <>
       <div className={styles.buy}>
