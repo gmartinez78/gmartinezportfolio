@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { books, bookCollections, bookPath, type Book, type BookLocale } from "./books";
 import styles from "./page.module.css";
-import { bookImageProtection, AmazonAvailability } from "./book-detail";
+import { bookImageProtection, AmazonAvailability, BookReleaseUpdates } from "./book-detail";
 import { getDetailCover } from "./book-content";
 
 import { GeoPurchase } from "./geo-purchase";
@@ -21,7 +21,7 @@ function BookCardActions({ book, locale }: { book: Book; locale: BookLocale }) {
       {book.asin ? <GeoPurchase book={book} locale={locale} className={styles.amazonBuy} helperClassName={styles.geoHelper}>
         <span>{en ? "Buy on Amazon" : "Comprar en Amazon"}</span>
         <AmazonAvailability light decorative locale={locale} />
-      </GeoPurchase> : <p className={styles.comingSoon}>{en ? "Coming soon" : "Próximamente"}</p>}
+      </GeoPurchase> : <><p className={styles.comingSoon}>{en ? "Coming soon" : "Próximamente"}</p><BookReleaseUpdates locale={locale} /></>}
     </div>
   );
 }

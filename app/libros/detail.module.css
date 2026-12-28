@@ -84,3 +84,12 @@
 .geoHelper{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%);border:0}
 
 .comingSoon { margin:8px 0 27px; padding:17px 18px; border-radius:12px; background:#f3f0ec; color:#514d48; font-size:15px; font-weight:700; text-align:center; }
+
+
+/* A transparent, consent-based handoff to the existing store newsletter. */
+.releaseUpdates { display:grid; gap:5px; place-items:center; text-align:center; margin:0 0 16px; }
+.releaseUpdates a { display:flex; align-items:center; justify-content:center; min-height:44px; width:100%; padding:10px 12px; border:1px solid #141414; border-radius:10px; background:#fff; color:#141414; font-size:14px; font-weight:600; text-decoration:none; }
+.releaseUpdates a:hover { background:#f6f3ef; }
+.releaseUpdates a:focus-visible { outline:2px solid #141414; outline-offset:3px; }
+.releaseUpdates p { font-size:12px; line-height:1.45; color:#514d48; margin:0; }
+@media(max-width:700px) { .releaseUpdates a { font-size:12px; padding:10px 7px; } .releaseUpdates p { font-size:11px; } }

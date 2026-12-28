@@ -5,6 +5,7 @@ import { type Book, type BookLocale } from "./books";
 import { withBasePath } from "@/lib/site";
 import styles from "./detail.module.css";
 import { GeoPurchase } from "./geo-purchase";
+import { storeDestinations } from "./store-destinations";
 
 // A narrowly scoped deterrent against casual image saving. This is not DRM;
 // public images can still be downloaded or captured by a browser or OS.
@@ -45,9 +46,23 @@ export function BookGallery({ title, slides, locale = "es" }: { title: string; s
   );
 }
 
+// Use the existing, working Fourthwall opt-in rather than collect email on
+// the static website. This signs up for general updates, not a title-specific alert.
+export function BookReleaseUpdates({ locale }: { locale: BookLocale }) {
+  const en = locale === "en";
+  return (
+    <div className={styles.releaseUpdates}>
+      <a href={storeDestinations(locale).newsletter}>
+        {en ? "Notify me about new books" : "Avísame de nuevos libros"}
+      </a>
+      <p>{en ? "General email updates from the shop, including new books." : "Novedades generales de la tienda por correo, incluidos nuevos libros."}</p>
+    </div>
+  );
+}
+
 export function BookPurchase({ book, locale = "es" }: { book: Book; locale?: BookLocale }) {
   const en = locale === "en";
-  if (!book.asin) return <p className={styles.comingSoon}>{en ? "Coming soon" : "Próximamente"}</p>;
+  if (!book.asin) return <><p className={styles.comingSoon}>{en ? "Coming soon" : "Próximamente"}</p><BookReleaseUpdates locale={locale} /></>;
   return (
     <>
       <div className={styles.buy}>

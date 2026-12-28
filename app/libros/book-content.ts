@@ -36,6 +36,18 @@ const bookContent: Record<string, { description: string; details: string[] }> = 
     description: "Descubre la fauna de Venezuela a través del abecedario, con animales ilustrados para leer y colorear.",
     details: ["Animales de Venezuela", "Abecedario ilustrado", "Lectura y coloreado"],
   },
+  "abc-dulces": {
+    description: "Recorre el abecedario a través de los dulces caseros de Venezuela en un libro para leer, aprender y colorear.",
+    details: ["Dulces caseros venezolanos", "Abecedario ilustrado", "Lectura y coloreado"],
+  },
+  bolivar: {
+    description: "Conoce la historia de Simón Bolívar, el Libertador, a través de textos y escenas ilustradas para leer y colorear.",
+    details: ["Historia de Simón Bolívar", "Lectura y coloreado", "Ilustraciones de Venezuela"],
+  },
+  gregorio: {
+    description: "Descubre la vida de José Gregorio Hernández y su dedicación a la medicina y al servicio a los demás en un libro para leer y colorear.",
+    details: ["Historia de José Gregorio Hernández", "Lectura y coloreado", "Ilustraciones de Venezuela"],
+  },
   chinita: {
     description: "Descubre la historia de La Chinita y la tablita encontrada en el Lago de Maracaibo, una tradición zuliana para leer y colorear en familia.",
     details: ["Historia y tradición zuliana", "Escenas para colorear", "Actividades infantiles"],
@@ -63,6 +75,9 @@ const englishContent: typeof bookContent = {
   "venezuela-in-color": {description:"Travel through Venezuela with 150 distinct landscapes and landmarks to color, each with a brief Spanish-language note about the location on the reverse.",details:["150 illustrations of real Venezuelan landscapes and landmarks","Brief Spanish location information on the reverse","302 pages","8.25 × 6 inch landscape format","English-language cover"]},
   abc: {description:"23 states and the Capital District, with landscapes to color in a landscape format.",details:["23 states and the Capital District","Landscapes to color","Landscape format"]},
   "abc-animales": {description:"Discover Venezuela's wildlife through the alphabet, with illustrated animals to read about and color.",details:["Venezuelan wildlife","Illustrated alphabet","Reading and coloring"]},
+  "abc-dulces": {description:"Explore the alphabet through Venezuelan homemade sweets in a book to read, learn from and color.",details:["Venezuelan homemade sweets","Illustrated alphabet","Reading and coloring"]},
+  bolivar: {description:"Discover the story of Simón Bolívar, the Liberator, through texts and illustrated scenes to read about and color.",details:["The story of Simón Bolívar","Reading and coloring","Illustrations of Venezuela"]},
+  gregorio: {description:"Discover the life of José Gregorio Hernández and his dedication to medicine and helping others in a book to read about and color.",details:["The story of José Gregorio Hernández","Reading and coloring","Illustrations of Venezuela"]},
   chinita: {description:"Discover the story of La Chinita and the little wooden tablet found in Lake Maracaibo, a Zulia tradition for families to read about and color together.",details:["Zulia's history and traditions","Coloring scenes","Children's activities"]},
   belen: {description:"11 short stories, 11 coloring scenes, and 2 activity pages.",details:["11 short stories","11 coloring scenes","2 activity pages"]},
   recetas: {description:"9 illustrated Venezuelan Christmas recipes, with steps to color and blank pages.",details:["9 illustrated recipes","Steps to color","Blank pages"]},
@@ -78,7 +93,7 @@ export function getDetailCover(book: Book) {
 }
 
 export function getBookGallery(book: Book, locale: BookLocale = "es"): Slide[] {
-  if (book.cover === "cumana" || book.cover === "venezuela-in-color" || book.cover === "abc-animales" || book.cover === "chinita") return [{src:getDetailCover(book),label:`${locale === "en" ? "Cover of" : "Portada de"} ${book.title}`}];
+  if (book.cover === "cumana" || book.cover === "venezuela-in-color" || book.cover === "abc-animales" || book.cover === "chinita" || book.cover === "abc-dulces" || book.cover === "bolivar" || book.cover === "gregorio") return [{src:getDetailCover(book),label:`${locale === "en" ? "Cover of" : "Portada de"} ${book.title}`}];
   const labels = book.cover === "recetas"
     ? [["inside", "Recetas y páginas para colorear"], ["table", "Libro abierto y detalles interiores"], ["coffee", "Portada y una página abierta"], ["stand", "El libro en la cocina"], ["studio", "El libro sobre una mesa navideña"]]
     : book.cover === "belen"
