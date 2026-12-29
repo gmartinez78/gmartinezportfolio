@@ -457,9 +457,9 @@
 .familyBooksCopy{margin-left:5vw;width:35%;padding:24px 0}
 .familyBooksCopy h2{font:600 clamp(32px,4.05vw,62px)/1.12 BooksPlayfair,Georgia,serif;letter-spacing:-.03em;margin:0 0 24px;color:inherit}
 .familyBooksCopy p{font-size:clamp(16px,1.4vw,20px);line-height:1.55;max-width:340px;margin:0 0 20px}
-.familyBooksCta{background:white;color:#2c241e;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:14px 22px;min-height:50px;border-radius:12px;font-size:15px;font-weight:700}
-.familyBooksCta:hover{background:#f5e8d8}
-.familyBooksCta:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.familyBooksCopy .familyBooksCta{background:white;color:#2c241e;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:14px 22px;min-height:50px;border-radius:12px;font-size:15px;font-weight:700}
+.familyBooksCopy .familyBooksCta:hover{background:#f5e8d8}
+.familyBooksCopy .familyBooksCta:focus-visible{outline:3px solid #fff;outline-offset:4px}
 @media(max-width:850px){
  .familyBooksBanner{display:flex;flex-direction:column;align-items:stretch;aspect-ratio:auto;min-height:0;background:#f8f2e9;color:#2c241e;margin-bottom:38px}
  .familyBooksBanner:after{display:none}
@@ -468,8 +468,8 @@
  .familyBooksCopy{width:auto;margin:0;padding:24px 24px 32px}
  .familyBooksCopy h2{font-size:clamp(32px,8vw,40px);margin-bottom:14px}
  .familyBooksCopy p{font-size:16px;max-width:330px;margin-bottom:20px}
- .familyBooksCta{background:#2c241e;color:white;min-height:48px}
- .familyBooksCta:hover{background:#57483b}
- .familyBooksCta:focus-visible{outline-color:#2c241e}
+ .familyBooksCopy .familyBooksCta{background:#2c241e;color:white;min-height:48px}
+ .familyBooksCopy .familyBooksCta:hover{background:#57483b}
+ .familyBooksCopy .familyBooksCta:focus-visible{outline-color:#2c241e}
 }
 @media(max-width:700px){.familyBooksBanner{margin-left:-17px;margin-right:-17px}}
