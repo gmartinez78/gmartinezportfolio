@@ -1,7 +1,7 @@
 import { StoreHeader } from "./store-header";
 import { StoreFooter } from "./store-footer";
 import Link from "next/link";
-import { books, bookPath, type BookLocale, type Book } from "./books";
+import { books, bookPath, bookTitle, bookTitleLanguage, type BookLocale, type Book } from "./books";
 import { BookGallery, BookPurchase, BookImage } from "./book-detail";
 import { getBookContent, getBookGallery, getDetailCover } from "./book-content";
 import { withBasePath } from "@/lib/site";
@@ -23,9 +23,9 @@ export function BookProduct({book,locale}:{book:Book;locale:BookLocale}) {
       <StoreHeader locale={locale} slug={book.slug} />
       <div id="product" className={detailStyles.container}>
         <section className={detailStyles.detail} aria-labelledby="book-title">
-          <BookGallery title={book.title} slides={getBookGallery(book,locale)} locale={locale} />
+          <BookGallery title={bookTitle(book, locale)} slides={getBookGallery(book,locale)} locale={locale} />
           <div className={detailStyles.details}>
-            <h1 id="book-title" lang={book.language ?? "es"}>{book.title}</h1>
+            <h1 id="book-title" lang={bookTitleLanguage(book, locale)}>{bookTitle(book, locale)}</h1>
             {book.subtitle && <p className={detailStyles.copy} lang="en">{book.subtitle}</p>}
             <p className={detailStyles.byline}>{en ? "By Greddys Martinez" : "Por Greddys Martinez"}</p>
             <p className={detailStyles.copy}>{content.description}</p>

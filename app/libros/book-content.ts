@@ -1,4 +1,4 @@
-import { type Book, type BookLocale } from "./books";
+import { bookTitle, type Book, type BookLocale } from "./books";
 import { type Slide } from "./book-detail";
 
 // Facts from the published Spanish A+ "Así se ve por dentro" assets, or the
@@ -98,7 +98,7 @@ export function getDetailCover(book: Book) {
 }
 
 export function getBookGallery(book: Book, locale: BookLocale = "es"): Slide[] {
-  if (book.cover === "valencia" || book.cover === "cumana" || book.cover === "venezuela-in-color" || book.cover === "abc-animales" || book.cover === "chinita" || book.cover === "abc-dulces" || book.cover === "bolivar" || book.cover === "gregorio") return [{src:getDetailCover(book),label:`${locale === "en" ? "Cover of" : "Portada de"} ${book.title}`}];
+  if (book.cover === "valencia" || book.cover === "cumana" || book.cover === "venezuela-in-color" || book.cover === "abc-animales" || book.cover === "chinita" || book.cover === "abc-dulces" || book.cover === "bolivar" || book.cover === "gregorio") return [{src:getDetailCover(book),label:`${locale === "en" ? "Cover of" : "Portada de"} ${bookTitle(book, locale)}`}];
   const labels = book.cover === "recetas"
     ? [["inside", "Recetas y páginas para colorear"], ["table", "Libro abierto y detalles interiores"], ["coffee", "Portada y una página abierta"], ["stand", "El libro en la cocina"], ["studio", "El libro sobre una mesa navideña"]]
     : book.cover === "belen"
@@ -109,5 +109,5 @@ export function getBookGallery(book: Book, locale: BookLocale = "es"): Slide[] {
     : book.cover === "belen"
       ? ["A story to read and a scene to color","Three coloring scenes","Front and back cover","The book and its inside pages"]
       : ["A look inside","Three colored scenes","Cover and inside pages","Open book and inside details"];
-  return [{src:getDetailCover(book),label:`${locale === "en" ? "Cover of" : "Portada de"} ${book.title}`}, ...labels.map(([key,label],i) => ({src:`/images/libros/details/${book.cover}-${key}.webp`,label:locale === "en" ? englishLabels[i] : label}))];
+  return [{src:getDetailCover(book),label:`${locale === "en" ? "Cover of" : "Portada de"} ${bookTitle(book, locale)}`}, ...labels.map(([key,label],i) => ({src:`/images/libros/details/${book.cover}-${key}.webp`,label:locale === "en" ? englishLabels[i] : label}))];
 }

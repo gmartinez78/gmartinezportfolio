@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { books, bookCollections, bookPath, type Book, type BookLocale } from "./books";
+import { books, bookCollections, bookPath, bookTitle, bookTitleLanguage, type Book, type BookLocale } from "./books";
 import styles from "./page.module.css";
 import { bookImageProtection, AmazonAvailability, BookReleaseUpdates } from "./book-detail";
 import { getDetailCover } from "./book-content";
@@ -17,7 +17,7 @@ function BookCardActions({ book, locale }: { book: Book; locale: BookLocale }) {
   const en = locale === "en";
   return (
     <div className={styles.cardActions}>
-      <Link href={bookPath(book, locale)} className={styles.detailButton} aria-label={`${en ? "View details of" : "Ver detalles de"} ${book.title}`}>{en ? "View details" : "Ver detalles"}</Link>
+      <Link href={bookPath(book, locale)} className={styles.detailButton} aria-label={`${en ? "View details of" : "Ver detalles de"} ${bookTitle(book, locale)}`}>{en ? "View details" : "Ver detalles"}</Link>
       {book.asin && book.markets.length > 0 ? <GeoPurchase book={book} locale={locale} className={styles.amazonBuy} helperClassName={styles.geoHelper}>
         <span>{en ? "Buy on Amazon" : "Comprar en Amazon"}</span>
         <AmazonAvailability light decorative locale={locale} />
@@ -41,9 +41,9 @@ export function Catalog({ locale = "es" }: { locale?: BookLocale }) {
                 <li key={book.slug} className={styles.storeCard}>
                   <Link href={bookPath(book, locale)} className={styles.storeCardTitle}>
                     <div className={styles.storeCover}>
-                      <Image {...bookImageProtection} unoptimized fill sizes="(max-width: 700px) 46vw, (max-width: 1000px) 28vw, 320px" src={getDetailCover(book)} alt={`${en ? "Cover of" : "Portada de"} ${book.title}`} />
+                      <Image {...bookImageProtection} unoptimized fill sizes="(max-width: 700px) 46vw, (max-width: 1000px) 28vw, 320px" src={getDetailCover(book)} alt={`${en ? "Cover of" : "Portada de"} ${bookTitle(book, locale)}`} />
                     </div>
-                    <h3 lang={book.language ?? "es"}>{book.title}</h3>
+                    <h3 lang={bookTitleLanguage(book, locale)}>{bookTitle(book, locale)}</h3>
                   </Link>
                   <p className={styles.storeBookType}>{en ? "Coloring book" : "Libro para colorear"}</p>
                   <BookCardActions book={book} locale={locale} />

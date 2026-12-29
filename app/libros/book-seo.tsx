@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { books, bookPath, type Book, type BookLocale } from "./books";
+import { books, bookPath, bookTitle, type Book, type BookLocale } from "./books";
 import { getBookContent, getDetailCover } from "./book-content";
 
 const base = "https://greddys.com";
@@ -53,9 +53,9 @@ export function booksMetadata(locale: BookLocale): Metadata {
 }
 
 export function singleBookMetadata(book: Book, locale: BookLocale): Metadata {
-  const title = book.title + (locale === "en" ? " | Venezuelan Coloring Book" : " | Libro para colorear");
+  const title = bookTitle(book, locale) + (locale === "en" ? " | Venezuelan Coloring Book" : " | Libro para colorear");
   const description = bookDescription(book, locale);
-  const imageAlt = (locale === "en" ? "Cover of " : "Portada de ") + book.title;
+  const imageAlt = (locale === "en" ? "Cover of " : "Portada de ") + bookTitle(book, locale);
   return pageMetadata(locale, bookPath(book, locale), { es: bookPath(book), en: bookPath(book, "en") },
     title, description, coverUrl(book), imageAlt);
 }
@@ -84,7 +84,7 @@ export function BooksCollectionSchema({ locale }: {locale: BookLocale}) {
       itemListElement: [...books.filter((book) => book.christmas), ...books.filter((book) => !book.christmas)].map((book, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        name: book.title,
+        name: bookTitle(book, locale),
         url: base + bookPath(book, locale),
       })),
     },
@@ -98,7 +98,7 @@ export function BookPageSchema({book, locale}: {book: Book; locale: BookLocale})
       "@context": "https://schema.org",
       "@type": "Book",
       "@id": base + bookPath(book) + "#book",
-      name: book.title,
+      name: bookTitle(book, locale),
       description: bookDescription(book, locale),
       url,
       mainEntityOfPage: { "@type": "WebPage", "@id": url },
@@ -115,7 +115,7 @@ export function BookPageSchema({book, locale}: {book: Book; locale: BookLocale})
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: homeContent[locale].label, item: base + homePath(locale) },
-        { "@type": "ListItem", position: 2, name: book.title, item: url },
+        { "@type": "ListItem", position: 2, name: bookTitle(book, locale), item: url },
       ],
     }} />
   </>;

@@ -33,6 +33,7 @@ export type Book = {
   slug: string;
   cover: string;
   title: string;
+  titleEN?: string;
   asin: string;
   markets: readonly MarketCode[];
   collection: BookCollection;
@@ -52,7 +53,7 @@ export const books: readonly Book[] = [
   { slug: "viaja-a-cumana", collection: "viaja", cover: "cumana", title: "Viaja a Cumaná", asin: "", markets: [] },
   { slug: "abc-de-los-estados-de-venezuela", collection: "abc", cover: "abc", title: "ABC de los estados de Venezuela", asin: "B0HV2G4XBR", markets: originalMarkets },
   { slug: "abc-de-animales-de-venezuela", collection: "abc", cover: "abc-animales", title: "ABC de animales de Venezuela", asin: "", markets: [] },
-  { slug: "abc-dulces-caseros", collection: "abc", cover: "abc-dulces", title: "ABC Dulces Caseros", asin: "", markets: [] },
+  { slug: "abc-dulces-caseros", collection: "abc", cover: "abc-dulces", title: "ABC Dulces Venezolanos", titleEN: "ABC Venezuelan Sweets", asin: "", markets: [] },
   { slug: "simon-bolivar", collection: "historias", cover: "bolivar", title: "Simón Bolívar", asin: "", markets: [] },
   { slug: "jose-gregorio-hernandez", collection: "historias", cover: "gregorio", title: "José Gregorio Hernández", asin: "", markets: [] },
   { slug: "la-chinita-tesoro-del-lago-de-maracaibo", collection: "historias", cover: "chinita", title: "La Chinita: Tesoro del Lago de Maracaibo", asin: "", markets: [], pages: 36 },
@@ -65,6 +66,12 @@ export const books: readonly Book[] = [
 export const primaryMarkets = ["US", "ES"] as const satisfies readonly MarketCode[];
 
 export type BookLocale = "es" | "en";
+export function bookTitle(book: Book, locale: BookLocale = "es") {
+  return locale === "en" && book.titleEN ? book.titleEN : book.title;
+}
+export function bookTitleLanguage(book: Book, locale: BookLocale = "es") {
+  return locale === "en" && book.titleEN ? "en" : book.language ?? "es";
+}
 export const marketNamesEN: Record<MarketCode,string> = {US:"USA",ES:"Spain",IT:"Italy",DE:"Germany",GB:"United Kingdom",FR:"France",CA:"Canada",AU:"Australia",BE:"Belgium",IE:"Ireland",JP:"Japan",NL:"Netherlands",PL:"Poland",SE:"Sweden"};
 export function marketName(code: MarketCode, locale: BookLocale) {
   return locale === "en" ? marketNamesEN[code] : markets[code].label.replace(/^Amazon /, "");
