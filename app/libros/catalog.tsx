@@ -1,10 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import { Fragment } from "react";
 import Link from "next/link";
 import { books, bookCollections, bookPath, bookTitle, bookTitleLanguage, type Book, type BookLocale } from "./books";
 import styles from "./page.module.css";
-import { bookImageProtection, AmazonAvailability, BookReleaseUpdates } from "./book-detail";
+import { BookImage, bookImageProtection, AmazonAvailability, BookReleaseUpdates } from "./book-detail";
+import { withBasePath } from "@/lib/site";
 import { getDetailCover } from "./book-content";
 
 import { GeoPurchase } from "./geo-purchase";
@@ -26,6 +28,24 @@ function BookCardActions({ book, locale }: { book: Book; locale: BookLocale }) {
   );
 }
 
+function FamilyBooksBanner({ locale }: { locale: BookLocale }) {
+  const en = locale === "en";
+  return (
+    <aside className={styles.familyBooksBanner} aria-labelledby="family-books-heading">
+      <picture className={styles.familyBooksPicture}>
+        <source media="(max-width: 850px)" srcSet={withBasePath("/images/libros/family-coloring-mobile.webp")} />
+        <BookImage src={withBasePath("/images/libros/family-coloring-desktop.webp")} width={1942} height={809} loading="lazy"
+          alt={en ? "Five children color four open Venezuelan coloring books together around a wooden table." : "Cinco niños colorean juntos cuatro libros de Venezuela abiertos sobre una mesa de madera."} />
+      </picture>
+      <div className={styles.familyBooksCopy}>
+        <h2 id="family-books-heading">{en ? <>Venezuela,<br />one color at a time.</> : <>Venezuela,<br />un color a la vez.</>}</h2>
+        <p>{en ? "Discover coloring books to enjoy together." : "Descubre nuestros libros para colorear y compartir en familia."}</p>
+        <a href="#colecciones" className={styles.familyBooksCta}>{en ? "Explore the books" : "Explora los libros"}</a>
+      </div>
+    </aside>
+  );
+}
+
 export function Catalog({ locale = "es" }: { locale?: BookLocale }) {
   const en = locale === "en";
   const collectionTitle = (collection: typeof collections[number]) => collection[locale];
@@ -34,7 +54,9 @@ export function Catalog({ locale = "es" }: { locale?: BookLocale }) {
       <h2 id="collections-title" className={styles.storeCatalogTitle}>{en ? "Explore the books" : "Explora los libros"}</h2>
       <div id="catalog-books">
         {collections.map((collection) => (
-          <section id={collection.id} key={collection.id} className={styles.storeCollection} aria-labelledby={`${collection.id}-heading`}>
+          <Fragment key={collection.id}>
+          {collection.id === "historias" && <FamilyBooksBanner locale={locale} />}
+          <section id={collection.id} className={styles.storeCollection} aria-labelledby={`${collection.id}-heading`}>
             <h2 id={`${collection.id}-heading`}>{collectionTitle(collection)}</h2>
             <ul className={`${styles.storeGrid} ${collection.id === "navidad" ? styles.christmasGrid : ""}`}>
               {collection.books.map((book) => (
@@ -51,6 +73,7 @@ export function Catalog({ locale = "es" }: { locale?: BookLocale }) {
               ))}
             </ul>
           </section>
+          </Fragment>
         ))}
       </div>
     </section>
