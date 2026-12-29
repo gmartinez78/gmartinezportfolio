@@ -88,8 +88,32 @@
 
 /* A transparent, consent-based handoff to the existing store newsletter. */
 .releaseUpdates { display:grid; gap:5px; place-items:center; text-align:center; margin:0 0 16px; }
-.releaseUpdates a { display:flex; align-items:center; justify-content:center; min-height:44px; width:100%; padding:10px 12px; border:1px solid #141414; border-radius:10px; background:#fff; color:#141414; font-size:14px; font-weight:600; text-decoration:none; }
-.releaseUpdates a:hover { background:#f6f3ef; }
-.releaseUpdates a:focus-visible { outline:2px solid #141414; outline-offset:3px; }
+.releaseUpdates .releaseTrigger { display:flex; align-items:center; justify-content:center; min-height:44px; width:100%; padding:10px 12px; border:1px solid #141414; border-radius:10px; background:#fff; color:#141414; font-size:14px; font-weight:600; text-decoration:none; }
+.releaseUpdates .releaseTrigger:hover { background:#f6f3ef; }
+.releaseUpdates .releaseTrigger:focus-visible { outline:2px solid #141414; outline-offset:3px; }
 .releaseUpdates p { font-size:12px; line-height:1.45; color:#514d48; margin:0; }
-@media(max-width:700px) { .releaseUpdates a { font-size:12px; padding:10px 7px; } .releaseUpdates p { font-size:11px; } }
+@media(max-width:700px) { .releaseUpdates .releaseTrigger { font-size:12px; padding:10px 7px; } .releaseUpdates p { font-size:11px; } }
+
+.releaseDialog{border:0;border-radius:20px;padding:0;width:min(460px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;background:#fff;color:#252525;box-shadow:0 12px 50px #0003}
+.releaseDialog::backdrop{background:#0007}
+.releaseDialogBody{position:relative;padding:26px 30px;text-align:center;display:grid;gap:12px}
+.releaseDialogBody h2{font-size:clamp(23px,6vw,30px);line-height:1.15;margin:0;font-weight:650}
+.releaseDialogBody .releaseBookTitle{font-size:15px;font-weight:600;line-height:1.4;margin:0}
+.releaseDialogBody p{font-size:14px;line-height:1.5;margin:0;color:#514d48}
+.releaseClose{position:absolute;top:10px;right:10px;border:0;background:#fff;border-radius:50%;font-size:26px;width:40px;height:40px;line-height:1;cursor:pointer}
+.releaseBookPreview{display:flex;justify-content:center;align-items:center;margin:0}
+.releaseBookPreview img{width:auto;height:85px;max-width:70%;object-fit:contain}
+.releaseForm{display:grid;gap:8px;text-align:left}
+.releaseForm p{text-align:center;margin:0 0 4px}
+.releaseForm label{font-size:13px;font-weight:600}
+.releaseForm>input{width:100%;border:1px solid #c8c3bd;border-radius:9px;padding:12px;font:inherit;min-height:44px;background:white;color:#141414}
+.releaseConsent{display:flex;align-items:flex-start;gap:9px;margin:6px 0;font-weight:400!important;font-size:12px!important;line-height:1.45}
+.releaseConsent input{margin-top:3px;flex-shrink:0;accent-color:#141414}
+.releaseConsent a{color:inherit;text-decoration:underline}
+.releaseHoneypot{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.releaseSubmit{border:1px solid #141414;border-radius:10px;min-height:44px;background:#141414;color:#fff;padding:12px 16px;font-weight:600;cursor:pointer}
+.releaseSubmit:disabled{opacity:.6;cursor:wait}
+.releaseTrigger{cursor:pointer}
+.releaseSubmit:focus-visible,.releaseClose:focus-visible,.releaseForm input:focus-visible{outline:2px solid #141414;outline-offset:3px}
+.releaseDialogBody .releaseError{color:#a12727;text-align:left}
+@media(max-width:480px){.releaseDialogBody{padding:24px 18px}.releaseBookPreview img{height:70px}}
