@@ -46,6 +46,24 @@ function FamilyBooksBanner({ locale }: { locale: BookLocale }) {
   );
 }
 
+function AdultBooksBanner({ locale }: { locale: BookLocale }) {
+  const en = locale === "en";
+  return (
+    <aside className={styles.adultBooksBanner} aria-labelledby="adult-books-heading">
+      <picture className={styles.adultBooksPicture}>
+        <source media="(max-width: 850px)" srcSet={withBasePath("/images/libros/relax-coloring-mobile.webp")} />
+        <BookImage src={withBasePath("/images/libros/relax-coloring-desktop.webp")} width={1946} height={808} loading="lazy"
+          alt={en ? "An open coloring book showing Venezuela's El Ávila mountain in rich marker colors, with a candle, Maracaibo mug, and soft blankets." : "Un libro para colorear abierto con el Ávila en colores vivos de marcador, junto a una vela, una taza de Maracaibo y mantas suaves."} />
+      </picture>
+      <div className={styles.adultBooksCopy}>
+        <h2 id="adult-books-heading">{en ? <>Find your calm<br />in Venezuela</> : <>Encuentra tu<br />calma en<br />Venezuela</>}</h2>
+        <p>{en ? "Landscapes, flowers and a moment for yourself." : "Paisajes, flores y momentos para ti."}</p>
+        <a href="#relajate" className={styles.adultBooksCta}>{en ? "Explore the collection" : "Explora la colección"}</a>
+      </div>
+    </aside>
+  );
+}
+
 export function Catalog({ locale = "es" }: { locale?: BookLocale }) {
   const en = locale === "en";
   const collectionTitle = (collection: typeof collections[number]) => collection[locale];
@@ -56,6 +74,7 @@ export function Catalog({ locale = "es" }: { locale?: BookLocale }) {
         {collections.map((collection) => (
           <Fragment key={collection.id}>
           {collection.id === "historias" && <FamilyBooksBanner locale={locale} />}
+          {collection.id === "relajate" && <AdultBooksBanner locale={locale} />}
           <section id={collection.id} className={styles.storeCollection} aria-labelledby={`${collection.id}-heading`}>
             <h2 id={`${collection.id}-heading`}>{collectionTitle(collection)}</h2>
             <ul className={`${styles.storeGrid} ${collection.id === "navidad" ? styles.christmasGrid : ""}`}>
