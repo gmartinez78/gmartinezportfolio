@@ -1619,12 +1619,18 @@ export default function PortfolioPage() {
                   />
                 </div>
                 <Heading as="h1" variant="hero" tone="editorial" className="mx-auto mt-2 max-w-[840px] text-center text-[clamp(2.5rem,5.1vw,4.9rem)] leading-[0.95] tracking-[-0.055em] text-[#141114]">
-                  <span className="hero-title-reveal hero-title-reveal-name block font-playfair font-normal italic">{translate("home.aiHeroTitleLead")}</span>
+                  <span className="hero-title-reveal hero-title-reveal-name block font-playfair font-normal italic"><span className="site-highlight site-highlight-soft">{translate("home.aiHeroTitleLead")}</span></span>
                   <span className="hero-title-reveal hero-title-reveal-line mt-4 block font-inter text-[0.5em] font-semibold tracking-[-0.04em] sm:mt-5 sm:text-[0.58em]">
                     {translate("home.aiHeroTitleAccent")}
                   </span>
                 </Heading>
                 <div className="relative mx-auto mt-5 h-[216px] w-full max-w-[600px] sm:mt-6 sm:h-[256px] sm:max-w-[700px]">
+                  <span aria-hidden="true" className="site-sparkle site-twinkle left-[3%] top-[44%] size-5 sm:left-[6%] sm:size-6">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6.4 5 10.8 12 12-7 1.2-11.4 5.6-12 12-.6-6.4-5-10.8-12-12C7 10.8 11.4 6.4 12 0Z" /></svg>
+                  </span>
+                  <span aria-hidden="true" className="site-sparkle site-twinkle right-[2%] top-[30%] size-3.5 sm:right-[5%] sm:size-4" style={{ "--twinkle-delay": "-1.8s", "--twinkle-duration": "4.4s" } as React.CSSProperties}>
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6.4 5 10.8 12 12-7 1.2-11.4 5.6-12 12-.6-6.4-5-10.8-12-12C7 10.8 11.4 6.4 12 0Z" /></svg>
+                  </span>
                   <div aria-hidden="true" className="pointer-events-none absolute left-[1%] top-1 z-20 animate-[tool-float_4.6s_ease-in-out_infinite] [animation-delay:-1.2s] motion-reduce:animate-none sm:left-4">
                     <div className="grid size-12 -rotate-[10deg] place-items-center rounded-[15px] bg-[#141414] p-2.5 shadow-[0_10px_18px_rgba(14,41,81,0.22)] sm:size-[4.25rem] sm:rounded-[18px] sm:p-3.5">
                       <Image src="/images/tools/ai/openai.svg" alt="" width={32} height={32} className="size-7 sm:size-9" />

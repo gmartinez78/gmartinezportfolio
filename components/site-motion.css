@@ -1,0 +1,189 @@
+/* Site-wide motion, shared with the Services page language.
+   Everything is visible by default; hidden states only apply once JS adds
+   .site-motion to <html>, and never when the visitor prefers reduced motion. */
+
+.site-motion [data-reveal] {
+  opacity: 0;
+  translate: 0 22px;
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    translate 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.site-motion [data-reveal].is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+/* Opacity-only reveal for blocks that contain sticky elements (a translate would
+   turn them into the sticky containing block). */
+.site-motion [data-reveal][data-reveal-fade] {
+  translate: none;
+}
+
+/* Hero entrance */
+.site-motion .site-hero-in {
+  animation: site-hero-in 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+@keyframes site-hero-in {
+  from { opacity: 0; translate: 0 18px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* Yellow highlighter stroke draws in under Playfair italic accent words. */
+.site-highlight {
+  /* Block-level accent lines (Work, Blog h1) shrink to their text so the stroke
+     only runs under the words. Ignored on inline spans. */
+  width: fit-content;
+  max-width: 100%;
+  background-image: linear-gradient(#f8df36, #f8df36);
+  background-repeat: no-repeat;
+  background-position: 0 92%;
+  background-size: 100% 0.2em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 0.06em;
+  margin: 0 -0.06em;
+}
+.site-highlight-soft {
+  background-image: linear-gradient(rgba(248, 223, 54, 0.55), rgba(248, 223, 54, 0.55));
+}
+.site-motion .site-highlight {
+  animation: site-stroke-draw 900ms cubic-bezier(0.65, 0, 0.35, 1) var(--stroke-delay, 650ms) both;
+}
+@keyframes site-stroke-draw {
+  from { background-size: 0% 0.2em; }
+  to { background-size: 100% 0.2em; }
+}
+
+/* Pink sparkles */
+.site-sparkle {
+  position: absolute;
+  pointer-events: none;
+  color: #e9608a;
+  z-index: 5;
+}
+.site-sparkle svg { display: block; width: 100%; height: 100%; }
+.site-twinkle {
+  animation: site-twinkle var(--twinkle-duration, 3.6s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
+@keyframes site-twinkle {
+  0%, 100% { opacity: 0.35; scale: 0.82; rotate: 0deg; }
+  50% { opacity: 1; scale: 1; rotate: 12deg; }
+}
+
+/* Gentle float + scroll parallax (parallax uses the transform property on an outer wrapper) */
+.site-parallax {
+  transform: translate3d(0, var(--parallax-y, 0px), 0);
+  will-change: transform;
+}
+.site-float {
+  animation: site-float 7s ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+@keyframes site-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+
+/* Cards: hover lift, deeper shadow, image zoom, arrow nudge */
+.site-card {
+  transition:
+    translate 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 320ms ease;
+}
+.site-card-media {
+  transition: box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.site-card-media img {
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1), scale 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.site-arrow {
+  transition: translate 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.site-motion [data-reveal].site-card,
+.site-motion [data-reveal] .site-card {
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    translate 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 320ms ease;
+}
+.site-motion [data-reveal].site-card { transition-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0ms, 0ms; }
+
+@media (hover: hover) {
+  .site-card:hover,
+  .group:hover .site-card {
+    translate: 0 -6px;
+    box-shadow: 0 22px 44px rgba(14, 41, 81, 0.12);
+  }
+  .group:hover .site-card-media,
+  .site-card:hover .site-card-media {
+    box-shadow: 0 22px 44px rgba(14, 41, 81, 0.14);
+  }
+  .group:hover .site-card-media img,
+  .site-card:hover .site-card-media img {
+    scale: 1.045;
+  }
+  a.group:hover .site-arrow,
+  .group:hover .site-arrow,
+  .site-card:hover .site-arrow {
+    translate: 4px 0;
+  }
+  a.group:hover .site-arrow-up,
+  .group:hover .site-arrow-up {
+    translate: 3px -3px;
+  }
+}
+
+/* Blog post: reading progress bar */
+.site-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 90;
+  pointer-events: none;
+  background: linear-gradient(90deg, #1183d0, #e9608a);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--site-progress, 0));
+}
+@media (min-width: 1024px) {
+  .site-progress { left: 5rem; top: 0.5rem; right: 0.5rem; border-radius: 3px; }
+}
+
+/* Decorative section accents that draw in when revealed */
+.site-motion [data-reveal] .site-draw,
+.site-motion [data-reveal].site-draw {
+  /* placeholder hook */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-motion [data-reveal],
+  .site-motion [data-reveal].is-visible {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+  .site-motion .site-hero-in,
+  .site-motion .site-highlight,
+  .site-twinkle,
+  .site-float {
+    animation: none;
+  }
+  .site-parallax { transform: none; }
+  .site-card,
+  .site-card-media,
+  .site-card-media img,
+  .site-arrow {
+    transition: none;
+  }
+  .site-card:hover,
+  .group:hover .site-card { translate: none; }
+  .group:hover .site-card-media img,
+  .site-card:hover .site-card-media img { scale: none; }
+  .site-progress { display: none; }
+}

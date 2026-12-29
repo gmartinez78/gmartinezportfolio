@@ -7,6 +7,8 @@ import { AnalyticsTracker } from "../components/analytics-tracker";
 import { ConsentBanner } from "../components/consent-banner";
 import { ANALYTICS_HEAD_SCRIPT } from "../lib/analytics";
 import "./globals.css";
+import "./../components/site-motion.css";
+import { SiteMotion } from "../components/site-motion";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -81,6 +83,7 @@ export default function RootLayout({
           <AnalyticsTracker />
           <SiteRail />
           <div className="min-h-dvh lg:pl-20">{children}</div>
+          <SiteMotion />
         </LanguageProvider>
       </body>
     </html>
