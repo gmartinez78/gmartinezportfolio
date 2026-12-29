@@ -5,6 +5,7 @@ import type { CaseStudyRecord } from "@/lib/cms/types";
 import { getSoftwareArticle } from "@/lib/software-articles";
 import { spanishSoftwareArticleSlug } from "@/lib/additional-software-article-routes";
 import { SOFTWARE_ARTICLE_PATHS } from "@/lib/custom-software-article-route";
+import { HUMAN_ARTICLE_SLUG, humanArticlePath } from "@/lib/human-article";
 import { BLOG_POSTS } from "@/lib/blog-posts";
 import { getAbsoluteUrl, getCaseStudyPath, shouldIndexCaseStudy } from "@/lib/seo";
 
@@ -41,6 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(`${post.publishedAt}T12:00:00.000Z`),
     changeFrequency: "monthly" as const,
     priority: 0.6,
+    ...(post.slug === HUMAN_ARTICLE_SLUG ? { alternates: { languages: { en: getAbsoluteUrl(humanArticlePath("en")), es: getAbsoluteUrl(humanArticlePath("es")) } } } : {}),
   }));
 
   const staticEntries = staticRoutes.map((route) => ({

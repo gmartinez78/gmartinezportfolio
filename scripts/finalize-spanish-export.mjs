@@ -37,8 +37,9 @@ for (const route of bookRoutes) {
   await fs.writeFile(file, html);
 }
 const localizedArticles = JSON.parse(await fs.readFile(path.resolve('content/additional-software-articles.json'), 'utf8'));
-const translatedBlogPaths = new Set(['custom-software-development-fuengirola', ...localizedArticles.map(article => article.slug)].map(slug => '/blog/' + slug));
+const translatedBlogPaths = new Set(['custom-software-development-fuengirola', 'this-year-i-want-to-be-human', ...localizedArticles.map(article => article.slug)].map(slug => '/blog/' + slug));
 const englishArticleRoutes = new Map(localizedArticles.filter(article => article.spanishSlug).map(article => ['blog/'+article.spanishSlug,'blog/'+article.slug]));
+englishArticleRoutes.set('blog/este-ano-quiero-ser-humana','blog/this-year-i-want-to-be-human');
 const publicSpanish = [];
 for (const file of pages) {
   const rel = path.relative(esRoot, path.dirname(file)).split(path.sep).filter(Boolean).join('/');

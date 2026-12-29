@@ -1517,6 +1517,7 @@ export default function PortfolioPage() {
 
   // Home blog cards: newest published post is the feature card, the next four are small cards.
   const spanishArticles = {
+    "this-year-i-want-to-be-human": ["Este año, quiero ser humana.", "Empezar de nuevo no significa que haya fracasado."],
     "every-job-application-is-a-small-hunger-games": ["Cada candidatura es como unos pequeños Juegos del Hambre", "El proceso vuelve a empezar con cada candidatura."],
     "sale-didnt-end-when-the-timer-did": ["La oferta siguió después de que acabara la cuenta atrás", "Sobre la falsa urgencia en las compras en línea."],
     "building-a-venezuelan-mug-shop-with-ai": ["De los bocetos a 25 diseños de tazas venezolanas", "Cómo convertí mis ilustraciones en una colección de tazas."],
@@ -1544,7 +1545,7 @@ export default function PortfolioPage() {
         </div>
         <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {homeBlogFeature ? (
-            <Link href={withBasePath(`/blog/${homeBlogFeature.slug}`)} className="relative group flex min-h-[330px] flex-col justify-between rounded-[22px] bg-[#0e2951] p-7 text-white transition-shadow hover:shadow-[0_10px_34px_rgba(14,41,81,0.18)] md:col-span-2 lg:min-h-[365px]"><span className="absolute right-6 top-6 rounded-full bg-[#1183D0] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">{language === "es" ? "Nuevo" : "New"}</span>
+            <Link href={withBasePath(language === "es" && homeBlogFeature.slug === "this-year-i-want-to-be-human" ? "/es/blog/este-ano-quiero-ser-humana/" : `/blog/${homeBlogFeature.slug}`)} className="relative group flex min-h-[330px] flex-col justify-between rounded-[22px] bg-[#0e2951] p-7 text-white transition-shadow hover:shadow-[0_10px_34px_rgba(14,41,81,0.18)] md:col-span-2 lg:min-h-[365px]"><span className="absolute right-6 top-6 rounded-full bg-[#1183D0] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white">{language === "es" ? "Nuevo" : "New"}</span>
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#c9e3f4]">{homeBlogFeature.type} · {homeBlogFeature.time}</p>
                 <h3 className="mt-8 max-w-[560px] text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[0.98] tracking-[-0.045em]">{homeBlogFeature.title}</h3>
@@ -1554,7 +1555,7 @@ export default function PortfolioPage() {
             </Link>
           ) : null}
           {homeBlogRest.map((post) => (
-            <Link key={post.slug} href={withBasePath(`/blog/${post.slug}`)} className="relative group flex min-h-[230px] flex-col justify-between rounded-[22px] border border-[#d7e8f7] bg-white p-7 text-[#0e2951] transition-shadow hover:shadow-[0_10px_34px_rgba(14,41,81,0.12)]">
+            <Link key={post.slug} href={withBasePath(language === "es" && post.slug === "this-year-i-want-to-be-human" ? "/es/blog/este-ano-quiero-ser-humana/" : `/blog/${post.slug}`)} className="relative group flex min-h-[230px] flex-col justify-between rounded-[22px] border border-[#d7e8f7] bg-white p-7 text-[#0e2951] transition-shadow hover:shadow-[0_10px_34px_rgba(14,41,81,0.12)]">
               <div><p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1183D0]">{post.type} · {post.time}</p><h3 className="mt-5 text-2xl font-semibold leading-[1.03] tracking-[-0.035em]">{post.title}</h3></div>
               <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#0e2951] group-hover:text-[#1183D0]">{language === "es" ? (translatedArticleSlugs.has(post.slug) ? "Leer artículo" : "Leer original en inglés") : "Read article"} <ArrowRight className="size-4" /></span>
             </Link>

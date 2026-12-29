@@ -1,3 +1,4 @@
+import { HUMAN_ARTICLE_SLUG, HUMAN_ARTICLE_ES_SLUG, HUMAN_ARTICLE_PATH } from "@/lib/human-article";
 import { SOFTWARE_ARTICLE_SLUGS, SOFTWARE_ARTICLE_PATHS } from "@/lib/custom-software-article-route";
 import { englishSoftwareArticleSlug, spanishSoftwareArticleSlug } from "@/lib/additional-software-article-routes";
 
@@ -15,12 +16,13 @@ export const spanishPortfolioPaths = [
   "/social-media-diagnostic", "/social-growth-agent",
 ] as const;
 
-export const translatedArticleSlugs = new Set<string>(SOFTWARE_ARTICLE_SLUGS);
-export const spanishPaths = new Set<string>([...spanishPortfolioPaths, ...SOFTWARE_ARTICLE_PATHS]);
+export const translatedArticleSlugs = new Set<string>([...SOFTWARE_ARTICLE_SLUGS, HUMAN_ARTICLE_SLUG]);
+export const spanishPaths = new Set<string>([...spanishPortfolioPaths, ...SOFTWARE_ARTICLE_PATHS, HUMAN_ARTICLE_PATH]);
 
 export function unlocalizedPath(path: string) {
   const clean = path.replace(/\/$/, "") || "/";
   const source = clean === "/es" ? "/" : clean.startsWith("/es/") ? clean.slice(3) : clean;
+  if (source === "/blog/" + HUMAN_ARTICLE_ES_SLUG) return HUMAN_ARTICLE_PATH;
   return source.startsWith("/blog/") ? "/blog/" + englishSoftwareArticleSlug(source.slice(6)) : source;
 }
 
@@ -36,6 +38,6 @@ export function localizedPath(path: string, locale: "en" | "es") {
   const clean = locale === "es" && source === "/protecta" ? "/projects/protecta" : source;
   if (!spanishPaths.has(clean)) return path;
   const suffixText = rest;
-  const translated = locale === "es" && clean.startsWith("/blog/") ? "/blog/" + spanishSoftwareArticleSlug(clean.slice(6)) : clean;
+  const translated = locale === "es" && clean === HUMAN_ARTICLE_PATH ? "/blog/" + HUMAN_ARTICLE_ES_SLUG : locale === "es" && clean.startsWith("/blog/") ? "/blog/" + spanishSoftwareArticleSlug(clean.slice(6)) : clean;
   return (locale === "es" ? (translated === "/" ? "/es/" : `/es${translated}/`) : (clean === "/" ? "/" : `${clean}/`)) + suffixText;
 }

@@ -1,5 +1,6 @@
 import { MUG_ARTICLE_SUMMARY } from "./venezuelan-mug-article";
 import { DREAM_ARTICLE_SUMMARY } from "./dream-article";
+import { HUMAN_ARTICLE_SUMMARY } from "./human-article";
 
 export type BlogPostSummary = {
   slug: string;
@@ -18,6 +19,7 @@ export type BlogPostSummary = {
 };
 
 export const BLOG_POSTS: BlogPostSummary[] = [
+  HUMAN_ARTICLE_SUMMARY,
   DREAM_ARTICLE_SUMMARY,
   {
     slug: "grateful-to-spend-christmas-with-myself",

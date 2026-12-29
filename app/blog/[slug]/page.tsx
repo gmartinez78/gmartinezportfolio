@@ -1,4 +1,6 @@
 import { Fragment } from "react";
+import { HumanArticle, humanArticleMetadata } from "@/components/blog/human-article";
+import { HUMAN_ARTICLE_SLUG } from "@/lib/human-article";
 import { CustomSoftwareArticle, softwareArticleMetadata } from "@/components/blog/custom-software-article";
 import { SOFTWARE_ARTICLE_SLUGS } from "@/lib/custom-software-article-route";
 import Link from "next/link";
@@ -785,7 +787,7 @@ const posts: Record<string, Post> = {
   "design-systems": { type: "Essay", time: "9 min", title: "Design systems are a product, not a paint kit", intro: "A design system succeeds when people can adopt it, contribute to it, and trust it across the product—not just when the components look consistent.", sections: [["Design for adoption", "Make the right path the easy path with clear examples, accessible defaults, and documentation close to the code."], ["Govern the decisions", "Treat contribution, versioning, and deprecation as part of the system’s user experience."], ["Measure usefulness", "Look for reduced rework, faster delivery, stronger accessibility, and better product coherence."]] },
 };
 
-export function generateStaticParams() { return [...Object.keys(posts), ...SOFTWARE_ARTICLE_SLUGS].map((slug) => ({ slug })); }
+export function generateStaticParams() { return [HUMAN_ARTICLE_SLUG, ...Object.keys(posts), ...SOFTWARE_ARTICLE_SLUGS].map((slug) => ({ slug })); }
 
 function socialImageSrc(src?: string) {
   return src?.endsWith(".gif") ? src.replace(/\.gif$/, ".jpg") : src;
@@ -793,6 +795,7 @@ function socialImageSrc(src?: string) {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
+  if (slug === HUMAN_ARTICLE_SLUG) return humanArticleMetadata("en", process.env.NEXT_PUBLIC_SPANISH_REVIEW === "1");
   if (SOFTWARE_ARTICLE_SLUGS.includes(slug)) return softwareArticleMetadata("en", process.env.NEXT_PUBLIC_SPANISH_REVIEW === "1", slug);
   const post = posts[slug];
   if (!post) return {};
@@ -848,6 +851,7 @@ function pickRelated(slug: string, post: Post) {
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  if (slug === HUMAN_ARTICLE_SLUG) return <HumanArticle locale="en" />;
   if (SOFTWARE_ARTICLE_SLUGS.includes(slug)) return <CustomSoftwareArticle locale="en" slug={slug} />;
   const post = posts[slug];
   if (!post) notFound();
