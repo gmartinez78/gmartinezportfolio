@@ -38,7 +38,7 @@ function FamilyBooksBanner({ locale }: { locale: BookLocale }) {
           alt={en ? "Five children color four open Venezuelan coloring books together around a wooden table." : "Cinco niños colorean juntos cuatro libros de Venezuela abiertos sobre una mesa de madera."} />
       </picture>
       <div className={styles.familyBooksCopy}>
-        <h2 id="family-books-heading">{en ? <>Venezuela,<br />one color at a time.</> : <>Venezuela,<br />un color a la vez.</>}</h2>
+        <h2 id="family-books-heading">{en ? "Explore Venezuela" : "Recorre Venezuela"}</h2>
         <p>{en ? "Discover coloring books to enjoy together." : "Descubre nuestros libros para colorear y compartir en familia."}</p>
         <a href="#colecciones" className={styles.familyBooksCta}>{en ? "Explore the books" : "Explora los libros"}</a>
       </div>
