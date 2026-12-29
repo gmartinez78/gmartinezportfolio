@@ -50,14 +50,14 @@ export const books: readonly Book[] = [
   { slug: "viaja-a-barquisimeto", collection: "viaja", cover: "barquisimeto", title: "Viaja a Barquisimeto", asin: "B0HTGT4FFP", markets: originalMarkets },
   { slug: "viaja-a-merida", collection: "viaja", cover: "merida", title: "Viaja a Mérida", asin: "B0HVXYCF7H", markets: originalMarkets },
   { slug: "viaja-a-valencia", collection: "viaja", cover: "valencia", title: "Viaja a Valencia", subtitle: "Colorea sus lugares más icónicos", asin: "B0HXDXNMH8", markets: [] },
-  { slug: "viaja-a-cumana", collection: "viaja", cover: "cumana", title: "Viaja a Cumaná", asin: "", markets: [] },
+  { slug: "viaja-a-cumana", collection: "viaja", cover: "cumana", title: "Viaja a Cumaná", asin: "B0HXZFJ5FW", markets: ["US", "ES"] },
   { slug: "abc-de-los-estados-de-venezuela", collection: "abc", cover: "abc", title: "ABC de los estados de Venezuela", asin: "B0HV2G4XBR", markets: originalMarkets },
   { slug: "abc-de-animales-de-venezuela", collection: "abc", cover: "abc-animales", title: "ABC de animales de Venezuela", asin: "", markets: [] },
   { slug: "abc-dulces-caseros", collection: "abc", cover: "abc-dulces", title: "ABC Dulces Venezolanos", titleEN: "ABC Venezuelan Sweets", asin: "", markets: [] },
   { slug: "simon-bolivar", collection: "historias", cover: "bolivar", title: "Simón Bolívar", asin: "", markets: [] },
   { slug: "jose-gregorio-hernandez", collection: "historias", cover: "gregorio", title: "José Gregorio Hernández", asin: "", markets: [] },
   { slug: "la-chinita-tesoro-del-lago-de-maracaibo", collection: "historias", cover: "chinita", title: "La Chinita: Tesoro del Lago de Maracaibo", asin: "", markets: [], pages: 36 },
-  { slug: "venezuela-in-color", collection: "relajate", cover: "venezuela-in-color", title: "Venezuela in Color", subtitle: "A Relaxing Coloring Book with 150 Landscapes & Landmarks", asin: "", markets: [], language: "en", interiorLanguage: "es", pages: 302 },
+  { slug: "venezuela-in-color", collection: "relajate", cover: "venezuela-in-color", title: "Venezuela in Color", subtitle: "A Relaxing Coloring Book with 150 Landscapes & Landmarks", asin: "B0HXZBGC8L", markets: ["US", "ES"], language: "en", interiorLanguage: "es", pages: 302 },
   { slug: "camino-a-belen", collection: "navidad", cover: "belen", title: "Camino a Belén", asin: "B0HTQGBRM6", markets: originalMarkets, christmas: true },
   { slug: "navidad-venezolana-recetas-para-colorear", collection: "navidad", cover: "recetas", title: "Navidad venezolana: Recetas para colorear", asin: "B0HV2KG4CT", markets: originalMarkets, christmas: true },
   { slug: "cozy-venezuelan-christmas", collection: "navidad", cover: "cozy", title: "Cozy Venezuelan Christmas", asin: "B0HVY1GDF1", markets: originalMarkets, christmas: true, language: "en" },
@@ -83,6 +83,14 @@ export function bookPath(book: Book, locale: BookLocale = "es") {
 // Exact original Excel workbook destinations (112 rows), without any affiliate tag.
 // The manual marketplace selection is the sole authority for an outbound link.
 const workbookLinks: Readonly<Record<string, Readonly<Partial<Record<MarketCode, string>>>>> = {
+  "viaja-a-cumana": {
+    "US": "https://www.amazon.com/dp/B0HXZFJ5FW",
+    "ES": "https://www.amazon.es/dp/B0HXZFJ5FW"
+  },
+  "venezuela-in-color": {
+    "US": "https://www.amazon.com/dp/B0HXZBGC8L",
+    "ES": "https://www.amazon.es/dp/B0HXZBGC8L"
+  },
   "viaja-a-maracaibo": {
     "US": "https://www.amazon.com/dp/B0HTTW17H2",
     "ES": "https://www.amazon.es/dp/B0HTTW17H2",
