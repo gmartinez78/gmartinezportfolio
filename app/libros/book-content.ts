@@ -25,7 +25,7 @@ const bookContent: Record<string, { description: string; details: string[] }> = 
     details: ["20 ilustraciones para colorear", "Lugares icónicos de Valencia, Venezuela", "Formato horizontal"],
   },
   cumana: {
-    description: "Descubre Cumaná y sus lugares más icónicos a través de un libro para colorear. Próximamente disponible.",
+    description: "Descubre Cumaná y sus lugares más icónicos a través de un libro para colorear.",
     details: ["Lugares icónicos de Cumaná", "Libro para colorear"],
   },
   "venezuela-in-color": {
@@ -76,7 +76,7 @@ const englishContent: typeof bookContent = {
   barquisimeto: {description:"20 scenes of Barquisimeto to color, with a blank left-hand page and a landscape format.", details:["20 coloring scenes","Blank left-hand page","Landscape format"]},
   merida: {description:"20 scenes of Mérida to color, with a blank left-hand page and a landscape format.", details:["20 coloring scenes","Blank left-hand page","Landscape format"]},
   valencia: {description:"Discover Valencia, Carabobo, through 20 coloring illustrations of its most iconic places.",details:["20 coloring illustrations","Iconic places in Valencia, Venezuela","Landscape format"]},
-  cumana: {description:"Discover Cumaná and its most iconic places through a coloring book. Coming soon.",details:["Iconic places in Cumaná","Coloring book"]},
+  cumana: {description:"Discover Cumaná and its most iconic places through a coloring book.",details:["Iconic places in Cumaná","Coloring book"]},
   "venezuela-in-color": {description:"Travel through Venezuela with 150 distinct landscapes and landmarks to color, each with a brief Spanish-language note about the location on the reverse.",details:["150 illustrations of real Venezuelan landscapes and landmarks","Brief Spanish location information on the reverse","302 pages","8.25 × 6 inch landscape format","English-language cover"]},
   abc: {description:"23 states and the Capital District, with landscapes to color in a landscape format.",details:["23 states and the Capital District","Landscapes to color","Landscape format"]},
   "abc-animales": {description:"Discover Venezuela's wildlife through the alphabet, with illustrated animals to read about and color.",details:["Venezuelan wildlife","Illustrated alphabet","Reading and coloring"]},
