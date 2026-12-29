@@ -1,0 +1,249 @@
+/* Services page motion. Everything is visible by default; hidden states only apply
+   once JS adds .svc-motion, and never when the visitor prefers reduced motion. */
+
+.svc-motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.svc-motion [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero entrance */
+.svc-motion .svc-hero-in {
+  animation: svc-hero-in 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+@keyframes svc-hero-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Yellow highlighter stroke draws in under the italic hero words.
+   Painted on the inner span with box-decoration-break: clone so a wrapped phrase
+   gets one stroke per line instead of one full-width bar. */
+.svc-hero-highlight {
+  position: relative;
+}
+.svc-hero-highlight > span {
+  background-image: linear-gradient(#f8df36, #f8df36);
+  background-repeat: no-repeat;
+  background-position: 0 92%;
+  background-size: 100% 0.26em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 0.04em;
+}
+.svc-motion .svc-hero-highlight > span {
+  animation: svc-stroke-draw 900ms cubic-bezier(0.65, 0, 0.35, 1) 650ms both;
+}
+@keyframes svc-stroke-draw {
+  from { background-size: 0% 0.26em; }
+  to { background-size: 100% 0.26em; }
+}
+
+/* Pink sparkles twinkle */
+.svc-twinkle {
+  animation: hero-star-twinkle var(--twinkle-duration, 3.6s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
+
+/* Collage: gentle float on an inner wrapper, parallax offset on the outer one */
+.svc-parallax {
+  transform: translate3d(0, var(--parallax-y, 0px), 0);
+  will-change: transform;
+}
+.svc-float {
+  animation: svc-float 7s ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+@keyframes svc-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+
+/* Cards */
+.svc-card {
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 320ms ease,
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.svc-card-media img,
+.svc-card-media .svc-illustration {
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Closed answers stay hidden even though the panel sets display: grid */
+.svc-faq:not([open]) > .svc-faq-panel {
+  display: none;
+}
+
+@media (hover: hover) {
+  .svc-card:hover,
+  .svc-motion .svc-card[data-reveal].is-visible:hover {
+    transform: translateY(-6px);
+    border-color: #d7e8f7;
+    box-shadow: 0 22px 44px rgba(14, 41, 81, 0.12);
+  }
+  .svc-card:hover .svc-card-media img,
+  .svc-card:hover .svc-card-media .svc-illustration {
+    transform: scale(1.045);
+  }
+}
+.svc-motion .svc-card[data-reveal] {
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 320ms ease;
+  transition-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0ms, 0ms;
+}
+
+.svc-arrow {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .svc-arrow-right,
+.svc-card:hover .svc-related .svc-arrow-up {
+  /* nudge handled per link below */
+}
+a.group:hover .svc-arrow-right { transform: translateX(4px); }
+a.group:hover .svc-arrow-up { transform: translate(3px, -3px); }
+
+/* How I work: connector progress */
+.svc-steps { --progress: 1; }
+.svc-motion .svc-steps { --progress: 0; }
+.svc-steps-line-h,
+.svc-steps-line-v {
+  position: absolute;
+  background: #bcd2ff;
+}
+.svc-steps-line-h { display: none; }
+.svc-steps-line-v {
+  left: 27px;
+  top: 28px;
+  bottom: 28px;
+  width: 2px;
+}
+.svc-steps-line-h::after,
+.svc-steps-line-v::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #1183d0;
+  transform-origin: left center;
+  transform: scaleX(var(--progress));
+  transition: transform 120ms linear;
+}
+.svc-steps-line-v::after {
+  transform-origin: center top;
+  transform: scaleY(var(--progress));
+}
+@media (min-width: 768px) {
+  .svc-steps-line-h {
+    display: block;
+    left: 27px;
+    top: 27px;
+    height: 2px;
+    width: calc(100% - 54px);
+  }
+  .svc-steps-line-v { display: none; }
+}
+.svc-step-icon {
+  transition: border-color 400ms ease, background-color 400ms ease, box-shadow 400ms ease;
+}
+.svc-step.is-active .svc-step-icon {
+  border-color: #1183d0;
+  background-color: #e0eefb;
+  box-shadow: 0 10px 24px rgba(17, 131, 208, 0.18);
+}
+.svc-step-badge {
+  transition: background-color 400ms ease, transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.svc-motion .svc-step:not(.is-active) .svc-step-badge {
+  background-color: #8aa4bf;
+}
+.svc-step.is-active .svc-step-badge {
+  transform: scale(1.08);
+}
+
+/* Sticky group nav */
+.svc-groupnav {
+  transition: box-shadow 240ms ease, background-color 240ms ease;
+}
+.svc-groupnav.is-stuck {
+  background-color: rgba(252, 250, 252, 0.92);
+  box-shadow: 0 10px 24px rgba(14, 41, 81, 0.08);
+  backdrop-filter: blur(10px);
+}
+.svc-groupnav a[aria-current="true"] {
+  border-color: #1183d0;
+  background-color: #e0eefb;
+  color: #0e6fb4;
+}
+
+/* FAQ accordion */
+.svc-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+details[open] > .svc-faq-panel {
+  grid-template-rows: 1fr;
+}
+.svc-faq-panel > div {
+  overflow: hidden;
+  min-height: 0;
+}
+.svc-faq-panel p {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 300ms ease 60ms, transform 300ms ease 60ms;
+}
+details[open] > .svc-faq-panel p {
+  opacity: 1;
+  transform: none;
+}
+.svc-faq summary:focus-visible {
+  outline: 2px solid #1183d0;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-motion [data-reveal],
+  .svc-motion [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .svc-motion .svc-hero-in,
+  .svc-motion .svc-hero-highlight > span,
+  .svc-twinkle,
+  .svc-float {
+    animation: none;
+  }
+  .svc-parallax { transform: none; }
+  .svc-card,
+  .svc-card-media img,
+  .svc-card-media .svc-illustration,
+  .svc-arrow,
+  .svc-step-icon,
+  .svc-step-badge,
+  .svc-faq-panel,
+  .svc-faq-panel p,
+  .svc-steps-line-h::after,
+  .svc-steps-line-v::after {
+    transition: none;
+  }
+  .svc-card:hover { transform: none; }
+  .svc-card:hover .svc-card-media img,
+  .svc-card:hover .svc-card-media .svc-illustration { transform: none; }
+  .svc-steps,
+  .svc-motion .svc-steps { --progress: 1; }
+}

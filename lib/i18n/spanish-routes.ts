@@ -7,7 +7,7 @@ export const spanishEnabled = spanishReview || spanishLaunch;
 export const spanishBlogEnabled = false;
 
 export const spanishPortfolioPaths = [
-  "/", "/projects", "/resume", "/contact", "/privacy",
+  "/", "/projects", "/services", "/resume", "/contact", "/privacy",
   "/projects/personal-portfolio", "/projects/venezuelan-coloring-books", "/projects/venezuelan-mug-shop",
   "/classical-word", "/benefits", "/reversetech",
   "/projects/nayya-ai-benefits", "/projects/flock-accessibility-system", "/projects/i9-everify-integration",

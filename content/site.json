@@ -2,7 +2,7 @@
   "nav": {
     "logo_text": "Greddys Martinez",
     "links": [
-      { "label": "Work", "href": "/projects" },
+      { "label": "Work", "href": "/projects" }, { "label": "Services", "href": "/services" },
       { "label": "Resume", "href": "/resume" },
       { "label": "Contact", "href": "/contact" }
     ],

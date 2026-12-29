@@ -8,12 +8,13 @@ import { BookACallLink } from "./book-a-call-link";
 import { LogoMark } from "./site-header";
 import { CookieSettingsButton, consentCopy } from "./consent-banner";
 import { useLanguage } from "../lib/i18n/language-context";
+import { withServicesLink } from "../lib/nav-services";
 
 export function SiteFooter() {
   const { siteContent } = usePublicSiteContent();
   const translate = useTranslate();
   const { language } = useLanguage();
-  const footerLinks = [{ label: translate("footer.home"), href: "/" }, ...siteContent.nav.links];
+  const footerLinks = [{ label: translate("footer.home"), href: "/" }, ...withServicesLink(siteContent.nav.links, language)];
   const footerSocial = siteContent.footer.social_links;
 
   return (

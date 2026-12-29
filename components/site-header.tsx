@@ -8,6 +8,7 @@ import { withBasePath } from "../lib/site";
 import { usePublicSiteContent } from "../lib/cms/public";
 import { useTranslate } from "../lib/i18n/use-translate";
 import { useLanguage } from "../lib/i18n/language-context";
+import { withServicesLink } from "../lib/nav-services";
 
 function LanguageToggle() {
   return <LocaleSwitcher />;
@@ -33,7 +34,7 @@ export function SiteHeader({
   forceSticky = false,
   mobileMenuActions,
 }: {
-  active?: "Projects" | "Resume" | "Contact";
+  active?: "Projects" | "Services" | "Resume" | "Contact";
   variant?: "default" | "transparent";
   behavior?: "sticky" | "reveal";
   forceSticky?: boolean;
@@ -41,9 +42,10 @@ export function SiteHeader({
 }) {
   const { siteContent } = usePublicSiteContent();
   const { language } = useLanguage();
-  const navLinks = language === "es" && !siteContent.nav.links.some(link => link.href === "/blog")
-    ? [...siteContent.nav.links, { label: spanishBlogEnabled ? "Blog" : "Blog (en inglés)", href: "/blog" }]
-    : siteContent.nav.links;
+  const menuLinks = withServicesLink(siteContent.nav.links, language);
+  const navLinks = language === "es" && !menuLinks.some(link => link.href === "/blog")
+    ? [...menuLinks, { label: spanishBlogEnabled ? "Blog" : "Blog (en inglés)", href: "/blog" }]
+    : menuLinks;
   const isTransparent = variant === "transparent";
   const [showStickyClone, setShowStickyClone] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);

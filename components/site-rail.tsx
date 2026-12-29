@@ -4,11 +4,12 @@ import Link from "@/components/locale-link";
 import { spanishBlogEnabled } from "@/lib/i18n/spanish-routes";
 import { useLanguage } from "@/lib/i18n/language-context";
 import { LocaleSwitcher } from "@/components/locale-switcher";
-import { FileText, FolderKanban, Home, Mail, Newspaper } from "lucide-react";
+import { FileText, FolderKanban, Home, LayoutGrid, Mail, Newspaper } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { withBasePath } from "../lib/site";
 import { useTranslate } from "../lib/i18n/use-translate";
 import { usePublicSiteContent } from "../lib/cms/public";
+import { withServicesLink } from "../lib/nav-services";
 
 type RailIcon = typeof Home;
 
@@ -16,6 +17,7 @@ type RailIcon = typeof Home;
 // translated labels. Language selection should never alter the menu's icons.
 const linkIcons: Record<string, RailIcon> = {
   "/projects": FolderKanban,
+  "/services": LayoutGrid,
   "/resume": FileText,
   "/contact": Mail,
 };
@@ -94,7 +96,7 @@ export function SiteRail() {
 
       <nav className="flex flex-col items-center gap-2" aria-label={translate("rail.mainPages")}>
         <RailLink href="/" label={translate("footer.home")} icon={Home} active={isCurrentPath(pathname, "/")} />
-        {siteContent.nav.links.map((link) => {
+        {withServicesLink(siteContent.nav.links, language).map((link) => {
           const Icon = linkIcons[link.href.replace(/\/$/, "")] ?? FolderKanban;
 
           return (

@@ -251,6 +251,12 @@ function ProjectsPage() {
             <p className="mt-8 max-w-[760px] text-lg leading-[1.65] text-[#5c5961] sm:text-[21px]">
               {translate("projectsPage.intro")}
             </p>
+            <p className="mt-5 text-base text-[#5c5961] sm:text-lg">
+              <Link href={withBasePath("/services/")} className="inline-flex items-center gap-1.5 font-medium text-[#1183D0] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1183D0] focus-visible:ring-offset-2">
+                {language === "es" ? "¿Quieres trabajar conmigo? Ver servicios de diseño UX/UI, desarrollo e IA" : "Want to work together? See UX/UI design, development & AI services"}
+                <span aria-hidden="true">→</span>
+              </Link>
+            </p>
           </div>
 
           <div className="mt-16 border-t border-[#141114]/15 pt-6">

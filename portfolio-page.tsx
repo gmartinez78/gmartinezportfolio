@@ -1581,6 +1581,11 @@ export default function PortfolioPage() {
             <Link href={withBasePath("/contact")}>{siteContent.nav.cta_label}</Link>
           </Button>
         </div>
+        <p className="mt-6 text-sm text-white/85 sm:text-base">
+          <Link href={withBasePath("/services/")} className="font-medium text-white underline decoration-white/50 underline-offset-4 transition-colors hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent">
+            {language === "es" ? "Ver servicios de diseño UX/UI, desarrollo e IA" : "See UX/UI design, development & AI services"}
+          </Link>
+        </p>
       </div>
     </section>
   );

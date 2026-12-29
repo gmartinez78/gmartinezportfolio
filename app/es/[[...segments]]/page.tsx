@@ -4,6 +4,7 @@ import { SOFTWARE_ARTICLE_PATHS } from "@/lib/custom-software-article-route";
 import { notFound } from "next/navigation";
 import PortfolioPage from "@/portfolio-page";
 import ProjectsPage from "@/app/projects/page";
+import ServicesPage from "@/app/services/services-page";
 import ResumePage from "@/app/resume/page";
 import ContactPage from "@/app/contact/page";
 import PrivacyPage from "@/app/privacy/page";
@@ -23,6 +24,7 @@ import studies from "@/content/case-studies.es.json";
 const pages = {
   "/": PortfolioPage,
   "/projects": ProjectsPage,
+  "/services": ServicesPage,
   "/resume": ResumePage,
   "/contact": ContactPage,
   "/privacy": PrivacyPage,
@@ -39,6 +41,7 @@ const pages = {
 const titles: Record<string, string> = {
   "/": "Diseño de producto, UX e IA",
   "/projects": "Proyectos de diseño de producto",
+  "/services": "Servicios de diseño UX/UI, web e IA",
   "/resume": "Currículum",
   "/contact": "Contacto",
   "/privacy": "Privacidad y cookies",
@@ -74,6 +77,36 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     type: study ? "article" : "website",
     noIndex: !spanishLaunch,
   });
+  if (path === "/services") {
+    const servicesMeta = buildMetadata({
+      title: "Servicios de diseño UX/UI, landing pages y consultoría de IA | Greddys Martínez",
+      description:
+        "Servicios de diseño UX/UI, diseño y desarrollo de landing pages, auditoría UX, auditoría de procesos, consultoría de adopción de IA y agentes de IA con Greddys Martínez.",
+      path: esPath,
+      image: "/images/og-services-es.png",
+      imageAlt: "Servicios de Greddys Martinez: diseño, desarrollo e IA, de la idea al lanzamiento",
+      keywords: [
+        "servicios de diseño UX/UI",
+        "diseñadora UX/UI freelance",
+        "diseño de landing pages",
+        "diseño y desarrollo de landing pages",
+        "auditoría UX",
+        "auditoría de accesibilidad web",
+        "auditoría de procesos",
+        "consultoría de inteligencia artificial",
+        "consultoría de adopción de IA",
+        "implementación de IA",
+        "agentes de IA",
+        "diseño de producto SaaS",
+        "diseño de pitch deck",
+        "diseño de identidad de marca",
+      ],
+      noIndex: !spanishLaunch,
+    });
+    return { ...servicesMeta, alternates: { ...servicesMeta.alternates, languages: spanishLaunch ? {
+      es: getAbsoluteUrl(esPath), en: getAbsoluteUrl("/services/"), "x-default": getAbsoluteUrl("/services/"),
+    } : undefined }, openGraph: { ...servicesMeta.openGraph, locale: "es_ES", alternateLocale: ["en_US"] } };
+  }
   return { ...meta, alternates: { ...meta.alternates, languages: spanishLaunch ? {
     es: getAbsoluteUrl(esPath), en: getAbsoluteUrl(localizedPath(path, "en")),
     "x-default": getAbsoluteUrl(localizedPath(path, "en")),
