@@ -114,6 +114,18 @@ function enhanceHome(main: HTMLElement) {
     }
   }
   mark(main.querySelector("#collaborators"));
+  const homeServices = main.querySelector<HTMLElement>("#services");
+  if (homeServices) {
+    mark(homeServices.querySelector("h2")?.parentElement);
+    homeServices.querySelector("h2 .font-playfair.italic")?.classList.add("site-highlight");
+    const grid = homeServices.querySelector<HTMLElement>("ul.grid");
+    if (grid) {
+      Array.from(grid.children).forEach((card, i) => {
+        mark(card, (i % 3) * 100);
+        card.querySelector("a")?.classList.add("site-card");
+      });
+    }
+  }
   const github = main.querySelector<HTMLElement>("#github");
   if (github) {
     mark(github.querySelector("h2")?.parentElement);

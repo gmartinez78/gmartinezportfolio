@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 import { buildMetadata } from "@/lib/seo";
 
 const base = buildMetadata({
-  title: "UX/UI Design Services, Landing Pages & AI Consulting | Greddys Martinez",
+  title: "UX/UI Design Services, Websites & AI Consulting | Greddys Martinez",
   description:
-    "UX/UI design services, landing page design & build, UX audits, process audits, AI adoption consulting and AI agents by senior product designer Greddys Martinez.",
+    "Product & SaaS UX/UI design, websites and landing pages, UX and accessibility audits, process audits and AI adoption, AI agents, and brand design by Greddys Martinez.",
   path: "/services",
   image: "/images/og-services.png",
   imageAlt: "Services by Greddys Martinez: design, build and AI, from idea to launch",

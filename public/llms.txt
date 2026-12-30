@@ -4,15 +4,17 @@
 
 ## Services
 
-- [Services (English)](https://greddys.com/services/): UX/UI design services, landing page design and build (Figma + React), UX and accessibility audits, mobile app UI/UX, Product & SaaS UX/UI design, Process & Workflow Audit, AI adoption consulting, AI implementation and AI agents, pitch deck and presentation design, brand identity and logo design, AI image generation and AI video generation.
-- [Servicios (Español)](https://greddys.com/es/services/): servicios de diseño UX/UI, diseño y desarrollo de landing pages, auditoría UX y de accesibilidad, diseño UI/UX de apps móviles, diseño UX/UI de producto y SaaS, auditoría de procesos y flujos de trabajo, consultoría de adopción de IA, implementación de IA y agentes de IA, diseño de pitch decks y presentaciones, identidad de marca y logotipo, y generación de imágenes y vídeos con IA.
+- [Services (English)](https://greddys.com/services/): six services by senior product designer Greddys Martinez: Product & SaaS UX/UI Design, Websites & Landing Pages, UX & Accessibility Audits, Process Audit & AI Adoption Consulting, AI Implementation & Agents, and Brand, Presentations & AI Visuals.
+- [Servicios (Español)](https://greddys.com/es/services/): seis servicios de la diseñadora de producto sénior Greddys Martinez: diseño UX/UI de producto y SaaS, webs y landing pages, auditorías UX y de accesibilidad, auditoría de procesos y adopción de IA, implementación de IA y agentes, y marca, presentaciones e imágenes con IA.
 
 ### Service summary
 
-- UX Audit: reviews a website or app interface for usability and WCAG accessibility.
-- Process & Workflow Audit: reviews how a company's teams work (processes, handoffs, bottlenecks, repetitive tasks) and where AI or automation fits.
-- AI Adoption Consulting: helps any business or team use AI in daily work such as presentations, documents, research and admin tasks.
-- AI Implementation & AI Agents: sets up AI assistants and agents for repeat tasks and designs AI features inside products.
+- Product & SaaS UX/UI Design (https://greddys.com/services/#saas-product): end-to-end product design for B2B SaaS, enterprise tools and mobile apps, including dashboards and design systems.
+- Websites & Landing Pages (https://greddys.com/services/#landing-page): websites and landing pages designed in Figma and built in React with AI-assisted development.
+- UX & Accessibility Audits (https://greddys.com/services/#ux-audit): reviews a website or app interface for usability and WCAG accessibility, with prioritized fixes.
+- Process Audit & AI Adoption Consulting (https://greddys.com/services/#process-audit): audits a company's internal processes, handoffs, bottlenecks and repetitive tasks, and helps teams adopt AI in daily work such as presentations, documents, research and admin tasks.
+- AI Implementation & Agents (https://greddys.com/services/#ai-implementation): sets up AI assistants and agents for repeat tasks and designs AI features inside products.
+- Brand, Presentations & AI Visuals (https://greddys.com/services/#brand-identity): brand identity and logo design, pitch decks and presentations, and AI-generated images and short videos.
 
 ## Portfolio
 

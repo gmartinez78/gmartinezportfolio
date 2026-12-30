@@ -26,6 +26,7 @@ import {
   usePublicSiteContent,
 } from "./lib/cms/public";
 import { BookACallLink } from "./components/book-a-call-link";
+import { HomeServicesSection } from "./components/home-services-section";
 import { withBasePath } from "./lib/site";
 import { spanishBlogEnabled, translatedArticleSlugs } from "./lib/i18n/spanish-routes";
 import { BLOG_POSTS_BY_RECENCY } from "./lib/blog-posts";
@@ -1591,7 +1592,7 @@ export default function PortfolioPage() {
     </section>
   );
 
-  const contentSections = [collaboratorsSection, githubProofSection, ...(language === "es" && !spanishBlogEnabled ? [] : [blogPreviewSection]), ctaSection];
+  const contentSections = [collaboratorsSection, <HomeServicesSection key="home-services" language={language} />, githubProofSection, ...(language === "es" && !spanishBlogEnabled ? [] : [blogPreviewSection]), ctaSection];
 
   return (
     <main className="bg-white text-[#3c3e3f] overflow-x-hidden lg:my-2 lg:mr-2 lg:overflow-clip lg:rounded-[28px] lg:border lg:border-[#e5eef7] lg:shadow-[0_10px_34px_rgba(14,41,81,0.06)]">

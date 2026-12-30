@@ -43,7 +43,7 @@ const pages = {
 const titles: Record<string, string> = {
   "/": "Diseño de producto, UX e IA",
   "/projects": "Proyectos de diseño de producto",
-  "/services": "Servicios de diseño UX/UI, web e IA",
+  "/services": "Servicios de diseño UX/UI, webs e IA",
   "/resume": "Currículum",
   "/contact": "Contacto",
   "/privacy": "Privacidad y cookies",
@@ -84,7 +84,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const servicesMeta = buildMetadata({
       title: "Servicios de diseño UX/UI, landing pages y consultoría de IA | Greddys Martínez",
       description:
-        "Servicios de diseño UX/UI, diseño y desarrollo de landing pages, auditoría UX, auditoría de procesos, consultoría de adopción de IA y agentes de IA con Greddys Martínez.",
+        "Diseño UX/UI de producto y SaaS, webs y landing pages, auditorías UX y de accesibilidad, auditoría de procesos y adopción de IA, agentes de IA y diseño de marca con Greddys Martinez.",
       path: esPath,
       image: "/images/og-services-es.png",
       imageAlt: "Servicios de Greddys Martinez: diseño, desarrollo e IA, de la idea al lanzamiento",

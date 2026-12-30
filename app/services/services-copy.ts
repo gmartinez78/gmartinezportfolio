@@ -7,10 +7,16 @@ export type CaseLink = { label: string; href: string };
 
 export type Service = {
   id: string;
+  /** Old service anchors that now point to this merged service. */
+  aliases?: string[];
+  /** One-line description used on the homepage services section. */
+  summary: string;
   title: string;
   accent: string;
   description: string;
   included: string[];
+  /** 3–4 short bullets shown on the compact service card. */
+  highlights: string[];
   proof?: string;
   cases?: CaseLink[];
   note?: string;
@@ -34,6 +40,12 @@ export type ServicesCopy = {
   faqNav: string;
   includedLabel: string;
   relatedLabel: string;
+  seeDetails: string;
+  dialogClose: string;
+  dialogContact: string;
+  dialogProcessLabel: string;
+  dialogResultLabel: string;
+  cardCta: string;
   groups: ServiceGroup[];
   processEyebrow: string;
   processTitle: string;
@@ -80,81 +92,44 @@ const en: ServicesCopy = {
     nayya: "Nayya benefits experience on a mobile phone",
     flock: "Flock design system components",
   },
-  groupNavLabel: "Service groups",
+  groupNavLabel: "Services",
   howIWorkNav: "How I work",
   faqNav: "FAQ",
   includedLabel: "What's included",
   relatedLabel: "Related work",
+  cardCta: "Book a 20-min call",
+  seeDetails: "See details",
+  dialogClose: "Close",
+  dialogContact: "Contact me",
+  dialogProcessLabel: "How we'll work",
+  dialogResultLabel: "Result",
   groups: [
     {
-      id: "design-build",
-      eyebrow: "Design & build",
-      title: "Websites, products and",
-      accent: "interfaces",
+      id: "services-list",
+      eyebrow: "Services",
+      title: "Six ways I can",
+      accent: "help your team",
       services: [
         {
-          id: "landing-page",
-          title: "Landing Page Design & Build",
-          accent: "Figma + React",
-          description:
-            "A landing page that explains your product fast and turns visitors into sign-ups or demo requests. I design it in Figma and build it in React (TypeScript, CSS), so what you approve is what goes live.",
-          included: [
-            "Clear page structure: value proposition, proof, features, objections, call to action",
-            "Desktop, tablet and mobile layouts designed for each size",
-            "Accessible patterns (WCAG): contrast, focus states, readable type",
-            "Reusable components and clean, responsive source code",
-          ],
-          cases: [
-            { label: "Protecta: brand & bilingual website", href: "/projects/protecta/" },
-            { label: "My portfolio, designed and built in code", href: "/projects/personal-portfolio/" },
-          ],
-        },
-        {
-          id: "ux-audit",
-          title: "UX Audit",
-          accent: "website & app interfaces",
-          description:
-            "An audit of your website or app interface. If visitors struggle to complete tasks, I review the screens and user flows for usability and accessibility: navigation, layout, readability, interaction patterns, error messages and WCAG compliance. Each issue is rated by user impact and effort.",
-          included: [
-            "Usability review of screens, navigation, forms and user flows",
-            "Review of layout, visual hierarchy, content clarity and error states",
-            "Accessibility findings against WCAG: contrast, keyboard navigation, focus states and screen reader support",
-            "Annotated screens with each issue and why it matters",
-            "A prioritized list of interface fixes: quick wins vs. bigger changes",
-          ],
-          note: "This audit covers your digital interface. For your company's internal processes, see Process & Workflow Audit.",
-          proof: "In the I-9 and E-Verify redesign, completion went from 69% to 81% after launch.",
-          cases: [
-            { label: "Flock accessibility & design system audit", href: "/projects/flock-accessibility-system/" },
-            { label: "I-9 & E-Verify integration", href: "/projects/i9-everify-integration/" },
-          ],
-        },
-        {
-          id: "mobile-app",
-          title: "Mobile App UI/UX Design",
-          accent: "iOS & Android",
-          description:
-            "Clear, polished mobile screens your users understand and your developers can build. I design iOS and Android app UI/UX in Figma, starting from your core user flow, with real states (empty, loading, error) so the design holds up in development.",
-          included: [
-            "User flow and screen map before visual design",
-            "Clean, modern UI for iOS and Android",
-            "Clickable Figma prototype",
-            "Component library and developer handoff",
-            "Accessible choices: contrast, touch targets, readable type",
-          ],
-        },
-        {
           id: "saas-product",
+          aliases: ["mobile-app"],
           title: "Product & SaaS UX/UI Design",
-          accent: "design systems & dashboards",
+          accent: "design systems, dashboards & mobile apps",
+          summary: "B2B SaaS, dashboards, design systems and mobile app UI, from research to handoff.",
           description:
-            "End-to-end product design for B2B SaaS and enterprise tools: complex workflows, data-heavy dashboards and design systems that keep product and engineering teams aligned.",
+            "End-to-end product design for B2B SaaS, enterprise tools and mobile apps: complex workflows, data-heavy dashboards and design systems that keep product and engineering aligned.",
           included: [
-            "UX research, problem framing and user flows",
-            "Wireframes, prototypes and high-fidelity UI",
+            "UX research, user flows and clickable prototypes",
+            "High-fidelity UI for web, iOS and Android",
             "Dashboard and data-heavy interface design",
-            "Design system components and patterns",
-            "Collaboration with product and engineering through delivery",
+            "Design system components and developer handoff",
+          ],
+
+          highlights: [
+            "UX research, flows and prototypes",
+            "High-fidelity UI for web and mobile",
+            "Dashboards and data-heavy screens",
+            "Design system and developer handoff",
           ],
           proof: "67% of users who received matching Nayya recommendations enrolled in a plan, and redesigned Paychex HR flows led to 9,000+ fewer support calls a year.",
           cases: [
@@ -163,52 +138,90 @@ const en: ServicesCopy = {
             { label: "I-9 & E-Verify integration", href: "/projects/i9-everify-integration/" },
           ],
         },
-      ],
-    },
-    {
-      id: "ai",
-      eyebrow: "AI",
-      title: "Adopt AI and put it",
-      accent: "to work",
-      services: [
         {
-          id: "process-audit",
-          title: "Process & Workflow Audit",
-          accent: "improve how your team works",
+          id: "landing-page",
+          title: "Websites & Landing Pages",
+          accent: "designed in Figma, built in React",
+          summary: "Websites and landing pages designed in Figma and built in React, ready to launch.",
           description:
-            "I audit how your teams actually work, from the first step to the handoff between people, departments and tools. Together we find bottlenecks and repetitive work, and I recommend where to improve the process and where AI or automation fits, with a prioritized roadmap.",
+            "Websites and landing pages that explain your product fast and turn visitors into sign-ups or demo requests. I design them in Figma and build them in React with AI-assisted development, so what you approve is what goes live.",
           included: [
-            "Interviews with the people involved to understand how work gets done today",
-            "A map of current processes, tools, responsibilities and handoffs",
-            "Bottlenecks, delays, repetitive tasks and manual workarounds",
-            "Recommended process improvements, and where AI or automation does or doesn't fit",
-            "A prioritized roadmap of improvements",
+            "Clear structure: value proposition, proof, features, call to action",
+            "Desktop, tablet and mobile layouts designed for each size",
+            "Accessible patterns (WCAG): contrast, focus states, readable type",
+            "Responsive React build with clean, reusable components",
+          ],
+
+          highlights: [
+            "Clear structure and call to action",
+            "Desktop, tablet and mobile layouts",
+            "Accessible (WCAG) patterns",
+            "Responsive build in React",
           ],
           cases: [
-            { label: "Calendar Keeper: clinical scheduling discovery", href: "/projects/calendar-keeper/" },
-            { label: "Self-service access & role management", href: "/benefits/" },
+            { label: "Protecta: brand & bilingual website", href: "/projects/protecta/" },
+            { label: "My portfolio, designed and built in code", href: "/projects/personal-portfolio/" },
+          ],
+        },
+        {
+          id: "ux-audit",
+          title: "UX & Accessibility Audits",
+          accent: "website & app interfaces, WCAG",
+          summary: "A usability and WCAG accessibility review of your website or app, with prioritized fixes.",
+          description:
+            "If visitors struggle to complete tasks, I review your website or app interface for usability and accessibility: navigation, layout, readability, interaction patterns and error messages. Each issue is rated by user impact and effort.",
+          included: [
+            "Usability review of screens, navigation, forms and user flows",
+            "Accessibility findings against WCAG: contrast, keyboard, focus, screen readers",
+            "Annotated screens with each issue and why it matters",
+            "A prioritized list of fixes: quick wins vs. bigger changes",
+          ],
+
+          highlights: [
+            "Usability review of screens and flows",
+            "WCAG accessibility check",
+            "Annotated screens with each issue",
+            "Prioritized list of fixes",
+          ],
+          note: "This audit covers your digital interface. For your company's internal processes, see Process Audit & AI Adoption Consulting.",
+          proof: "In the I-9 and E-Verify redesign, completion went from 69% to 81% after launch.",
+          cases: [
+            { label: "Flock accessibility & design system audit", href: "/projects/flock-accessibility-system/" },
             { label: "I-9 & E-Verify integration", href: "/projects/i9-everify-integration/" },
           ],
         },
         {
-          id: "ai-adoption",
-          title: "AI Adoption Consulting",
-          accent: "AI in your daily work",
+          id: "process-audit",
+          aliases: ["ai-adoption"],
+          title: "Process Audit & AI Adoption Consulting",
+          accent: "improve how your team works",
+          summary: "An audit of your company's internal processes, plus a practical plan to adopt AI in daily work.",
           description:
-            "Want your team to use AI in daily work, but don't know which tools to choose or where to start? I help businesses, startups and teams adopt AI in a practical way: presentations, documents, research and everyday workflows.",
+            "I audit how your teams actually work, from the first step to the handoff between people, departments and tools. Together we find bottlenecks and repetitive work, and I help your team adopt AI where it saves the most time, with a prioritized roadmap.",
           included: [
-            "A review of your daily tasks to find where AI saves the most time",
-            "AI tool recommendations for your needs",
-            "AI-assisted workflows for content, presentations, documents, research and admin tasks",
-            "Prompt guides and team training",
-            "A prioritized adoption roadmap",
+            "Interviews and a map of current processes, tools and handoffs",
+            "Bottlenecks, delays, repetitive tasks and manual workarounds",
+            "AI tool recommendations and AI-assisted workflows for presentations, documents, research and admin tasks",
+            "Prompt guides, team training and a prioritized roadmap",
           ],
-          note: "Hands-on adoption consulting for any business or team, not software or API development.",
+
+          highlights: [
+            "Map of processes, tools and handoffs",
+            "Bottlenecks and repetitive tasks",
+            "AI tool recommendations and workflows",
+            "Team training and a prioritized roadmap",
+          ],
+          note: "Hands-on consulting for any business or team, not software or API development.",
+          cases: [
+            { label: "Calendar Keeper: clinical scheduling discovery", href: "/projects/calendar-keeper/" },
+            { label: "Self-service access & role management", href: "/benefits/" },
+          ],
         },
         {
           id: "ai-implementation",
-          title: "AI Implementation & AI Agents",
+          title: "AI Implementation & Agents",
           accent: "from idea to working setup",
+          summary: "AI assistants and agents for repeat tasks, and AI features designed into your product.",
           description:
             "I set up AI assistants and agents that take repeat work off your team's plate, and I design AI features inside products so people understand what the AI does and stay in control.",
           included: [
@@ -217,76 +230,44 @@ const en: ServicesCopy = {
             "Design of AI product features: clear inputs, useful feedback, review and recovery",
             "Documentation so your team can keep using and improving the setup",
           ],
+
+          highlights: [
+            "AI agents for repeat tasks",
+            "Connected to the tools you already use",
+            "AI features designed into your product",
+            "Documentation for your team",
+          ],
           cases: [
             { label: "Nayya AI benefits integration", href: "/projects/nayya-ai-benefits/" },
             { label: "Social growth agent", href: "/social-growth-agent/" },
           ],
         },
         {
-          id: "ai-images",
-          title: "AI Image Generation",
-          accent: "on-brand visuals",
-          description:
-            "On-brand visuals for your product without repeating the same stock photos. I create AI-generated images guided by your colors, products and visual references, then review and select them to keep your brand consistent.",
-          included: [
-            "Images in one consistent visual style",
-            "Visual direction based on your brand assets and references",
-            "Formats for your website, social media and marketing",
-            "Visual style guide for larger sets",
-          ],
-          cases: [{ label: "Mug shop: from paper sketches to 25 designs", href: "/projects/venezuelan-mug-shop/" }],
-        },
-        {
-          id: "ai-video",
-          title: "AI Video Generation",
-          accent: "short clips for brand & social",
-          description:
-            "Short videos that bring your brand or product to life on social media, ads or your website. I create original AI-generated video clips guided by your brief, brand colors and visual references, reviewed and edited for a consistent look.",
-          included: [
-            "Short clips of 5 to 15 seconds for brand, product or social content",
-            "Vertical 9:16 or horizontal 16:9 video",
-            "Edited MP4 files ready to publish",
-            "A combined video and cover frames for larger sets",
-          ],
-          note: "Original visuals only: no real people's likeness or copyrighted characters.",
-          cases: [{ label: "Bringing dreams to life with AI (blog)", href: "/blog/bringing-dreams-to-life-with-ai/" }],
-        },
-      ],
-    },
-    {
-      id: "brand-presentations",
-      eyebrow: "Brand & presentations",
-      title: "Make your message",
-      accent: "memorable",
-      services: [
-        {
-          id: "pitch-deck",
-          title: "Pitch Deck & Presentation Design",
-          accent: "clear slides, clear story",
-          description:
-            "Need investors or customers to understand your startup or SaaS product from the first few slides? I turn your content into a clear, polished pitch deck or presentation in Figma, with a clear visual hierarchy, readable text and a design that matches your brand.",
-          included: [
-            "Slide structure built around your message",
-            "Consistent layouts, typography and visual hierarchy",
-            "Graphics or icons where they help the story",
-            "An editable template for future decks",
-          ],
-        },
-        {
           id: "brand-identity",
-          title: "Brand Identity & Logo Design",
-          accent: "a consistent look from day one",
+          aliases: ["pitch-deck", "ai-images", "ai-video"],
+          title: "Brand, Presentations & AI Visuals",
+          accent: "a consistent look, from logo to slides",
+          summary: "Brand identity and logo, pitch decks and presentations, and AI-generated images and video.",
           description:
-            "Launching a new business and need people to recognize and remember it? I design a distinctive logo and brand identity, with each concept based on your customers and the personality you want your brand to show. I've been doing brand and graphic design since 2014.",
+            "A distinctive logo and brand identity, clear pitch decks and presentations, and on-brand AI-generated images and short videos, so your business looks consistent everywhere it shows up.",
           included: [
-            "Logo concepts and a refined final logo",
-            "Color palette and typography",
-            "Basic logo usage",
-            "Full brand identity with a brand guide and brand applications",
+            "Logo concepts, refined final logo, color palette and typography",
+            "Brand guide and brand applications",
+            "Pitch deck and presentation design, with an editable template",
+            "AI images and short videos (5 to 15 seconds) in one consistent style",
           ],
+
+          highlights: [
+            "Logo, color palette and typography",
+            "Brand guide and applications",
+            "Pitch decks and presentations",
+            "AI images and short videos",
+          ],
+          note: "Original AI visuals only: no real people's likeness or copyrighted characters.",
           cases: [
             { label: "Protecta: brand & bilingual website", href: "/projects/protecta/" },
             { label: "Classical Word: brand & editorial trifold", href: "/classical-word/" },
+            { label: "Mug shop: from paper sketches to 25 designs", href: "/projects/venezuelan-mug-shop/" },
           ],
         },
       ],
@@ -309,27 +290,24 @@ const en: ServicesCopy = {
       title: "Founders & startups",
       text: "Launching a product, website or brand and need it to look clear and credible from the start.",
       services: [
-        { label: "Landing Page Design & Build", href: "#landing-page" },
-        { label: "Pitch Deck & Presentation Design", href: "#pitch-deck" },
-        { label: "Brand Identity & Logo Design", href: "#brand-identity" },
+        { label: "Websites & Landing Pages", href: "#landing-page" },
+        { label: "Brand, Presentations & AI Visuals", href: "#brand-identity" },
       ],
     },
     {
       title: "Product & SaaS teams",
       text: "Improving an existing product, untangling complex workflows or making the interface more accessible.",
       services: [
-        { label: "UX Audit", href: "#ux-audit" },
         { label: "Product & SaaS UX/UI Design", href: "#saas-product" },
-        { label: "Mobile App UI/UX Design", href: "#mobile-app" },
+        { label: "UX & Accessibility Audits", href: "#ux-audit" },
       ],
     },
     {
       title: "Companies & teams",
       text: "Looking at how the business works today and where AI can save time in everyday tasks.",
       services: [
-        { label: "Process & Workflow Audit", href: "#process-audit" },
-        { label: "AI Adoption Consulting", href: "#ai-adoption" },
-        { label: "AI Implementation & AI Agents", href: "#ai-implementation" },
+        { label: "Process Audit & AI Adoption Consulting", href: "#process-audit" },
+        { label: "AI Implementation & Agents", href: "#ai-implementation" },
       ],
     },
   ],
@@ -346,8 +324,7 @@ const en: ServicesCopy = {
   aboutTitle: "UX/UI design, development and AI,",
   aboutAccent: "from one person.",
   aboutParagraphs: [
-    "Greddys Martinez is a senior product designer and UX/UI designer based in Málaga, Spain, who works remotely with clients worldwide, in English and Spanish. She offers UX/UI design services for websites, mobile apps and B2B SaaS products, landing page design and build in Figma and React, UX and accessibility audits, and product design with design systems and dashboards.",
-    "For companies and teams, she runs Process & Workflow Audits of internal processes, offers AI adoption consulting to bring AI into daily work such as presentations, documents and research, and sets up AI implementation and AI agents. She also designs pitch decks and presentations, brand identity and logos, and creates AI-generated images and videos.",
+    "Greddys Martinez is a senior product designer and UX/UI designer based in Málaga, Spain, who works remotely with clients worldwide, in English and Spanish. She offers six services: Product & SaaS UX/UI design (including design systems, dashboards and mobile apps), websites and landing pages designed in Figma and built in React, UX and accessibility audits, process audits with AI adoption consulting for companies and teams, AI implementation and AI agents, and brand identity, presentations and AI-generated images and video.",
   ],
   aboutFacts: [
     { label: "Experience", value: "10+ years in UX/UI, B2B SaaS and accessibility" },
@@ -362,7 +339,7 @@ const en: ServicesCopy = {
   faqs: [
     {
       q: "What services does Greddys Martinez offer?",
-      a: "Greddys Martinez offers UX/UI design services for websites, mobile apps and SaaS products, landing page design and build, UX and accessibility audits, Product & SaaS UX/UI design, Process & Workflow Audits, AI adoption consulting, AI implementation and AI agents, pitch deck and presentation design, brand identity and logo design, and AI image and video generation.",
+      a: "Greddys Martinez offers six services: Product & SaaS UX/UI design, websites and landing pages, UX and accessibility audits, process audit and AI adoption consulting, AI implementation and AI agents, and brand, presentations and AI visuals.",
     },
     {
       q: "How do we start?",
@@ -370,19 +347,15 @@ const en: ServicesCopy = {
     },
     {
       q: "Do you only design, or do you also build?",
-      a: "Both. I design in Figma and also build websites and front-end in React, with AI-assisted development. For landing pages, what you approve is what goes live.",
+      a: "Both. I design in Figma and also build websites and front-end in React, with AI-assisted development. For websites and landing pages, what you approve is what goes live.",
     },
     {
       q: "What is the difference between a UX audit and a process audit?",
-      a: "A UX audit reviews your website or app interface: usability and WCAG accessibility. A Process & Workflow Audit reviews how your teams work: processes, handoffs, bottlenecks and repetitive tasks, and where AI or automation fits.",
+      a: "A UX and accessibility audit reviews your website or app interface: usability and WCAG accessibility. A process audit reviews how your teams work: processes, handoffs, bottlenecks and repetitive tasks, and where AI or automation fits.",
     },
     {
-      q: "What does AI adoption consulting include?",
-      a: "AI adoption consulting helps your team use AI in daily work. It includes a review of your daily tasks, AI tool recommendations, AI-assisted workflows for presentations, documents, research and admin tasks, prompt guides, team training and a prioritized adoption roadmap.",
-    },
-    {
-      q: "Is AI adoption consulting only for tech companies?",
-      a: "No. It works for any business, startup or team that wants to use AI in daily work, such as presentations, documents, research and admin tasks.",
+      q: "What does process audit and AI adoption consulting include?",
+      a: "It includes interviews with your team, a map of your current processes, tools and handoffs, and a list of bottlenecks and repetitive tasks. It also covers AI tool recommendations, AI-assisted workflows for presentations, documents, research and admin tasks, prompt guides, team training and a prioritized roadmap. It works for any business, startup or team, not only tech companies.",
     },
     {
       q: "How is a project planned?",
@@ -397,15 +370,12 @@ const en: ServicesCopy = {
   ctaAccent: "Let's talk.",
   ctaText: "Tell me what you need and I'll suggest the best way to approach it.",
   visualAlts: {
-    "landing-page": "Protecta bilingual website shown on a laptop and phone",
-    "ux-audit": "Flock design system components, colors and accessibility states",
-    "mobile-app": "Nayya benefits experience shown on a mobile phone",
-    "saas-product": "Nayya AI benefits recommendations shown on a laptop",
-    "process-audit": "Calendar Keeper scheduling workflow map",
-    "ai-implementation": "Nayya AI assistant conversation helping an employee with benefits",
-    "ai-images": "Venezuelan-themed mug designs created with AI assistance",
-    "ai-video": "Still from an AI-generated video: a dragon over a burning city",
-    "brand-identity": "Classical Word Arabic Institute trifold brochure",
+    "saas-product": "Laptop showing a SaaS analytics dashboard, a phone with a mobile app and a tablet with design system components on a desk",
+    "landing-page": "Desktop monitor, laptop and phone showing the same website landing page layout, with a code editor on the laptop",
+    "ux-audit": "Laptop showing a website interface with highlighted usability issues, printed wireframes, sticky notes and a magnifying glass",
+    "process-audit": "Hand drawing a process flow on paper with sticky notes, next to a laptop showing an AI assistant",
+    "ai-implementation": "Laptop showing an AI assistant chat next to a tablet showing a workflow of connected AI agent steps",
+    "brand-identity": "Brand identity sheets with logo sketches and color swatches, presentation slides and a tablet with abstract AI-generated artwork",
   },
   toolTasks: ["Presentations", "Documents", "Research", "Admin tasks"],
 };
@@ -431,24 +401,66 @@ const es: ServicesCopy = {
   faqNav: "Preguntas frecuentes",
   includedLabel: "Qué incluye",
   relatedLabel: "Trabajos relacionados",
+  cardCta: "Reserva una llamada de 20 min",
+  seeDetails: "Ver detalles",
+  dialogClose: "Cerrar",
+  dialogContact: "Escríbeme",
+  dialogProcessLabel: "Cómo trabajaremos",
+  dialogResultLabel: "Resultado",
   groups: [
     {
-      id: "design-build",
-      eyebrow: "Diseño y desarrollo",
-      title: "Webs, productos e",
-      accent: "interfaces",
+      id: "services-list",
+      eyebrow: "Servicios",
+      title: "Seis formas de",
+      accent: "ayudar a tu equipo",
       services: [
         {
-          id: "landing-page",
-          title: "Diseño y desarrollo de landing pages",
-          accent: "Figma + React",
+          id: "saas-product",
+          aliases: ["mobile-app"],
+          title: "Diseño UX/UI de producto y SaaS",
+          accent: "sistemas de diseño, dashboards y apps móviles",
+          summary: "SaaS B2B, dashboards, sistemas de diseño e interfaces de apps móviles, de la investigación a la entrega.",
           description:
-            "Una landing page que explica tu producto en segundos y convierte visitas en registros o solicitudes de demo. La diseño en Figma y la desarrollo en React (TypeScript, CSS), así que lo que apruebas es exactamente lo que se publica.",
+            "Diseño de producto de principio a fin para SaaS B2B, herramientas empresariales y apps móviles: flujos complejos, dashboards con muchos datos y sistemas de diseño que mantienen alineados a los equipos de producto y desarrollo.",
           included: [
-            "Estructura clara: propuesta de valor, pruebas, funcionalidades, objeciones y llamada a la acción",
+            "Investigación UX, flujos de usuario y prototipos clicables",
+            "Interfaz de alta fidelidad para web, iOS y Android",
+            "Diseño de dashboards e interfaces con muchos datos",
+            "Componentes del sistema de diseño y entrega a desarrollo",
+          ],
+
+          highlights: [
+            "Investigación UX, flujos y prototipos",
+            "Interfaz de alta fidelidad para web y móvil",
+            "Dashboards y pantallas con muchos datos",
+            "Sistema de diseño y entrega a desarrollo",
+          ],
+          proof: "El 67 % de los usuarios que recibieron recomendaciones de Nayya acordes a su perfil contrataron un plan, y el rediseño de los flujos de RR. HH. de Paychex redujo en más de 9.000 las llamadas a soporte al año.",
+          cases: [
+            { label: "Integración de beneficios con IA en Nayya", href: "/projects/nayya-ai-benefits/" },
+            { label: "Accesos y gestión de roles en autoservicio", href: "/benefits/" },
+            { label: "Integración de I-9 y E-Verify", href: "/projects/i9-everify-integration/" },
+          ],
+        },
+        {
+          id: "landing-page",
+          title: "Webs y landing pages",
+          accent: "diseñadas en Figma, desarrolladas en React",
+          summary: "Webs y landing pages diseñadas en Figma y desarrolladas en React, listas para publicar.",
+          description:
+            "Webs y landing pages que explican tu producto en segundos y convierten visitas en registros o solicitudes de demo. Las diseño en Figma y las desarrollo en React con ayuda de IA, así que lo que apruebas es exactamente lo que se publica.",
+          included: [
+            "Estructura clara: propuesta de valor, pruebas, funcionalidades y llamada a la acción",
             "Versiones de escritorio, tablet y móvil diseñadas para cada tamaño",
             "Patrones accesibles (WCAG): contraste, estados de foco y tipografía legible",
-            "Componentes reutilizables y código fuente limpio y responsive",
+            "Desarrollo responsive en React con componentes limpios y reutilizables",
+          ],
+
+          highlights: [
+            "Estructura clara y llamada a la acción",
+            "Versiones de escritorio, tablet y móvil",
+            "Patrones accesibles (WCAG)",
+            "Desarrollo responsive en React",
           ],
           cases: [
             { label: "Protecta: marca y web bilingüe", href: "/projects/protecta/" },
@@ -457,18 +469,25 @@ const es: ServicesCopy = {
         },
         {
           id: "ux-audit",
-          title: "Auditoría UX",
-          accent: "interfaces de webs y apps",
+          title: "Auditorías UX y de accesibilidad",
+          accent: "interfaces de webs y apps, WCAG",
+          summary: "Revisión de usabilidad y accesibilidad (WCAG) de tu web o app, con mejoras priorizadas.",
           description:
-            "Una auditoría de la interfaz de tu web o app. Si a tus usuarios les cuesta completar tareas, reviso las pantallas y los flujos desde la usabilidad y la accesibilidad: navegación, maquetación, legibilidad, patrones de interacción, mensajes de error y cumplimiento de las WCAG. Cada problema se valora según su impacto en el usuario y el esfuerzo necesario para resolverlo.",
+            "Si a tus usuarios les cuesta completar tareas, reviso la interfaz de tu web o app desde la usabilidad y la accesibilidad: navegación, maquetación, legibilidad, patrones de interacción y mensajes de error. Cada problema se valora según su impacto en el usuario y el esfuerzo necesario.",
           included: [
-            "Revisión de usabilidad de pantallas, navegación, formularios y flujos de usuario",
-            "Revisión de maquetación, jerarquía visual, claridad del contenido y estados de error",
-            "Hallazgos de accesibilidad según las WCAG: contraste, navegación por teclado, estados de foco y lectores de pantalla",
+            "Revisión de usabilidad de pantallas, navegación, formularios y flujos",
+            "Hallazgos de accesibilidad según las WCAG: contraste, teclado, foco y lectores de pantalla",
             "Pantallas anotadas con cada problema y por qué importa",
-            "Lista priorizada de mejoras de la interfaz: cambios rápidos frente a cambios mayores",
+            "Lista priorizada de mejoras: cambios rápidos frente a cambios mayores",
           ],
-          note: "Esta auditoría se centra en tu interfaz digital. Para los procesos internos de tu empresa, consulta la Auditoría de procesos y flujos de trabajo.",
+
+          highlights: [
+            "Revisión de usabilidad de pantallas y flujos",
+            "Revisión de accesibilidad WCAG",
+            "Pantallas anotadas con cada problema",
+            "Lista priorizada de mejoras",
+          ],
+          note: "Esta auditoría se centra en tu interfaz digital. Para los procesos internos de tu empresa, consulta la Auditoría de procesos y adopción de IA.",
           proof: "En el rediseño de I-9 y E-Verify, la tasa de finalización pasó del 69 % al 81 % tras el lanzamiento.",
           cases: [
             { label: "Flock: auditoría de accesibilidad y sistema de diseño", href: "/projects/flock-accessibility-system/" },
@@ -476,92 +495,51 @@ const es: ServicesCopy = {
           ],
         },
         {
-          id: "mobile-app",
-          title: "Diseño UI/UX de apps móviles",
-          accent: "iOS y Android",
-          description:
-            "Pantallas móviles claras y cuidadas, que tus usuarios entienden y tus desarrolladores pueden construir. Diseño la UI/UX de apps iOS y Android en Figma a partir del flujo principal, con los estados reales (vacío, carga, error) para que el diseño funcione también en desarrollo.",
-          included: [
-            "Flujo de usuario y mapa de pantallas antes del diseño visual",
-            "Interfaz limpia y moderna para iOS y Android",
-            "Prototipo clicable en Figma",
-            "Biblioteca de componentes y entrega a desarrollo",
-            "Decisiones accesibles: contraste, tamaño de los elementos táctiles y tipografía legible",
-          ],
-        },
-        {
-          id: "saas-product",
-          title: "Diseño UX/UI de producto y SaaS",
-          accent: "sistemas de diseño y dashboards",
-          description:
-            "Diseño de producto de principio a fin para SaaS B2B y herramientas empresariales: flujos complejos, dashboards con muchos datos y sistemas de diseño que mantienen alineados a los equipos de producto y desarrollo.",
-          included: [
-            "Investigación UX, definición del problema y flujos de usuario",
-            "Wireframes, prototipos e interfaz de alta fidelidad",
-            "Diseño de dashboards e interfaces con muchos datos",
-            "Componentes y patrones del sistema de diseño",
-            "Colaboración con producto y desarrollo hasta la entrega",
-          ],
-          proof: "El 67 % de los usuarios que recibieron recomendaciones de Nayya acordes a su perfil contrataron un plan, y los flujos de RR. HH. rediseñados en Paychex redujeron en más de 9.000 las llamadas a soporte al año.",
-          cases: [
-            { label: "Integración de beneficios con IA en Nayya", href: "/projects/nayya-ai-benefits/" },
-            { label: "Accesos y gestión de roles en autoservicio", href: "/benefits/" },
-            { label: "Integración de I-9 y E-Verify", href: "/projects/i9-everify-integration/" },
-          ],
-        },
-      ],
-    },
-    {
-      id: "ai",
-      eyebrow: "IA",
-      title: "Adopta la IA y ponla",
-      accent: "a trabajar",
-      services: [
-        {
           id: "process-audit",
-          title: "Auditoría de procesos y flujos de trabajo",
+          aliases: ["ai-adoption"],
+          title: "Auditoría de procesos y adopción de IA",
           accent: "mejora cómo trabaja tu equipo",
+          summary: "Auditoría de los procesos internos de tu empresa y un plan práctico para adoptar la IA en el día a día.",
           description:
-            "Analizo cómo trabajan realmente tus equipos, desde el primer paso hasta el traspaso entre personas, departamentos y herramientas. Juntos detectamos cuellos de botella y tareas repetitivas, y te recomiendo dónde mejorar el proceso y dónde encaja la IA o la automatización, con una hoja de ruta priorizada.",
+            "Analizo cómo trabajan realmente tus equipos, desde el primer paso hasta el traspaso entre personas, departamentos y herramientas. Juntos detectamos cuellos de botella y tareas repetitivas, y ayudo a tu equipo a adoptar la IA donde más tiempo ahorra, con una hoja de ruta priorizada.",
           included: [
-            "Entrevistas con las personas implicadas para entender cómo se trabaja hoy",
-            "Mapa de los procesos, herramientas, responsabilidades y traspasos actuales",
-            "Cuellos de botella, retrasos, tareas repetitivas y soluciones manuales improvisadas",
-            "Mejoras de proceso recomendadas, y dónde encaja o no la IA o la automatización",
-            "Hoja de ruta priorizada de mejoras",
+            "Entrevistas y mapa de los procesos, herramientas y traspasos actuales",
+            "Cuellos de botella, retrasos, tareas repetitivas y soluciones manuales",
+            "Recomendaciones de herramientas de IA y flujos asistidos por IA para presentaciones, documentos, investigación y tareas administrativas",
+            "Guías de prompts, formación del equipo y hoja de ruta priorizada",
           ],
+
+          highlights: [
+            "Mapa de procesos, herramientas y traspasos",
+            "Cuellos de botella y tareas repetitivas",
+            "Herramientas y flujos de IA recomendados",
+            "Formación del equipo y hoja de ruta",
+          ],
+          note: "Consultoría práctica para cualquier empresa o equipo; no incluye desarrollo de software ni de APIs.",
           cases: [
             { label: "Calendar Keeper: investigación sobre agendas clínicas", href: "/projects/calendar-keeper/" },
             { label: "Accesos y gestión de roles en autoservicio", href: "/benefits/" },
-            { label: "Integración de I-9 y E-Verify", href: "/projects/i9-everify-integration/" },
           ],
-        },
-        {
-          id: "ai-adoption",
-          title: "Consultoría de adopción de IA",
-          accent: "IA en tu trabajo diario",
-          description:
-            "¿Quieres que tu equipo use la IA en el día a día, pero no sabes qué herramientas elegir ni por dónde empezar? Ayudo a empresas, startups y equipos a adoptar la IA de forma práctica: presentaciones, documentos, investigación y tareas cotidianas.",
-          included: [
-            "Revisión de tus tareas diarias para ver dónde ahorra más tiempo la IA",
-            "Recomendación de herramientas de IA según tus necesidades",
-            "Flujos de trabajo asistidos por IA para contenido, presentaciones, documentos, investigación y tareas administrativas",
-            "Guías de prompts y formación para el equipo",
-            "Hoja de ruta de adopción priorizada",
-          ],
-          note: "Consultoría práctica de adopción para cualquier empresa o equipo; no incluye desarrollo de software ni de APIs.",
         },
         {
           id: "ai-implementation",
-          title: "Implementación de IA y agentes de IA",
+          title: "Implementación de IA y agentes",
           accent: "de la idea a una solución que funciona",
+          summary: "Asistentes y agentes de IA para tareas repetitivas, y funciones de IA diseñadas dentro de tu producto.",
           description:
-            "Configuro asistentes y agentes de IA que liberan a tu equipo de las tareas repetitivas, y diseño funciones de IA dentro de productos para que las personas entiendan qué hace la IA y mantengan el control.",
+            "Configuro asistentes y agentes de IA que liberan a tu equipo de las tareas repetitivas, y diseño funciones de IA dentro de los productos para que las personas entiendan qué hace la IA y mantengan el control.",
           included: [
             "Configuración de agentes o asistentes de IA sencillos para tareas repetitivas",
             "Flujos de IA conectados con las herramientas que tu equipo ya usa",
-            "Diseño de funciones de IA en productos: entradas claras, feedback útil, revisión y recuperación ante errores",
-            "Documentación para que tu equipo pueda seguir usando y mejorando la solución",
+            "Diseño de funciones de IA en productos: entradas claras, feedback útil, revisión y recuperación",
+            "Documentación para que tu equipo siga usando y mejorando la solución",
+          ],
+
+          highlights: [
+            "Agentes de IA para tareas repetitivas",
+            "Conectados con las herramientas que ya usas",
+            "Funciones de IA diseñadas en tu producto",
+            "Documentación para tu equipo",
           ],
           cases: [
             { label: "Integración de beneficios con IA en Nayya", href: "/projects/nayya-ai-benefits/" },
@@ -569,70 +547,31 @@ const es: ServicesCopy = {
           ],
         },
         {
-          id: "ai-images",
-          title: "Generación de imágenes con IA",
-          accent: "imágenes fieles a tu marca",
-          description:
-            "Imágenes fieles a tu marca para tu producto, sin repetir siempre las mismas fotos de stock. Creo imágenes con IA guiándome por tus colores, productos y referencias visuales, y después las reviso y selecciono para mantener la coherencia de tu marca.",
-          included: [
-            "Imágenes con un mismo estilo visual",
-            "Dirección visual basada en los recursos y referencias de tu marca",
-            "Formatos para tu web, redes sociales y marketing",
-            "Guía de estilo visual para series más grandes",
-          ],
-          cases: [{ label: "Tienda de tazas: de bocetos en papel a 25 diseños", href: "/projects/venezuelan-mug-shop/" }],
-        },
-        {
-          id: "ai-video",
-          title: "Generación de vídeo con IA",
-          accent: "clips cortos para marca y redes",
-          description:
-            "Vídeos cortos que dan vida a tu marca o producto en redes sociales, anuncios o tu web. Creo clips de vídeo originales con IA a partir de tu brief, los colores de tu marca y tus referencias visuales, y los reviso y edito para que tengan un aspecto coherente.",
-          included: [
-            "Clips de 5 a 15 segundos para marca, producto o redes sociales",
-            "Vídeo vertical 9:16 u horizontal 16:9",
-            "Archivos MP4 editados y listos para publicar",
-            "Vídeo combinado y fotogramas de portada para series más grandes",
-          ],
-          note: "Solo imágenes originales: sin la imagen de personas reales ni personajes con derechos de autor.",
-          cases: [{ label: "Dar vida a los sueños con IA (blog, en inglés)", href: "/blog/bringing-dreams-to-life-with-ai/" }],
-        },
-      ],
-    },
-    {
-      id: "brand-presentations",
-      eyebrow: "Marca y presentaciones",
-      title: "Haz que tu mensaje",
-      accent: "se recuerde",
-      services: [
-        {
-          id: "pitch-deck",
-          title: "Diseño de pitch decks y presentaciones",
-          accent: "diapositivas claras, historia clara",
-          description:
-            "¿Necesitas que inversores o clientes entiendan tu startup o tu producto SaaS desde las primeras diapositivas? Convierto tu contenido en un pitch deck o una presentación clara y cuidada en Figma, con una jerarquía visual clara, texto legible y un diseño acorde a tu marca.",
-          included: [
-            "Estructura de diapositivas construida en torno a tu mensaje",
-            "Maquetación, tipografía y jerarquía visual coherentes",
-            "Gráficos o iconos cuando ayudan a contar la historia",
-            "Plantilla editable para futuras presentaciones",
-          ],
-        },
-        {
           id: "brand-identity",
-          title: "Identidad de marca y diseño de logotipo",
-          accent: "una imagen coherente desde el primer día",
+          aliases: ["pitch-deck", "ai-images", "ai-video"],
+          title: "Marca, presentaciones e imágenes con IA",
+          accent: "una imagen coherente, del logotipo a las diapositivas",
+          summary: "Identidad de marca y logotipo, pitch decks y presentaciones, e imágenes y vídeos creados con IA.",
           description:
-            "¿Vas a lanzar un negocio y quieres que la gente lo reconozca y lo recuerde? Diseño un logotipo y una identidad de marca con personalidad propia, y cada propuesta parte de tus clientes y de la personalidad que quieres transmitir. Trabajo en diseño de marca y diseño gráfico desde 2014.",
+            "Un logotipo y una identidad de marca con personalidad, pitch decks y presentaciones claras, e imágenes y vídeos cortos creados con IA y fieles a tu marca, para que tu negocio se vea coherente en todos los sitios donde aparece.",
           included: [
-            "Propuestas de logotipo y logotipo final refinado",
-            "Paleta de color y tipografía",
-            "Uso básico del logotipo",
-            "Identidad de marca completa con manual de marca y aplicaciones",
+            "Propuestas de logotipo, logotipo final, paleta de color y tipografía",
+            "Guía de marca y aplicaciones de la marca",
+            "Diseño de pitch decks y presentaciones, con una plantilla editable",
+            "Imágenes y vídeos cortos (de 5 a 15 segundos) con IA, en un mismo estilo",
           ],
+
+          highlights: [
+            "Logotipo, paleta de color y tipografía",
+            "Guía de marca y aplicaciones",
+            "Pitch decks y presentaciones",
+            "Imágenes y vídeos cortos con IA",
+          ],
+          note: "Solo imágenes originales creadas con IA: sin la imagen de personas reales ni personajes con derechos de autor.",
           cases: [
             { label: "Protecta: marca y web bilingüe", href: "/projects/protecta/" },
             { label: "Classical Word: marca y tríptico editorial", href: "/classical-word/" },
+            { label: "Tienda de tazas: de bocetos en papel a 25 diseños", href: "/projects/venezuelan-mug-shop/" },
           ],
         },
       ],
@@ -653,29 +592,26 @@ const es: ServicesCopy = {
   audiences: [
     {
       title: "Fundadores y startups",
-      text: "Vais a lanzar un producto, una web o una marca y necesitáis que se vea claro y fiable desde el principio.",
+      text: "Estás lanzando un producto, una web o una marca y necesitas que se vea clara y fiable desde el principio.",
       services: [
-        { label: "Diseño y desarrollo de landing pages", href: "#landing-page" },
-        { label: "Diseño de pitch decks y presentaciones", href: "#pitch-deck" },
-        { label: "Identidad de marca y diseño de logotipo", href: "#brand-identity" },
+        { label: "Webs y landing pages", href: "#landing-page" },
+        { label: "Marca, presentaciones e imágenes con IA", href: "#brand-identity" },
       ],
     },
     {
       title: "Equipos de producto y SaaS",
-      text: "Queréis mejorar un producto existente, simplificar flujos complejos o hacer la interfaz más accesible.",
+      text: "Quieres mejorar un producto existente, ordenar flujos complejos o hacer la interfaz más accesible.",
       services: [
-        { label: "Auditoría UX", href: "#ux-audit" },
         { label: "Diseño UX/UI de producto y SaaS", href: "#saas-product" },
-        { label: "Diseño UI/UX de apps móviles", href: "#mobile-app" },
+        { label: "Auditorías UX y de accesibilidad", href: "#ux-audit" },
       ],
     },
     {
       title: "Empresas y equipos",
-      text: "Queréis revisar cómo funciona hoy el negocio y ver dónde puede ahorrar tiempo la IA en las tareas diarias.",
+      text: "Quieres revisar cómo funciona hoy el negocio y ver dónde puede ahorrar tiempo la IA en las tareas diarias.",
       services: [
-        { label: "Auditoría de procesos y flujos de trabajo", href: "#process-audit" },
-        { label: "Consultoría de adopción de IA", href: "#ai-adoption" },
-        { label: "Implementación de IA y agentes de IA", href: "#ai-implementation" },
+        { label: "Auditoría de procesos y adopción de IA", href: "#process-audit" },
+        { label: "Implementación de IA y agentes", href: "#ai-implementation" },
       ],
     },
   ],
@@ -692,8 +628,7 @@ const es: ServicesCopy = {
   aboutTitle: "Diseño UX/UI, desarrollo e IA,",
   aboutAccent: "con una sola profesional.",
   aboutParagraphs: [
-    "Greddys Martinez es diseñadora de producto sénior y diseñadora UX/UI afincada en Málaga, y trabaja en remoto con clientes de todo el mundo, en español y en inglés. Ofrece servicios de diseño UX/UI para webs, apps móviles y productos SaaS B2B, diseño y desarrollo de landing pages en Figma y React, auditorías UX y de accesibilidad, y diseño de producto con sistemas de diseño y dashboards.",
-    "Para empresas y equipos, realiza auditorías de procesos y flujos de trabajo internos, ofrece consultoría de adopción de IA para incorporar la IA al trabajo diario, como presentaciones, documentos o investigación, e implementa soluciones de IA y agentes de IA. También diseña pitch decks y presentaciones, identidad de marca y logotipos, y crea imágenes y vídeos con IA.",
+    "Greddys Martinez es diseñadora de producto sénior y diseñadora UX/UI afincada en Málaga, y trabaja en remoto con clientes de todo el mundo, en español y en inglés. Ofrece seis servicios: diseño UX/UI de producto y SaaS (incluidos sistemas de diseño, dashboards y apps móviles), webs y landing pages diseñadas en Figma y desarrolladas en React, auditorías UX y de accesibilidad, auditoría de procesos y consultoría de adopción de IA para empresas y equipos, implementación de IA y agentes de IA, y marca, presentaciones e imágenes y vídeos creados con IA.",
   ],
   aboutFacts: [
     { label: "Experiencia", value: "Más de 10 años en UX/UI, SaaS B2B y accesibilidad" },
@@ -708,7 +643,7 @@ const es: ServicesCopy = {
   faqs: [
     {
       q: "¿Qué servicios ofrece Greddys Martinez?",
-      a: "Greddys Martinez ofrece servicios de diseño UX/UI para webs, apps móviles y productos SaaS, diseño y desarrollo de landing pages, auditorías UX y de accesibilidad, diseño UX/UI de producto y SaaS, auditorías de procesos y flujos de trabajo, consultoría de adopción de IA, implementación de IA y agentes de IA, diseño de pitch decks y presentaciones, identidad de marca y logotipos, y generación de imágenes y vídeos con IA.",
+      a: "Greddys Martinez ofrece seis servicios: diseño UX/UI de producto y SaaS, webs y landing pages, auditorías UX y de accesibilidad, auditoría de procesos y adopción de IA, implementación de IA y agentes, y marca, presentaciones e imágenes con IA.",
     },
     {
       q: "¿Cómo empezamos?",
@@ -716,19 +651,15 @@ const es: ServicesCopy = {
     },
     {
       q: "¿Solo diseñas o también desarrollas?",
-      a: "Las dos cosas. Diseño en Figma y también desarrollo webs y front-end en React, con desarrollo asistido por IA. En las landing pages, lo que apruebas es lo que se publica.",
+      a: "Las dos cosas. Diseño en Figma y también desarrollo webs y front-end en React, con desarrollo asistido por IA. En las webs y landing pages, lo que apruebas es lo que se publica.",
     },
     {
       q: "¿Qué diferencia hay entre una auditoría UX y una auditoría de procesos?",
-      a: "Una auditoría UX revisa la interfaz de tu web o app: usabilidad y accesibilidad según las WCAG. Una auditoría de procesos y flujos de trabajo revisa cómo trabajan tus equipos: procesos, traspasos, cuellos de botella y tareas repetitivas, y dónde encaja la IA o la automatización.",
+      a: "Una auditoría UX y de accesibilidad revisa la interfaz de tu web o app: usabilidad y accesibilidad según las WCAG. Una auditoría de procesos revisa cómo trabajan tus equipos: procesos, traspasos, cuellos de botella y tareas repetitivas, y dónde encaja la IA o la automatización.",
     },
     {
-      q: "¿Qué incluye la consultoría de adopción de IA?",
-      a: "La consultoría de adopción de IA ayuda a tu equipo a usar la IA en el trabajo diario. Incluye una revisión de tus tareas diarias, recomendaciones de herramientas de IA, flujos asistidos por IA para presentaciones, documentos, investigación y tareas administrativas, guías de prompts, formación del equipo y una hoja de ruta de adopción priorizada.",
-    },
-    {
-      q: "¿La consultoría de adopción de IA es solo para empresas tecnológicas?",
-      a: "No. Sirve para cualquier empresa, startup o equipo que quiera usar la IA en su día a día, por ejemplo en presentaciones, documentos, investigación y tareas administrativas.",
+      q: "¿Qué incluye la auditoría de procesos y adopción de IA?",
+      a: "Incluye entrevistas con tu equipo, un mapa de tus procesos, herramientas y traspasos actuales, y una lista de cuellos de botella y tareas repetitivas. También abarca recomendaciones de herramientas de IA, flujos asistidos por IA para presentaciones, documentos, investigación y tareas administrativas, guías de prompts, formación del equipo y una hoja de ruta priorizada. Sirve para cualquier empresa, startup o equipo, no solo para empresas tecnológicas.",
     },
     {
       q: "¿Cómo se planifica un proyecto?",
@@ -743,15 +674,12 @@ const es: ServicesCopy = {
   ctaAccent: "Hablemos.",
   ctaText: "Cuéntame qué necesitas y te propongo la mejor forma de abordarlo.",
   visualAlts: {
-    "landing-page": "Web bilingüe de Protecta mostrada en un portátil y un móvil",
-    "ux-audit": "Componentes, colores y estados de accesibilidad del sistema de diseño Flock",
-    "mobile-app": "Experiencia de beneficios de Nayya mostrada en un móvil",
-    "saas-product": "Recomendaciones de beneficios con IA de Nayya mostradas en un portátil",
-    "process-audit": "Mapa del flujo de programación de agendas de Calendar Keeper",
-    "ai-implementation": "Conversación con el asistente de IA de Nayya que ayuda a un empleado con sus beneficios",
-    "ai-images": "Diseños de tazas con temática venezolana creados con ayuda de IA",
-    "ai-video": "Fotograma de un vídeo generado con IA: un dragón sobre una ciudad en llamas",
-    "brand-identity": "Tríptico del instituto de árabe Classical Word",
+    "saas-product": "Portátil con un dashboard de analítica SaaS, un móvil con una app y una tablet con componentes de un sistema de diseño sobre un escritorio",
+    "landing-page": "Monitor, portátil y móvil mostrando la misma landing page, con un editor de código en el portátil",
+    "ux-audit": "Portátil con la interfaz de una web y problemas de usabilidad señalados, wireframes impresos, notas adhesivas y una lupa",
+    "process-audit": "Una mano dibujando un flujo de procesos en papel con notas adhesivas, junto a un portátil con un asistente de IA",
+    "ai-implementation": "Portátil con el chat de un asistente de IA junto a una tablet con un flujo de pasos de agentes de IA conectados",
+    "brand-identity": "Láminas de identidad de marca con bocetos de logotipo y muestras de color, diapositivas de presentación y una tablet con una imagen abstracta creada con IA",
   },
   toolTasks: ["Presentaciones", "Documentos", "Investigación", "Tareas administrativas"],
 };

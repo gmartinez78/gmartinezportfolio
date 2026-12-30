@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-const GROUP_IDS = ["design-build", "ai", "brand-presentations", "process", "faq"];
+const GROUP_IDS = ["saas-product", "landing-page", "ux-audit", "process-audit", "ai-implementation", "brand-identity", "process", "faq"];
 
 function parseValue(text: string) {
   const match = text.match(/^([^\d]*)([\d.,]+)(.*)$/);

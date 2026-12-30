@@ -6,6 +6,8 @@ import { ServiceVisual, Sparkle } from "./service-visuals";
 import { getServicesCopy, type Service, type ServicesCopy } from "./services-copy";
 import { ServicesSchema } from "./services-schema";
 import { useLanguage } from "@/lib/i18n/language-context";
+import { useCallback, useEffect, useState } from "react";
+import { ServiceDetailDialog } from "./service-detail-dialog";
 import { ServicesMotion } from "./services-motion";
 import "./services-motion.css";
 import { BookACallLink } from "../../components/book-a-call-link";
@@ -15,60 +17,71 @@ import { Button } from "../../components/ui/button";
 import { Container } from "../../components/ui/container";
 import { withBasePath } from "../../lib/site";
 
-function ServiceCard({ service, index, copy }: { service: Service; index: number; copy: ServicesCopy }) {
+function ServiceCard({ service, index, copy, locale, onOpen }: { service: Service; index: number; copy: ServicesCopy; locale: "en" | "es"; onOpen: (id: string, opener: HTMLElement | null) => void }) {
   return (
     <article
       id={service.id}
       data-reveal=""
-      style={{ "--reveal-delay": (index % 2) * 110 + "ms" } as React.CSSProperties}
-      className="svc-card flex scroll-mt-32 flex-col rounded-[24px] border border-[#e5e1e8] bg-white p-6 sm:p-8"
+      style={{ "--reveal-delay": (index % 3) * 90 + "ms" } as React.CSSProperties}
+      data-mk-card=""
+      onClick={(e) => {
+        if ((e.target as HTMLElement).closest("a, button")) return;
+        if (window.getSelection()?.toString()) return;
+        e.currentTarget.querySelector<HTMLElement>(".svc-card-details")?.focus({ preventScroll: true });
+        onOpen(service.id, null);
+      }}
+      className="svc-card group relative flex h-full scroll-mt-28 cursor-pointer flex-col overflow-hidden rounded-[22px] border border-[#e5e1e8] bg-white lg:scroll-mt-20"
     >
-      <ServiceVisual id={service.id} alt={copy.visualAlts[service.id]} tasks={copy.toolTasks} />
-      <div className="flex items-center gap-3">
-        <span className="font-playfair text-3xl italic leading-none text-[#e9608a]">
-          {String(index + 1).padStart(2, "0")}
-        </span>
-        <span aria-hidden="true" className="h-px flex-1 bg-[#ece7ee]" />
-      </div>
-      <h3 className="mt-4 text-[26px] font-semibold leading-[1.1] tracking-[-0.035em] text-[#0e2951] sm:text-[28px]">
-        {service.title}
-      </h3>
-      <p className="mt-1.5 font-playfair text-lg italic text-[#1183D0]">{service.accent}</p>
-      <p className="mt-4 text-[16px] leading-[1.7] text-[#5c5961]">{service.description}</p>
-
-      <p className="mt-6 text-xs font-semibold uppercase tracking-[0.14em] text-[#0e2951]">{copy.includedLabel}</p>
-      <ul className="mt-3 flex flex-col gap-2.5">
-        {service.included.map((item) => (
-          <li key={item} className="flex gap-3 text-[15px] leading-[1.55] text-[#3c3e3f]">
-            <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-[#1183D0]" strokeWidth={2.4} />
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
-
-      {service.note ? <p className="mt-4 text-sm leading-[1.6] text-[#74666c]">{service.note}</p> : null}
-      {service.proof ? (
-        <p className="mt-5 rounded-2xl bg-[#fff8d6] px-4 py-3 text-sm leading-[1.55] text-[#141114]">{service.proof}</p>
-      ) : null}
-
-      {service.cases?.length ? (
-        <div className="mt-auto pt-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0e2951]">{copy.relatedLabel}</p>
-          <ul className="mt-2 flex flex-col gap-1.5">
-            {service.cases.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={withBasePath(item.href)}
-                  className="group inline-flex items-center gap-1.5 text-[15px] font-medium text-[#1183D0] underline-offset-4 hover:underline"
-                >
-                  {item.label}
-                  <ArrowUpRight aria-hidden="true" className="svc-arrow svc-arrow-up size-4" />
-                </Link>
-              </li>
-            ))}
-          </ul>
+      <span aria-hidden="true" className="svc-card-accent absolute inset-x-0 top-0 z-10 h-[3px]" />
+      {service.aliases?.map((alias) => (
+        <span key={alias} id={alias} aria-hidden="true" className="absolute left-0 top-0 scroll-mt-28 lg:scroll-mt-20" />
+      ))}
+      <ServiceVisual
+        id={service.id}
+        alt={copy.visualAlts[service.id]}
+        locale={locale}
+        className="aspect-[16/9] rounded-none border-b border-[#ece7ee]"
+      />
+      <div className="flex flex-1 flex-col p-5">
+        <div className="flex items-center gap-2.5">
+          <span aria-hidden="true" className="svc-card-badge inline-flex size-8 items-center justify-center rounded-full bg-[#fdeaf0] font-playfair text-[17px] italic leading-none text-[#e9608a]">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <span aria-hidden="true" className="h-[3px] w-8 rounded-full bg-[#f8df36]" />
         </div>
-      ) : null}
+        <h3 className="mt-3 text-[20px] font-semibold leading-[1.15] tracking-[-0.03em] text-[#0e2951]">
+          <button
+            type="button"
+            className="svc-card-details text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1183D0]"
+            aria-haspopup="dialog"
+            onClick={() => onOpen(service.id, null)}
+          >
+            <span className="svc-card-title">{service.title}</span>
+          </button>
+        </h3>
+        <p className="mt-2 text-[14.5px] leading-[1.55] text-[#5c5961]">{service.summary}</p>
+
+        <p className="sr-only">{copy.includedLabel}</p>
+        <ul className="mt-3.5 grid gap-1.5">
+          {service.highlights.map((item) => (
+            <li key={item} className="flex gap-2 text-[14px] leading-[1.45] text-[#3c3e3f]">
+              <Check aria-hidden="true" className="mt-[3px] size-3.5 shrink-0 text-[#1183D0]" strokeWidth={2.6} />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-4">
+          <BookACallLink className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#1183D0] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1183D0]">
+            {copy.cardCta}
+            <ArrowRight aria-hidden="true" className="svc-arrow svc-arrow-right size-4" />
+          </BookACallLink>
+          <span aria-hidden="true" className="svc-card-more inline-flex items-center gap-1 text-sm font-semibold text-[#0e2951]">
+            {copy.seeDetails}
+            <ArrowRight aria-hidden="true" className="svc-arrow svc-arrow-right size-4" />
+          </span>
+        </div>
+      </div>
     </article>
   );
 }
@@ -78,11 +91,48 @@ export default function ServicesPage() {
   const locale = language === "es" ? "es" : "en";
   const copy = getServicesCopy(locale);
   const { groups, faqs, proof } = copy;
+  const services = groups.flatMap((group) => group.services);
   const stepIcons = [Search, ClipboardList, PenTool, Rocket];
   const audienceIcons = [Rocket, Compass, Users];
   const steps = copy.steps.map((step, i) => ({ ...step, icon: stepIcons[i] }));
   const audiences = copy.audiences.map((a, i) => ({ ...a, icon: audienceIcons[i] }));
-  let counter = 0;
+  const [openId, setOpenId] = useState<string | null>(null);
+
+  const findService = useCallback(
+    (hash: string) => {
+      const key = decodeURIComponent(hash.replace(/^#/, ""));
+      if (!key) return null;
+      const i = services.findIndex((sv) => sv.id === key || sv.aliases?.includes(key));
+      return i >= 0 ? { service: services[i], index: i } : null;
+    },
+    [services],
+  );
+
+  useEffect(() => {
+    const sync = () => {
+      const found = findService(window.location.hash);
+      setOpenId(found ? found.service.id : null);
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    window.addEventListener("popstate", sync);
+    return () => {
+      window.removeEventListener("hashchange", sync);
+      window.removeEventListener("popstate", sync);
+    };
+  }, [findService]);
+
+  const openService = (id: string) => {
+    setOpenId(id);
+    if (window.location.hash !== "#" + id) window.history.pushState(null, "", "#" + id);
+  };
+  const closeService = () => {
+    setOpenId(null);
+    if (findService(window.location.hash)) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+  };
+  const opened = openId ? findService("#" + openId) : null;
 
   return (
     <main data-services-root="" lang={locale} className="min-h-screen overflow-x-hidden bg-white text-[#3c3e3f] lg:my-2 lg:mr-2 lg:overflow-clip lg:rounded-[28px] lg:border lg:border-[#e5eef7] lg:shadow-[0_10px_34px_rgba(14,41,81,0.06)]">
@@ -156,57 +206,28 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      <nav aria-label={copy.groupNavLabel} className="svc-groupnav sticky top-[88px] z-30 border-y border-[#141114]/10 bg-[#fcfafc] lg:top-0">
-        <Container size="wide" className="flex flex-wrap gap-2.5 px-6 py-3">
-            {groups.map((group) => (
-              <a
-                key={group.id}
-                href={`#${group.id}`}
-                className="inline-flex items-center rounded-full border border-[#bcd2ff] bg-white px-4 py-2 text-sm text-[#0e2951] transition-colors hover:border-[#1183D0] hover:bg-[#E0EEFB] hover:text-[#0E6FB4]"
-              >
-                {group.eyebrow}
-              </a>
-            ))}
-            {[{ label: copy.howIWorkNav, href: "#process" }, { label: copy.faqNav, href: "#faq" }].map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="inline-flex items-center rounded-full border border-transparent px-4 py-2 text-sm text-[#5c7792] underline-offset-4 transition-colors hover:text-[#0E6FB4] hover:underline"
-              >
-                {item.label}
-              </a>
-            ))}
-        </Container>
-      </nav>
-
-      {/* Service groups */}
-      {groups.map((group, groupIndex) => (
-        <section
-          key={group.id}
-          id={group.id}
-          aria-labelledby={`${group.id}-title`}
-          className={`scroll-mt-32 lg:scroll-mt-20 ${groupIndex % 2 === 0 ? "bg-white" : "bg-[#fcfafc]"}`}
-        >
-          <Container as="div" size="wide" className="px-6 py-14 sm:py-20">
-            <div data-reveal="">
+      {/* Services */}
+      <section id="services-list" aria-labelledby="services-list-title" className="scroll-mt-32 bg-[#fcfafc] lg:scroll-mt-20">
+        <Container as="div" size="wide" className="px-6 pb-14 pt-10 sm:pb-20 sm:pt-12">
+          <div data-reveal="">
             <p className="flex items-center gap-2 text-sm font-semibold text-[#1183D0]">
               <span aria-hidden="true" className="size-1.5 rounded-full bg-[#1183D0]" />
-              {group.eyebrow}
+              {groups[0].eyebrow}
             </p>
-            <h2 id={`${group.id}-title`} className="mt-4 text-[clamp(2rem,4vw,3.25rem)] font-medium leading-[1] tracking-[-0.05em] text-[#141114]">
-              {group.title}{" "}
-              <span className="font-playfair font-normal italic tracking-[-0.03em] text-[#0E6FB4]">{group.accent}</span>
+            <h2 id="services-list-title" className="mt-4 text-[clamp(2rem,4vw,3.25rem)] font-medium leading-[1] tracking-[-0.05em] text-[#141114]">
+              {groups[0].title}{" "}
+              <span className="font-playfair font-normal italic tracking-[-0.03em] text-[#0E6FB4]">{groups[0].accent}</span>
             </h2>
-            </div>
-            <div className="mt-10 grid gap-6 md:grid-cols-2">
-              {group.services.map((service) => {
-                counter += 1;
-                return <ServiceCard key={service.id} service={service} index={counter - 1} copy={copy} />;
-              })}
-            </div>
-          </Container>
-        </section>
-      ))}
+          </div>
+          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {services.map((service, i) => (
+              <li key={service.id} className="flex">
+                <ServiceCard service={service} index={i} copy={copy} locale={locale} onOpen={openService} />
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
 
       {/* How I work */}
       <section id="process" aria-labelledby="process-title" className="scroll-mt-32 bg-white lg:scroll-mt-20">
@@ -414,6 +435,9 @@ export default function ServicesPage() {
       </section>
 
       <SiteFooter />
+      {opened ? (
+        <ServiceDetailDialog key={opened.service.id} service={opened.service} index={opened.index} copy={copy} onClose={closeService} />
+      ) : null}
     </main>
   );
 }
